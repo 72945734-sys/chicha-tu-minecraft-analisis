@@ -1,0 +1,51 @@
+# ==============================================================================
+# CustomFrames v1.0.0 — Configuración Oficial (Paper 26.3 · Chicha tu Minecraft)
+# ==============================================================================
+
+# Economía (integración obligatoria con Vault / EssentialsX S/)
+economia:
+  # Costo en Soles (S/) por cada bloque/marco usado en una imagen estática (PNG/JPG)
+  precio_por_bloque_imagen: 500.0
+  # Costo en Soles (S/) por cada bloque/marco usado en un GIF animado
+  precio_por_bloque_gif: 1200.0
+  # Porcentaje de reembolso al eliminar o romper el cuadro (0.0 = sin reembolso, 0.5 = 50%, 1.0 = 100%)
+  reembolso_al_eliminar_porcentaje: 0.50
+  # Símbolo de moneda mostrado en mensajes
+  simbolo_moneda: "S/"
+
+# Límites por jugador
+limites:
+  # Cantidad máxima de cuadros/pantallas activos simultáneamente por jugador
+  # (Ignorado si el jugador posee el permiso customframes.bypass.limit)
+  max_cuadros_por_jugador: 2
+  # Tamaño máximo en bloques (ancho x alto) para imágenes estáticas
+  max_imagen_ancho: 6
+  max_imagen_alto: 4
+  # Tamaño máximo en bloques (ancho x alto) para GIFs animados
+  max_gif_ancho: 4
+  max_gif_alto: 3
+
+# Seguridad y rendimiento (anti-lag y anti-exploits)
+seguridad:
+  # Peso máximo permitido del archivo descargado en Megabytes
+  peso_maximo_mb: 5
+  # Resolución máxima de entrada permitida (evita decompression bombs en RAM)
+  resolucion_maxima_px: 4096
+  # Límite máximo de fotogramas por segundo (FPS) para GIFs animados
+  fps_maximo_gif: 15
+  # Número máximo de frames guardados por GIF (150 frames @ 15 FPS = 10 segundos)
+  max_gif_frames: 150
+  # Timeouts HTTP en segundos
+  timeout_conexion_segundos: 5
+  timeout_lectura_segundos: 12
+  # Bloquea direcciones privadas/localhost (Anti-SSRF — RECOMENDADO mantener true)
+  bloquear_ips_privadas: true
+  # Verificar permisos de construcción con WorldGuard en todos los marcos del mural
+  verificar_worldguard: true
+
+# Optimización de red y renderizado
+renderizado:
+  # Radio máximo en bloques al que se envían los paquetes de mapa (WrapperPlayServerMapData)
+  radio_render_bloques: 24
+  # Aplicar dithering Floyd-Steinberg para mejor fidelidad de color en mapas
+  usar_dithering: true

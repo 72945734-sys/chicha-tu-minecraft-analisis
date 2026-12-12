@@ -1,0 +1,251 @@
+package com.elfr8d.chichatuminecraft.economy;
+
+import com.elfr8d.chichatuminecraft.ChichaTuMinecraftCore;
+import com.elfr8d.chichatuminecraft.util.ItemUtil;
+import com.elfr8d.chichatuminecraft.util.TextUtil;
+import org.bukkit.Material;
+import org.bukkit.Sound;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.List;
+
+/**
+ * Official Server Shop (/tienda) strictly limited to 2 purchase branches + anti-farm /vender (Spec 04 §2):
+ *   - Branch 1: DECORATIVOS (8 custom Peruvian 3D furniture items)
+ *   - Branch 2: CONSTRUCCION (8 custom Peruvian aesthetic blocks + aesthetic vanilla blocks ONLY)
+ *   - /vender: 5,000 S/ personal daily cap + dynamic soft price (-5% per 10 stacks sold globally, 40% floor).
+ */
+public final class ShopManager {
+
+    public enum Branch { DECORATIVOS, CONSTRUCCION }
+
+    public record ShopEntry(String itemId, String displayName, Branch branch, int unitAmount, double priceSoles) {}
+    public record SellEntry(Material material, String displayName, double basePricePerItem) {}
+
+    public static final double SELL_DAILY_CAP = 5000.0;
+    public static final int DYNAMIC_STEP_ITEMS = 640; // 10 stacks
+    public static final double DYNAMIC_DROP_PER_STEP = 0.05;
+    public static final double DYNAMIC_FLOOR = 0.40;
+    public static final double CONFIRM_THRESHOLD = 15000.0;
+
+    public static final List<ShopEntry> DECORATIVES = List.of(
+        new ShopEntry("ctm:miner_lantern", "Farol Minero de Bronce", Branch.DECORATIVOS, 1, 650.0),
+        new ShopEntry("ctm:chicheria_table", "Mesa de Chichería", Branch.DECORATIVOS, 1, 900.0),
+        new ShopEntry("ctm:algarrobo_bench", "Banca de Algarrobo", Branch.DECORATIVOS, 1, 750.0),
+        new ShopEntry("ctm:cabeza_clava", "Estela Chavín (Cabeza Clava)", Branch.DECORATIVOS, 1, 1800.0),
+        new ShopEntry("ctm:bandera_peru", "Bandera del Perú (3D)", Branch.DECORATIVOS, 1, 1200.0),
+        new ShopEntry("ctm:jaba_chicha", "Cajón de Cerveza / Chicha", Branch.DECORATIVOS, 1, 850.0),
+        new ShopEntry("ctm:neon_sign_chicha", "Cartel Neón Chicha tu Minecraft", Branch.DECORATIVOS, 1, 2500.0),
+        new ShopEntry("ctm:retablo_ayacuchano", "Retablo Ayacuchano", Branch.DECORATIVOS, 1, 2200.0),
+        new ShopEntry("ctm:penicilina", "Inyección de Penicilina (Cura Cucardas)", Branch.DECORATIVOS, 1, 2000.0),
+        new ShopEntry("ctm:proteccion_cucardas", "Protección Premium (0% Contagio)", Branch.DECORATIVOS, 1, 500.0)
+    );
+
+    public static final List<ShopEntry> CONSTRUCTION = List.of(
+        // 8 Peruvian aesthetic custom blocks (x16)
+        new ShopEntry("ctm:sacsayhuaman_stone", "Piedra de Sacsayhuamán", Branch.CONSTRUCCION, 16, 320.0),
+        new ShopEntry("ctm:sillar_block", "Sillar Arequipeño", Branch.CONSTRUCCION, 16, 280.0),
+        new ShopEntry("ctm:carved_sillar", "Sillar Tallado Colonial", Branch.CONSTRUCCION, 16, 400.0),
+        new ShopEntry("ctm:adobe_brick", "Ladrillo de Adobe Andino", Branch.CONSTRUCCION, 16, 220.0),
+        new ShopEntry("ctm:andean_roof_tile", "Teja Andina de Arcilla", Branch.CONSTRUCCION, 16, 260.0),
+        new ShopEntry("ctm:algarrobo_planks", "Madera de Algarrobo", Branch.CONSTRUCCION, 16, 240.0),
+        new ShopEntry("ctm:puno_slate", "Losa de Pizarra de Puno", Branch.CONSTRUCCION, 16, 260.0),
+        new ShopEntry("ctm:aguayo_block", "Tapiz Textil Aguayo", Branch.CONSTRUCCION, 16, 380.0),
+        // Aesthetic vanilla building blocks ONLY (zero redstone/farm/mineral items)
+        new ShopEntry("minecraft:terracotta", "Terracota", Branch.CONSTRUCCION, 16, 120.0),
+        new ShopEntry("minecraft:white_concrete", "Concreto Blanco", Branch.CONSTRUCCION, 16, 140.0),
+        new ShopEntry("minecraft:calcite", "Calcita", Branch.CONSTRUCCION, 16, 160.0),
+        new ShopEntry("minecraft:tuff_bricks", "Ladrillos de Toba", Branch.CONSTRUCCION, 16, 150.0),
+        new ShopEntry("minecraft:mud_bricks", "Ladrillos de Barro", Branch.CONSTRUCCION, 16, 140.0),
+        new ShopEntry("minecraft:polished_blackstone_bricks", "Ladrillos de Piedra Negra", Branch.CONSTRUCCION, 16, 180.0),
+        new ShopEntry("minecraft:tinted_glass", "Vidrio Tintado", Branch.CONSTRUCCION, 16, 220.0)
+    );
+
+    public static final List<SellEntry> SELLABLES = List.of(
+        // Vanilla basic ores/minerals
+        new SellEntry(Material.COAL, "Carbón", 1.5),
+        new SellEntry(Material.COPPER_INGOT, "Lingote de Cobre", 2.0),
+        new SellEntry(Material.IRON_INGOT, "Lingote de Hierro", 4.0),
+        new SellEntry(Material.GOLD_INGOT, "Lingote de Oro", 6.0),
+        new SellEntry(Material.REDSTONE, "Redstone", 1.2),
+        new SellEntry(Material.LAPIS_LAZULI, "Lapislázuli", 2.0),
+        new SellEntry(Material.QUARTZ, "Cuarzo del Nether", 2.5),
+        new SellEntry(Material.AMETHYST_SHARD, "Fragmento de Amatista", 3.0),
+        // Basic logs
+        new SellEntry(Material.OAK_LOG, "Tronco de Roble", 1.5),
+        new SellEntry(Material.SPRUCE_LOG, "Tronco de Abeto", 1.5),
+        new SellEntry(Material.DARK_OAK_LOG, "Tronco de Roble Oscuro", 1.8),
+        // Basic crops
+        new SellEntry(Material.WHEAT, "Trigo", 1.2),
+        new SellEntry(Material.POTATO, "Papa", 1.0),
+        new SellEntry(Material.CARROT, "Zanahoria", 1.0),
+        new SellEntry(Material.BEETROOT, "Remolacha", 1.2),
+        new SellEntry(Material.SUGAR_CANE, "Caña de Azúcar", 0.8),
+        new SellEntry(Material.PUMPKIN, "Calabaza", 1.5),
+        new SellEntry(Material.MELON_SLICE, "Sandía", 0.5),
+        // Raw fish
+        new SellEntry(Material.COD, "Bacalao Crudo", 3.0),
+        new SellEntry(Material.SALMON, "Salmón Crudo", 3.5)
+    );
+
+    private final ChichaTuMinecraftCore plugin;
+
+    public ShopManager(ChichaTuMinecraftCore plugin) {
+        this.plugin = plugin;
+    }
+
+    public double confirmThreshold() {
+        return plugin.economyConfig().confirmThreshold();
+    }
+
+    public double sellDailyCap() {
+        return plugin.economyConfig().sellDailyCap();
+    }
+
+    public int dynamicStepItems() {
+        return plugin.economyConfig().dynamicStepItems();
+    }
+
+    public double dynamicDropPerStep() {
+        return plugin.economyConfig().dynamicDropPerStep();
+    }
+
+    public double dynamicFloor() {
+        return plugin.economyConfig().dynamicFloor();
+    }
+
+    public List<ShopEntry> getDecoratives() {
+        return plugin.economyConfig().decoratives();
+    }
+
+    public List<ShopEntry> getConstruction() {
+        return plugin.economyConfig().construction();
+    }
+
+    public List<SellEntry> getSellables() {
+        return plugin.economyConfig().sellables();
+    }
+
+    /**
+     * Dynamic soft pricing formula (Spec 04 §2.3):
+     * Every 10 stacks (640 items) sold globally today lowers price by 5%, floored at 40%.
+     */
+    public static double computeDynamicMultiplier(int globalItemsSoldToday) {
+        return computeDynamicMultiplier(globalItemsSoldToday, DYNAMIC_STEP_ITEMS, DYNAMIC_DROP_PER_STEP, DYNAMIC_FLOOR);
+    }
+
+    public static double computeDynamicMultiplier(int globalItemsSoldToday, int stepItems, double dropPerStep, double floor) {
+        int steps = Math.max(0, globalItemsSoldToday) / Math.max(1, stepItems);
+        double mult = 1.0 - (steps * dropPerStep);
+        return Math.max(floor, Math.round(mult * 100.0) / 100.0);
+    }
+
+    public static double computeSellPrice(double basePricePerItem, int globalItemsSoldToday) {
+        return Math.round(basePricePerItem * computeDynamicMultiplier(globalItemsSoldToday) * 100.0) / 100.0;
+    }
+
+    public double getCurrentUnitSellPrice(SellEntry entry) {
+        int sold = plugin.db().getDailySellVolume(plugin.currentDayKey(), entry.material().name());
+        double mult = computeDynamicMultiplier(sold, dynamicStepItems(), dynamicDropPerStep(), dynamicFloor());
+        return Math.round(entry.basePricePerItem() * mult * 100.0) / 100.0;
+    }
+
+    public double getCurrentMultiplier(SellEntry entry) {
+        int sold = plugin.db().getDailySellVolume(plugin.currentDayKey(), entry.material().name());
+        return computeDynamicMultiplier(sold, dynamicStepItems(), dynamicDropPerStep(), dynamicFloor());
+    }
+
+    public boolean buy(Player p, ShopEntry entry, int multiplier) {
+        int mult = Math.max(1, multiplier);
+        double totalPrice = entry.priceSoles() * mult;
+        int totalQty = entry.unitAmount() * mult;
+
+        if (!plugin.eco().has(p, totalPrice)) {
+            double missing = totalPrice - plugin.eco().getBalance(p);
+            p.sendMessage(TextUtil.msg("<#F87171>Te faltan <#FACC15>" + TextUtil.formatSoles(missing) + " <#F87171>— Usa <#FACC15>/jobs <#F87171>o <#FACC15>/vender<#F87171>."));
+            p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+            return false;
+        }
+        if (!plugin.eco().withdraw(p, totalPrice)) return false;
+
+        int rem = totalQty;
+        while (rem > 0) {
+            int batch = Math.min(64, rem);
+            ItemUtil.giveOrDrop(p, ItemUtil.buildItem(entry.itemId(), batch));
+            rem -= batch;
+        }
+        p.playSound(p.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.8f, 1.2f);
+        p.sendActionBar(TextUtil.mm("<#4ADE80>✔ Compraste ×" + totalQty + " <#F8FAFC>" + entry.displayName()
+            + " <#94A3B8>por <#FACC15>" + TextUtil.formatSoles(totalPrice)));
+        return true;
+    }
+
+    public boolean sell(Player p, SellEntry entry, boolean sellAll) {
+        String today = plugin.currentDayKey();
+        var profile = plugin.db().getPlayerProfile(p.getUniqueId());
+        double earnedToday = today.equals(profile.dailyResetDay()) ? profile.dailySellEarned() : 0.0;
+        if (!today.equals(profile.dailyResetDay())) {
+            plugin.db().updatePlayerColumn(p.getUniqueId(), "daily_sell_earned", 0.0);
+            plugin.db().updatePlayerColumn(p.getUniqueId(), "daily_jobs_earned", 0.0);
+            plugin.db().updatePlayerColumn(p.getUniqueId(), "daily_reset_day", today);
+        }
+
+        double cap = sellDailyCap();
+        double remainingCap = cap - earnedToday;
+        if (remainingCap <= 0.01) {
+            p.sendMessage(TextUtil.msg("<#F87171>Alcanzaste tu tope diario de venta (<#FACC15>" + TextUtil.formatSoles(cap) + "<#F87171>). Se reinicia a las 6:00 AM PET."));
+            p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+            return false;
+        }
+
+        int owned = countVanillaMaterial(p, entry.material());
+        if (owned <= 0) {
+            p.sendMessage(TextUtil.msg("<#F87171>No llevas <#F8FAFC>" + entry.displayName() + " <#F87171>en tu inventario."));
+            p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+            return false;
+        }
+
+        int desired = sellAll ? owned : Math.min(owned, 64);
+        double unitPrice = getCurrentUnitSellPrice(entry);
+        int maxAffordableQty = (int) Math.floor(remainingCap / Math.max(0.01, unitPrice));
+        int qty = Math.min(desired, Math.max(1, maxAffordableQty));
+        double payout = Math.min(remainingCap, Math.round(qty * unitPrice * 100.0) / 100.0);
+
+        removeVanillaMaterial(p, entry.material(), qty);
+        plugin.db().addDailySellVolume(today, entry.material().name(), qty);
+        plugin.db().updatePlayerColumn(p.getUniqueId(), "daily_sell_earned", earnedToday + payout);
+        plugin.eco().deposit(p, payout);
+
+        p.playSound(p.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.8f, 1.3f);
+        p.sendActionBar(TextUtil.mm("<#4ADE80>✔ Vendiste ×" + qty + " " + entry.displayName()
+            + " por <#FACC15>" + TextUtil.formatSoles(payout)
+            + " <#94A3B8>(" + Math.round(earnedToday + payout) + "/" + Math.round(cap) + " S/)"));
+        return true;
+    }
+
+    private int countVanillaMaterial(Player p, Material mat) {
+        int count = 0;
+        for (ItemStack it : p.getInventory().getStorageContents()) {
+            if (it != null && it.getType() == mat && ItemUtil.getCustomId(it) == null) {
+                count += it.getAmount();
+            }
+        }
+        return count;
+    }
+
+    private void removeVanillaMaterial(Player p, Material mat, int amount) {
+        int rem = amount;
+        ItemStack[] contents = p.getInventory().getStorageContents();
+        for (int i = 0; i < contents.length && rem > 0; i++) {
+            ItemStack it = contents[i];
+            if (it != null && it.getType() == mat && ItemUtil.getCustomId(it) == null) {
+                int take = Math.min(rem, it.getAmount());
+                it.setAmount(it.getAmount() - take);
+                if (it.getAmount() <= 0) contents[i] = null;
+                rem -= take;
+            }
+        }
+        p.getInventory().setStorageContents(contents);
+    }
+}

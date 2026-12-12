@@ -1,0 +1,53 @@
+ctm_mana_empty:
+  type: single
+  file: "ctm/mana_empty.png"
+
+ctm_mana_bar:
+  type: listener
+  file: "ctm/mana_bar.png"
+  split: 25
+  split-type: left
+  setting:
+    listener:
+      class: ctm_mana
+
+ctm_soroche_empty:
+  type: single
+  file: "ctm/soroche_empty.png"
+
+ctm_soroche_bar:
+  type: listener
+  file: "ctm/soroche_bar.png"
+  split: 25
+  split-type: left
+  setting:
+    listener:
+      class: ctm_soroche
+
+ctm_coca_icon:
+  type: single
+  file: "ctm/coca_buff_icon.png"
+
+ctm_buff_mate:
+  type: single
+  file: "ctm/hud_buff_mate_coca.png"
+
+ctm_buff_inca:
+  type: single
+  file: "ctm/hud_buff_inca_kola.png"
+
+ctm_buff_ceviche:
+  type: single
+  file: "ctm/hud_buff_ceviche.png"
+
+ctm_buff_causa:
+  type: single
+  file: "ctm/hud_buff_causa_limena.png"
+
+ctm_panel_bg:
+  type: single
+  file: "ctm/hud_panel_bg.png"
+
+ctm_boss_banner_bg:
+  type: single
+  file: "ctm/boss_banner_bg.png"

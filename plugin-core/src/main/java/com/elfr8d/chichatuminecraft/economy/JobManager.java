@@ -1,0 +1,783 @@
+package com.elfr8d.chichatuminecraft.economy;
+
+import com.elfr8d.chichatuminecraft.ChichaTuMinecraftCore;
+import com.elfr8d.chichatuminecraft.db.DatabaseManager;
+import com.elfr8d.chichatuminecraft.util.TextUtil;
+import net.momirealms.craftengine.bukkit.api.event.CustomBlockBreakEvent;
+import org.bukkit.Bukkit;
+import org.bukkit.Chunk;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Sound;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
+import org.bukkit.block.BlockState;
+import org.bukkit.block.DoubleChest;
+import org.bukkit.block.data.Ageable;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.EntityType;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Monster;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockFertilizeEvent;
+import org.bukkit.event.block.BlockPistonExtendEvent;
+import org.bukkit.event.block.BlockPistonRetractEvent;
+import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.entity.CreatureSpawnEvent;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDeathEvent;
+import org.bukkit.event.inventory.InventoryOpenEvent;
+import org.bukkit.event.player.PlayerFishEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.loot.Lootable;
+import org.bukkit.persistence.PersistentDataContainer;
+import org.bukkit.persistence.PersistentDataType;
+
+import java.util.ArrayDeque;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Deque;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ThreadLocalRandom;
+
+/**
+ * Native 6-Job progression system (Spec 04 §1 + QA Activity Progression):
+ *   - All 6 jobs can be active simultaneously; each starts locked (Lv 0) and unlocks with S/.
+ *   - Leveling up to Lv 2..10 requires BOTH Soles (400 * nextLevel S/) AND real job activity
+ *     (mined ores/blocks, logs chopped, mobs slain, crops harvested, fish caught, loot chests opened).
+ *   - Scalable personal daily cap: 6,000 + 100 * sum(jobLevels) capped at 12,000 S/ / day.
+ *   - Anti-exploit: player-placed blocks never pay or grant progress; spawner mobs pay 15%.
+ */
+public final class JobManager implements Listener {
+
+    public record JobDef(
+        String id,
+        String displayName,
+        Material icon,
+        double unlockCost,
+        double moneyPctPerLvl,
+        double xpPctPerLvl,
+        String perkDescription,
+        int actionsPerTier,
+        String actionLabel
+    ) {}
+
+    public static final int MAX_JOB_LEVEL = 10;
+    public static final double BASE_DAILY_CAP = 6000.0;
+    public static final double CAP_PER_LEVEL = 100.0;
+    public static final double MAX_DAILY_CAP = 12000.0;
+    public static final double LEVEL_COST_MULT = 400.0;
+    public static final double SPAWNER_PAY_RATIO = 0.15;
+
+    public static final List<JobDef> JOBS = List.of(
+        new JobDef("miner", "Minero", Material.IRON_PICKAXE, 1000.0, 0.02, 0.02, "+1.5% vel. minado/nv.", 50, "menas"),
+        new JobDef("woodcutter", "Leñador", Material.IRON_AXE, 800.0, 0.02, 0.02, "+1.5% vel. hacha/nv.", 80, "troncos"),
+        new JobDef("hunter", "Cazador", Material.IRON_SWORD, 1200.0, 0.02, 0.02, "+1% daño PvE común/nv.", 25, "mobs"),
+        new JobDef("farmer", "Agricultor", Material.IRON_HOE, 800.0, 0.02, 0.02, "+2% cultivo extra/nv.", 80, "cultivos"),
+        new JobDef("fisher", "Pescador", Material.FISHING_ROD, 600.0, 0.025, 0.02, "+1 suerte pesca cada 3 niv. (máx. +3)", 25, "capturas"),
+        new JobDef("explorer", "Explorador", Material.COMPASS, 1000.0, 0.025, 0.02, "+1% vel. viaje/nv.", 4, "cofres"),
+        new JobDef("choro", "Choro", Material.GOLD_NUGGET, 2500.0, 0.03, 0.02, "Carterista PvP (CD 15-20m) · Req: 3 jobs Nv.3", 5, "robos"),
+        new JobDef("asesino", "Asesino", Material.NETHERITE_SWORD, 5000.0, 0.03, 0.02, "Contratos /bounty · /asesino toggle · Req: Choro Nv.2", 2, "contratos")
+    );
+
+    private static final String SPAWNER_TAG = "ctm_spawner_mob";
+
+    private record KillSample(long timeMs, String world, double x, double y, double z) {}
+
+    private static final class FishPoseState {
+        final String world;
+        final int bx, by, bz, yawBucket, pitchBucket;
+        final int count;
+
+        FishPoseState(String world, int bx, int by, int bz, int yawBucket, int pitchBucket, int count) {
+            this.world = world;
+            this.bx = bx;
+            this.by = by;
+            this.bz = bz;
+            this.yawBucket = yawBucket;
+            this.pitchBucket = pitchBucket;
+            this.count = count;
+        }
+
+        boolean samePose(FishPoseState o) {
+            return o != null && bx == o.bx && by == o.by && bz == o.bz
+                && yawBucket == o.yawBucket && pitchBucket == o.pitchBucket
+                && world.equals(o.world);
+        }
+    }
+
+    public static final Set<String> CLANDESTINE_IDS = Set.of("choro", "asesino");
+
+    public static List<JobDef> baseJobs() {
+        return JOBS.stream().filter(j -> !CLANDESTINE_IDS.contains(j.id())).toList();
+    }
+
+    public static List<JobDef> clandestineJobs() {
+        return JOBS.stream().filter(j -> CLANDESTINE_IDS.contains(j.id())).toList();
+    }
+
+    private static final int MAX_CACHED_BLOCKS = 25_000;
+    private static final int MAX_CHUNK_PLACED_ENTRIES = 1024;
+
+    private final ChichaTuMinecraftCore plugin;
+    private final NamespacedKey placedBlocksChunkKey;
+    private final Set<String> playerPlacedBlocks = Collections.synchronizedSet(
+        Collections.newSetFromMap(new LinkedHashMap<>(MAX_CACHED_BLOCKS + 1, 0.75f, true) {
+            @Override
+            protected boolean removeEldestEntry(Map.Entry<String, Boolean> eldest) {
+                return size() > MAX_CACHED_BLOCKS;
+            }
+        })
+    );
+    private final Set<String> bonemealedCrops = Collections.synchronizedSet(
+        Collections.newSetFromMap(new LinkedHashMap<>(4097, 0.75f, true) {
+            @Override
+            protected boolean removeEldestEntry(Map.Entry<String, Boolean> eldest) {
+                return size() > 4096;
+            }
+        })
+    );
+    private final Map<UUID, Deque<KillSample>> recentHunterKills = new ConcurrentHashMap<>();
+    private final Map<UUID, FishPoseState> lastFishPose = new ConcurrentHashMap<>();
+
+    public JobManager(ChichaTuMinecraftCore plugin) {
+        this.plugin = plugin;
+        this.placedBlocksChunkKey = new NamespacedKey(plugin, "placed_blocks");
+    }
+
+    public static double computeLevelUpCost(int nextLevel) {
+        return computeLevelUpCost(nextLevel, LEVEL_COST_MULT);
+    }
+
+    public static double computeLevelUpCost(int nextLevel, double costMultiplier) {
+        if (nextLevel < 2 || nextLevel > MAX_JOB_LEVEL) return 0.0;
+        return costMultiplier * nextLevel;
+    }
+
+    public static int computeRequiredActions(JobDef def, int nextLevel) {
+        if (def == null || nextLevel < 2 || nextLevel > MAX_JOB_LEVEL) return 0;
+        return def.actionsPerTier() * (nextLevel - 1);
+    }
+
+    public static String renderProgressBar(int current, int required) {
+        if (required <= 0) return "<#4ADE80>██████████";
+        double ratio = Math.max(0.0, Math.min(1.0, (double) current / required));
+        int filled = (int) Math.round(ratio * 10);
+        return "<#4ADE80>" + "█".repeat(filled) + "<#475569>" + "░".repeat(10 - filled);
+    }
+
+    public static double computeTotalMaxUpgradeCost() {
+        double sum = 0.0;
+        for (int lvl = 2; lvl <= MAX_JOB_LEVEL; lvl++) {
+            sum += computeLevelUpCost(lvl);
+        }
+        return sum;
+    }
+
+    public static double computePersonalDailyCap(int totalAccumulatedLevels) {
+        return computePersonalDailyCap(totalAccumulatedLevels, BASE_DAILY_CAP, CAP_PER_LEVEL, MAX_DAILY_CAP);
+    }
+
+    public static double computePersonalDailyCap(int totalAccumulatedLevels, double baseCap, double capPerLevel, double maxCap) {
+        return Math.min(maxCap, baseCap + Math.max(0, totalAccumulatedLevels) * capPerLevel);
+    }
+
+    public static double computePayout(double baseAmount, int jobLevel, double pctPerLevel, boolean fromSpawner) {
+        return computePayout(baseAmount, jobLevel, pctPerLevel, fromSpawner, SPAWNER_PAY_RATIO);
+    }
+
+    public static double computePayout(double baseAmount, int jobLevel, double pctPerLevel, boolean fromSpawner, double spawnerPayRatio) {
+        if (jobLevel <= 0 || baseAmount <= 0) return 0.0;
+        double mult = 1.0 + (jobLevel - 1) * pctPerLevel;
+        double raw = baseAmount * mult * (fromSpawner ? spawnerPayRatio : 1.0);
+        return Math.round(raw * 100.0) / 100.0;
+    }
+
+    public List<JobDef> getJobs() {
+        var eco = plugin.economyConfig();
+        return JOBS.stream().map(j -> new JobDef(
+            j.id(), j.displayName(), j.icon(),
+            eco.jobUnlockCost(j.id(), j.unlockCost()),
+            j.moneyPctPerLvl(), j.xpPctPerLvl(), j.perkDescription(), j.actionsPerTier(), j.actionLabel()
+        )).toList();
+    }
+
+    public List<JobDef> getBaseJobs() {
+        return getJobs().stream().filter(j -> !CLANDESTINE_IDS.contains(j.id())).toList();
+    }
+
+    public List<JobDef> getClandestineJobs() {
+        return getJobs().stream().filter(j -> CLANDESTINE_IDS.contains(j.id())).toList();
+    }
+
+    public double getLevelUpCost(int nextLevel) {
+        return computeLevelUpCost(nextLevel, plugin.economyConfig().jobsLevelCostMultiplier());
+    }
+
+    public double getLevelUpCost(String jobId, int nextLevel) {
+        double mult = CLANDESTINE_IDS.contains(jobId)
+            ? plugin.economyConfig().clandestineLevelCostMultiplier()
+            : plugin.economyConfig().jobsLevelCostMultiplier();
+        return computeLevelUpCost(nextLevel, mult);
+    }
+
+    public int getTotalLevels(UUID uuid) {
+        return plugin.db().getPlayerJobs(uuid).values().stream().mapToInt(DatabaseManager.JobData::level).sum();
+    }
+
+    public double getPersonalDailyCap(UUID uuid) {
+        var eco = plugin.economyConfig();
+        return computePersonalDailyCap(getTotalLevels(uuid), eco.jobsBaseDailyCap(), eco.jobsCapPerLevel(), eco.jobsMaxDailyCap());
+    }
+
+    public int getJobLevel(UUID uuid, String jobId) {
+        DatabaseManager.JobData jd = plugin.db().getPlayerJobs(uuid).get(jobId);
+        return jd != null ? jd.level() : 0;
+    }
+
+    public boolean unlockOrUpgradeJob(Player p, String jobId) {
+        JobDef def = getJobs().stream().filter(j -> j.id().equals(jobId)).findFirst().orElse(null);
+        if (def == null) return false;
+
+        Map<String, DatabaseManager.JobData> jobs = plugin.db().getPlayerJobs(p.getUniqueId());
+        DatabaseManager.JobData cur = jobs.getOrDefault(jobId, new DatabaseManager.JobData(jobId, 0, 0.0, 0));
+        if (cur.level() == 0 && "choro".equals(jobId)) {
+            long baseAt3 = jobs.values().stream()
+                .filter(j -> !"choro".equals(j.jobId()) && !"asesino".equals(j.jobId()) && j.level() >= 3)
+                .count();
+            if (baseAt3 < 3) {
+                p.sendMessage(TextUtil.msg("<#F87171>Para desbloquear <#FACC15>Choro <#F87171>necesitas 3 profesiones base a Nivel 3 (" + baseAt3 + "/3)."));
+                p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+                return false;
+            }
+        }
+        if (cur.level() == 0 && "asesino".equals(jobId)) {
+            int choroLvl = jobs.getOrDefault("choro", new DatabaseManager.JobData("choro", 0, 0.0, 0)).level();
+            if (choroLvl < 2) {
+                p.sendMessage(TextUtil.msg("<#F87171>Para desbloquear <#FACC15>Asesino <#F87171>necesitas <#FACC15>Choro Nivel 2 <#94A3B8>(actual: Nv." + choroLvl + ")."));
+                p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+                return false;
+            }
+        }
+        if (cur.level() >= MAX_JOB_LEVEL) {
+            p.sendMessage(TextUtil.msg("<#FACC15>" + def.displayName() + " ya está al Nivel máximo (10)."));
+            return false;
+        }
+        int nextLevel = cur.level() + 1;
+        int reqActions = computeRequiredActions(def, nextLevel);
+        if (cur.level() > 0 && cur.actionsDone() < reqActions) {
+            int remaining = reqActions - cur.actionsDone();
+            p.sendMessage(TextUtil.msg("<#F87171>Aún te faltan <#FACC15>" + remaining + " " + def.actionLabel()
+                + " <#F87171>en <#38BDF8>" + def.displayName() + " <#94A3B8>(" + cur.actionsDone() + "/" + reqActions + ") <#F87171>para subir a Nv." + nextLevel + "."));
+            p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+            return false;
+        }
+
+        double cost = (cur.level() == 0) ? def.unlockCost() : getLevelUpCost(jobId, nextLevel);
+        if (!plugin.eco().has(p, cost)) {
+            double missing = cost - plugin.eco().getBalance(p);
+            p.sendMessage(TextUtil.msg("<#F87171>Te faltan <#FACC15>" + TextUtil.formatSoles(missing) + " <#F87171>para subir " + def.displayName() + "."));
+            p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+            return false;
+        }
+        if (!plugin.eco().withdraw(p, cost)) return false;
+
+        plugin.db().savePlayerJob(p.getUniqueId(), jobId, nextLevel, cur.xp(), cur.actionsDone());
+        p.playSound(p.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.8f, 1.25f);
+        double newCap = getPersonalDailyCap(p.getUniqueId());
+        p.sendMessage(TextUtil.msg("<#4ADE80>✔ " + def.displayName() + " ahora es <#FACC15>Nivel " + nextLevel
+            + " <#CBD5E1>· Tope diario personal: <#4ADE80>" + TextUtil.formatSoles(newCap)));
+        return true;
+    }
+
+    private void payJob(Player p, String jobId, double basePay, double baseXp, int actionPoints, boolean fromSpawner) {
+        Map<String, DatabaseManager.JobData> jobs = plugin.db().getPlayerJobs(p.getUniqueId());
+        DatabaseManager.JobData jd = jobs.get(jobId);
+        if (jd == null || jd.level() <= 0) return;
+
+        JobDef def = JOBS.stream().filter(j -> j.id().equals(jobId)).findFirst().orElse(null);
+        if (def == null) return;
+
+        ensureDaySynced(p.getUniqueId());
+        var profile = plugin.db().getPlayerProfile(p.getUniqueId());
+        var eco = plugin.economyConfig();
+        double cap = computePersonalDailyCap(
+            jobs.values().stream().mapToInt(DatabaseManager.JobData::level).sum(),
+            eco.jobsBaseDailyCap(), eco.jobsCapPerLevel(), eco.jobsMaxDailyCap());
+        double remaining = cap - profile.dailyJobsEarned();
+
+        int prevActions = jd.actionsDone();
+        int addedActions = (actionPoints <= 0) ? 0
+            : (fromSpawner ? Math.max(0, actionPoints / 3) : actionPoints);
+        int newActions = prevActions + addedActions;
+        double xpGain = baseXp * (1.0 + (jd.level() - 1) * def.xpPctPerLvl());
+
+        double actual = 0.0;
+        if (remaining > 0.0) {
+            double amount = computePayout(basePay, jd.level(), def.moneyPctPerLvl(), fromSpawner, eco.jobsSpawnerPayRatio());
+            actual = Math.min(remaining, amount);
+            if (actual > 0.0) {
+                plugin.eco().deposit(p, actual);
+                plugin.db().updatePlayerColumn(p.getUniqueId(), "daily_jobs_earned", profile.dailyJobsEarned() + actual);
+            }
+        }
+
+        plugin.db().savePlayerJob(p.getUniqueId(), jobId, jd.level(), jd.xp() + xpGain, newActions);
+
+        // Notify once the moment the player crosses the activity threshold for the next level!
+        if (jd.level() < MAX_JOB_LEVEL) {
+            int req = computeRequiredActions(def, jd.level() + 1);
+            if (prevActions < req && newActions >= req) {
+                p.playSound(p.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.9f, 1.3f);
+                p.sendMessage(TextUtil.msg("<#FACC15>★ ¡Meta alcanzada en <#4ADE80>" + def.displayName()
+                    + " <#CBD5E1>(" + newActions + "/" + req + " " + def.actionLabel() + ")! Ya puedes subir a <#FACC15>Nv."
+                    + (jd.level() + 1) + " <#CBD5E1>en <#38BDF8>/jobs<#CBD5E1>."));
+            }
+        }
+
+        if (actual > 0.0) {
+            String progStr = jd.level() < MAX_JOB_LEVEL
+                ? " · " + newActions + "/" + computeRequiredActions(def, jd.level() + 1) + " " + def.actionLabel()
+                : "";
+            p.sendActionBar(TextUtil.mm("<#4ADE80>+" + String.format("%.1f", actual) + " S/ <#94A3B8>(" + def.displayName()
+                + " Nv." + jd.level() + progStr + ")"));
+        }
+    }
+
+    private void ensureDaySynced(UUID uuid) {
+        String today = plugin.currentDayKey();
+        var profile = plugin.db().getPlayerProfile(uuid);
+        if (!today.equals(profile.dailyResetDay())) {
+            plugin.db().updatePlayerColumn(uuid, "daily_jobs_earned", 0.0);
+            plugin.db().updatePlayerColumn(uuid, "daily_sell_earned", 0.0);
+            plugin.db().updatePlayerColumn(uuid, "daily_reset_day", today);
+        }
+    }
+
+    /**
+     * Pays direct Soles (e.g. Rinconada mob drops) while strictly enforcing the player's
+     * daily Jobs cap and grinder/spawner density throttling.
+     */
+    public double payDirectJobSoles(Player p, double baseAmount, boolean fromGrinder) {
+        if (p == null || baseAmount <= 0.0) return 0.0;
+        ensureDaySynced(p.getUniqueId());
+        var profile = plugin.db().getPlayerProfile(p.getUniqueId());
+        var eco = plugin.economyConfig();
+        double cap = computePersonalDailyCap(
+            getTotalLevels(p.getUniqueId()),
+            eco.jobsBaseDailyCap(), eco.jobsCapPerLevel(), eco.jobsMaxDailyCap());
+        double remaining = cap - profile.dailyJobsEarned();
+        if (remaining <= 0.0) return 0.0;
+
+        double raw = baseAmount * (fromGrinder ? eco.jobsSpawnerPayRatio() : 1.0);
+        double actual = Math.min(remaining, Math.round(raw * 100.0) / 100.0);
+        if (actual > 0.0) {
+            plugin.eco().deposit(p, actual);
+            plugin.db().updatePlayerColumn(p.getUniqueId(), "daily_jobs_earned", profile.dailyJobsEarned() + actual);
+        }
+        return actual;
+    }
+
+    public boolean isGrinderBurst(Player killer, Location loc) {
+        if (killer == null || loc == null) return false;
+        return isHunterGrinderBurst(killer.getUniqueId(), loc, plugin.economyConfig());
+    }
+
+    private String blockKey(Block b) {
+        return b.getWorld().getName() + ":" + b.getX() + ":" + b.getY() + ":" + b.getZ();
+    }
+
+    private static int packChunkLocalCoords(Block b) {
+        int lx = b.getX() & 0xF;
+        int lz = b.getZ() & 0xF;
+        int yOff = Math.max(0, Math.min(4095, b.getY() + 64));
+        return lx | (lz << 4) | (yOff << 8);
+    }
+
+    private void markPlayerPlaced(Block b) {
+        playerPlacedBlocks.add(blockKey(b));
+        Chunk ch = b.getChunk();
+        PersistentDataContainer pdc = ch.getPersistentDataContainer();
+        int packed = packChunkLocalCoords(b);
+        int[] existing = pdc.get(placedBlocksChunkKey, PersistentDataType.INTEGER_ARRAY);
+        if (existing == null || existing.length == 0) {
+            pdc.set(placedBlocksChunkKey, PersistentDataType.INTEGER_ARRAY, new int[]{packed});
+            return;
+        }
+        for (int v : existing) {
+            if (v == packed) return;
+        }
+        int start = existing.length >= MAX_CHUNK_PLACED_ENTRIES ? existing.length - MAX_CHUNK_PLACED_ENTRIES + 1 : 0;
+        int len = existing.length - start;
+        int[] next = new int[len + 1];
+        System.arraycopy(existing, start, next, 0, len);
+        next[len] = packed;
+        pdc.set(placedBlocksChunkKey, PersistentDataType.INTEGER_ARRAY, next);
+    }
+
+    private boolean consumePlayerPlaced(Block b) {
+        boolean inMem = playerPlacedBlocks.remove(blockKey(b));
+        Chunk ch = b.getChunk();
+        PersistentDataContainer pdc = ch.getPersistentDataContainer();
+        int[] existing = pdc.get(placedBlocksChunkKey, PersistentDataType.INTEGER_ARRAY);
+        if (existing == null || existing.length == 0) {
+            return inMem;
+        }
+        int packed = packChunkLocalCoords(b);
+        int foundIdx = -1;
+        for (int i = 0; i < existing.length; i++) {
+            if (existing[i] == packed) {
+                foundIdx = i;
+                break;
+            }
+        }
+        if (foundIdx < 0) {
+            return inMem;
+        }
+        if (existing.length == 1) {
+            pdc.remove(placedBlocksChunkKey);
+        } else {
+            int[] next = new int[existing.length - 1];
+            System.arraycopy(existing, 0, next, 0, foundIdx);
+            System.arraycopy(existing, foundIdx + 1, next, foundIdx, existing.length - foundIdx - 1);
+            pdc.set(placedBlocksChunkKey, PersistentDataType.INTEGER_ARRAY, next);
+        }
+        return true;
+    }
+
+    private static boolean isFarmCrop(Material m) {
+        return m == Material.WHEAT || m == Material.CARROTS || m == Material.POTATOES
+            || m == Material.BEETROOTS || m == Material.NETHER_WART;
+    }
+
+    private static boolean hasSilkTouch(Player p) {
+        ItemStack hand = p.getInventory().getItemInMainHand();
+        return hand != null && !hand.getType().isAir() && hand.containsEnchantment(Enchantment.SILK_TOUCH);
+    }
+
+    private static boolean isEliteMob(EntityType type) {
+        return type == EntityType.BLAZE || type == EntityType.WITHER_SKELETON
+            || type == EntityType.RAVAGER || type == EntityType.WARDEN
+            || type == EntityType.ELDER_GUARDIAN || type == EntityType.EVOKER
+            || type == EntityType.PIGLIN_BRUTE;
+    }
+
+    private static boolean isGrinderMob(EntityType type) {
+        return type == EntityType.ENDERMAN || type == EntityType.ZOMBIFIED_PIGLIN;
+    }
+
+    private boolean isHunterGrinderBurst(UUID uuid, Location loc, EconomyConfig eco) {
+        if (loc == null || loc.getWorld() == null) return false;
+        long now = System.currentTimeMillis();
+        long windowMs = Math.max(5L, eco.hunterGrinderWindowSeconds()) * 1000L;
+        double r = eco.hunterGrinderRadius();
+        double rSq = r * r;
+        String wName = loc.getWorld().getName();
+        Deque<KillSample> deque = recentHunterKills.computeIfAbsent(uuid, k -> new ArrayDeque<>());
+        synchronized (deque) {
+            while (!deque.isEmpty() && (now - deque.peekFirst().timeMs()) > windowMs) {
+                deque.pollFirst();
+            }
+            deque.addLast(new KillSample(now, wName, loc.getX(), loc.getY(), loc.getZ()));
+            int nearby = 0;
+            for (KillSample ks : deque) {
+                if (!wName.equals(ks.world())) continue;
+                double dx = ks.x() - loc.getX();
+                double dy = ks.y() - loc.getY();
+                double dz = ks.z() - loc.getZ();
+                if (dx * dx + dy * dy + dz * dz <= rSq) {
+                    nearby++;
+                }
+            }
+            return nearby > eco.hunterGrinderMaxKills();
+        }
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        UUID u = event.getPlayer().getUniqueId();
+        recentHunterKills.remove(u);
+        lastFishPose.remove(u);
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onPlace(BlockPlaceEvent event) {
+        Block b = event.getBlock();
+        // Farm crops are planted manually by design; bonemeal abuse is tracked separately.
+        if (!isFarmCrop(b.getType())) {
+            markPlayerPlaced(b);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onBlockFertilize(BlockFertilizeEvent event) {
+        Block base = event.getBlock();
+        if (isFarmCrop(base.getType())) {
+            bonemealedCrops.add(blockKey(base));
+        }
+        for (BlockState bs : event.getBlocks()) {
+            if (isFarmCrop(bs.getType())) {
+                bonemealedCrops.add(blockKey(bs.getBlock()));
+            }
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onPistonExtend(BlockPistonExtendEvent event) {
+        markPistonTargets(event.getBlocks(), event.getDirection());
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onPistonRetract(BlockPistonRetractEvent event) {
+        markPistonTargets(event.getBlocks(), event.getDirection());
+    }
+
+    private void markPistonTargets(List<Block> blocks, BlockFace dir) {
+        for (Block b : blocks) {
+            markPlayerPlaced(b.getRelative(dir));
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onMobSpawn(CreatureSpawnEvent event) {
+        var reason = event.getSpawnReason();
+        if (reason == CreatureSpawnEvent.SpawnReason.SPAWNER
+                || reason == CreatureSpawnEvent.SpawnReason.TRIAL_SPAWNER
+                || reason == CreatureSpawnEvent.SpawnReason.REINFORCEMENTS
+                || reason == CreatureSpawnEvent.SpawnReason.NETHER_PORTAL
+                || reason == CreatureSpawnEvent.SpawnReason.SILVERFISH_BLOCK
+                || reason == CreatureSpawnEvent.SpawnReason.ENDER_PEARL) {
+            event.getEntity().addScoreboardTag(SPAWNER_TAG);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onCustomBlockBreak(CustomBlockBreakEvent event) {
+        String id = event.customBlock().id().asString();
+        Player p = Bukkit.getPlayer(event.player().uuid());
+        if (p == null) return;
+        if (consumePlayerPlaced(event.bukkitBlock())) return;
+
+        var eco = plugin.economyConfig();
+        if (eco.jobsBlockSilkTouchOres() && hasSilkTouch(p)) {
+            return;
+        }
+
+        double pay;
+        int pts;
+        switch (id) {
+            case "ctm:cobalt_ore" -> { pay = eco.minerCobaltPay(); pts = 3; }
+            case "ctm:titanium_ore" -> { pay = eco.minerTitaniumPay(); pts = 3; }
+            case "ctm:tungsten_ore" -> { pay = eco.minerTungstenPay(); pts = 4; }
+            case "ctm:osmium_ore" -> { pay = eco.minerOsmiumPay(); pts = 4; }
+            case "ctm:iridium_ore" -> { pay = eco.minerIridiumPay(); pts = 5; }
+            default -> { pay = 0.0; pts = 0; }
+        }
+        if (id.equals("ctm:cobalt_ore") || id.equals("ctm:titanium_ore")) {
+            plugin.db().incrementPlayerInt(p.getUniqueId(), "cobalt_titanium_mined", 1);
+        }
+        if (pay > 0) {
+            payJob(p, "miner", pay, pay * 0.5, pts, false);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onVanillaBlockBreak(BlockBreakEvent event) {
+        Block b = event.getBlock();
+        Player p = event.getPlayer();
+        String key = blockKey(b);
+        if (consumePlayerPlaced(b)) {
+            bonemealedCrops.remove(key);
+            return;
+        }
+
+        Material m = b.getType();
+        var eco = plugin.economyConfig();
+
+        // 1. Miner: stone_common (0 by default) & natural vanilla ores (Silk Touch blocked except Ancient Debris)
+        double orePay = 0.0;
+        int orePts = 0;
+        boolean isStoneCommon = false;
+        switch (m) {
+            case STONE, DEEPSLATE, GRANITE, DIORITE, ANDESITE, TUFF, NETHERRACK, BLACKSTONE -> {
+                orePay = eco.minerStoneCommonPay();
+                orePts = 0;
+                isStoneCommon = true;
+            }
+            case NETHER_QUARTZ_ORE -> { orePay = eco.minerNetherQuartzPay(); orePts = 1; }
+            case COAL_ORE, DEEPSLATE_COAL_ORE, COPPER_ORE, DEEPSLATE_COPPER_ORE -> {
+                orePay = eco.minerCoalCopperPay();
+                orePts = 1;
+            }
+            case NETHER_GOLD_ORE -> { orePay = eco.minerNetherGoldPay(); orePts = 1; }
+            case IRON_ORE, DEEPSLATE_IRON_ORE, REDSTONE_ORE, DEEPSLATE_REDSTONE_ORE, LAPIS_ORE, DEEPSLATE_LAPIS_ORE -> {
+                orePay = eco.minerIronRedstoneLapisPay();
+                orePts = 1;
+            }
+            case GOLD_ORE, DEEPSLATE_GOLD_ORE -> { orePay = eco.minerGoldPay(); orePts = 2; }
+            case DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE, EMERALD_ORE, DEEPSLATE_EMERALD_ORE -> {
+                orePay = eco.minerDiamondEmeraldPay();
+                orePts = 3;
+            }
+            case ANCIENT_DEBRIS -> { orePay = eco.minerAncientDebrisPay(); orePts = 4; }
+            default -> {}
+        }
+        if (isStoneCommon || orePts > 0) {
+            if (!isStoneCommon && m != Material.ANCIENT_DEBRIS && eco.jobsBlockSilkTouchOres() && hasSilkTouch(p)) {
+                return;
+            }
+            if (orePay > 0.0) {
+                payJob(p, "miner", orePay, orePay * 0.4, orePts, false);
+            }
+            return;
+        }
+
+        // 2. Woodcutter: natural logs
+        String name = m.name();
+        if ((name.endsWith("_LOG") || name.endsWith("_STEM")) && !name.startsWith("STRIPPED_")) {
+            double logPay = eco.woodcutterLogPay();
+            if (logPay > 0.0) {
+                payJob(p, "woodcutter", logPay, logPay * 0.5, 1, false);
+            }
+            return;
+        }
+
+        // 3. Farmer: ripe crops (anti-bonemeal)
+        if (isFarmCrop(m) && b.getBlockData() instanceof Ageable ageable && ageable.getAge() >= ageable.getMaximumAge()) {
+            boolean wasBonemealed = bonemealedCrops.remove(key);
+            if (wasBonemealed && eco.jobsBlockBonemealedCrops()) {
+                return;
+            }
+            double cropPay = (m == Material.NETHER_WART) ? eco.farmerNetherWartPay() : eco.farmerCropPay();
+            if (cropPay > 0.0) {
+                payJob(p, "farmer", cropPay, cropPay * 0.5, 1, false);
+            }
+            int farmerLvl = getJobLevel(p.getUniqueId(), "farmer");
+            if (farmerLvl > 0 && ThreadLocalRandom.current().nextDouble() < Math.max(0, farmerLvl - 1) * 0.02) {
+                Collection<ItemStack> drops = b.getDrops(p.getInventory().getItemInMainHand());
+                for (ItemStack drop : drops) {
+                    b.getWorld().dropItemNaturally(b.getLocation().add(0.5, 0.3, 0.5), drop);
+                    break;
+                }
+            }
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onMobDeath(EntityDeathEvent event) {
+        LivingEntity victim = event.getEntity();
+        Player killer = victim.getKiller();
+        if (killer == null) return;
+
+        var eco = plugin.economyConfig();
+        boolean fromSpawner = victim.getScoreboardTags().contains(SPAWNER_TAG);
+
+        double pay = 0.0;
+        int pts = 1;
+        boolean isBoss = false;
+        if (victim.getScoreboardTags().contains("ctm_major_boss")) {
+            pay = eco.hunterMajorBossPay();
+            pts = 6;
+            isBoss = true;
+        } else if (victim.getScoreboardTags().contains("ctm_mini_boss")) {
+            pay = eco.hunterMiniBossPay();
+            pts = 4;
+            isBoss = true;
+        } else if (victim.getScoreboardTags().contains("ctm_rinconada_mob")) {
+            pay = eco.hunterRinconadaMobPay();
+            pts = 2;
+        } else if (victim instanceof Monster) {
+            EntityType type = victim.getType();
+            if (isEliteMob(type)) {
+                pay = eco.hunterEliteMobPay();
+                pts = 2;
+            } else if (isGrinderMob(type)) {
+                pay = eco.hunterGrinderMobPay();
+                pts = 1;
+            } else {
+                pay = eco.hunterCommonMobPay();
+                pts = 1;
+            }
+        }
+        if (pay > 0.0) {
+            boolean effectiveFromSpawner = fromSpawner;
+            if (!effectiveFromSpawner && !isBoss && isHunterGrinderBurst(killer.getUniqueId(), victim.getLocation(), eco)) {
+                effectiveFromSpawner = true;
+            }
+            payJob(killer, "hunter", pay, pay * 0.5, pts, effectiveFromSpawner);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onHunterPveBonus(EntityDamageByEntityEvent event) {
+        if (!(event.getDamager() instanceof Player attacker)) return;
+        Entity target = event.getEntity();
+        if (target instanceof Player) return; // Strictly PvE only, NEVER PvP!
+        if (!(target instanceof Monster)) return;
+        int lvl = getJobLevel(attacker.getUniqueId(), "hunter");
+        if (lvl > 0) {
+            event.setDamage(event.getDamage() * (1.0 + Math.max(0, lvl - 1) * 0.01));
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onFish(PlayerFishEvent event) {
+        if (event.getState() != PlayerFishEvent.State.CAUGHT_FISH) return;
+        Player p = event.getPlayer();
+        var eco = plugin.economyConfig();
+
+        Location loc = p.getLocation();
+        String world = loc.getWorld() != null ? loc.getWorld().getName() : "";
+        FishPoseState probe = new FishPoseState(
+            world, loc.getBlockX(), loc.getBlockY(), loc.getBlockZ(),
+            Math.round(loc.getYaw() / 2.0f), Math.round(loc.getPitch() / 2.0f), 1
+        );
+        FishPoseState prev = lastFishPose.get(p.getUniqueId());
+        int streak = probe.samePose(prev) ? prev.count + 1 : 1;
+        lastFishPose.put(p.getUniqueId(), new FishPoseState(
+            probe.world, probe.bx, probe.by, probe.bz, probe.yawBucket, probe.pitchBucket, streak
+        ));
+
+        if (streak > eco.fisherAntiAfkMaxStatic()) {
+            p.sendActionBar(TextUtil.mm("<#F87171>⚓ Anti-AFK: muévete o gira la cámara para seguir cobrando en Pescador."));
+            return;
+        }
+        double catchPay = eco.fisherCatchPay();
+        if (catchPay > 0.0) {
+            payJob(p, "fisher", catchPay, catchPay * 0.4, 1, false);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onOpenLootChest(InventoryOpenEvent event) {
+        if (!(event.getPlayer() instanceof Player p)) return;
+        boolean hasLoot = false;
+        var holder = event.getInventory().getHolder();
+        if (holder instanceof Lootable lootable && lootable.hasLootTable()) {
+            hasLoot = true;
+        } else if (holder instanceof DoubleChest dc) {
+            if ((dc.getLeftSide() instanceof Lootable l && l.hasLootTable())
+                    || (dc.getRightSide() instanceof Lootable r && r.hasLootTable())) {
+                hasLoot = true;
+            }
+        }
+        if (hasLoot) {
+            double chestPay = plugin.economyConfig().explorerLootChestPay();
+            if (chestPay > 0.0) {
+                payJob(p, "explorer", chestPay, chestPay * 0.35, 1, false);
+            }
+        }
+    }
+}

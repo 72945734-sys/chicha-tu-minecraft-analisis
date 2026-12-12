@@ -1,0 +1,26 @@
+# Normalize text files to LF across Linux and Windows
+* text=auto eol=lf
+
+# Shell scripts and Gradle wrapper must always use LF
+*.sh text eol=lf
+gradlew text eol=lf
+
+# Windows batch scripts must use CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary assets (never perform line-ending conversion or text diffs)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ogg binary
+*.wav binary
+*.mp3 binary
+*.bbmodel binary
+*.schem binary
+*.nbt binary
+*.jar binary
+*.pdf binary
+*.zip binary
+*.spv binary

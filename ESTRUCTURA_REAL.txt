@@ -1,0 +1,1762 @@
+# ESTRUCTURA_REAL del proyecto — generada automáticamente por sync-analisis.yml
+# Rutas exactas de TODOS los archivos del repositorio (excluyendo .git).
+# Los archivos pesados (assets/binarios) NO se incluyen en el espejo público,
+# pero aquí quedan referenciados para que una IA conozca la estructura real.
+
+== DIRECTORIOS ==
+.
+./.github
+./.github/workflows
+./assets-source
+./assets-source/01_MINERALES
+./assets-source/01_MINERALES/cobalto
+./assets-source/01_MINERALES/iridio_platino
+./assets-source/01_MINERALES/osmio
+./assets-source/01_MINERALES/titanio
+./assets-source/01_MINERALES/tungsteno
+./assets-source/02_BLOQUES_PROTECCION
+./assets-source/02_BLOQUES_PROTECCION/apacheta_25x25
+./assets-source/02_BLOQUES_PROTECCION/hito_10x10
+./assets-source/02_BLOQUES_PROTECCION/monolito_50x50
+./assets-source/03_CONSTRUCCION_PERUANA
+./assets-source/04_DECORACION_Y_MUEBLES
+./assets-source/05_CONSUMIBLES_PERUANOS
+./assets-source/05_CONSUMIBLES_PERUANOS/causa_limena
+./assets-source/05_CONSUMIBLES_PERUANOS/ceviche
+./assets-source/05_CONSUMIBLES_PERUANOS/inca_kola
+./assets-source/05_CONSUMIBLES_PERUANOS/mate_de_coca
+./assets-source/06_ARMADURAS_CLASES
+./assets-source/06_ARMADURAS_CLASES/set_ligero_titanio
+./assets-source/06_ARMADURAS_CLASES/set_magico_cobalto
+./assets-source/06_ARMADURAS_CLASES/set_pesado_tungsteno
+./assets-source/06_ARMADURAS_CLASES/set_reliquia_iridio
+./assets-source/07_ARMAS_Y_HERRAMIENTAS
+./assets-source/07_ARMAS_Y_HERRAMIENTAS/baculo_amaru
+./assets-source/07_ARMAS_Y_HERRAMIENTAS/baston_cobalto
+./assets-source/07_ARMAS_Y_HERRAMIENTAS/espada_escarcha
+./assets-source/07_ARMAS_Y_HERRAMIENTAS/espada_fuego_andino
+./assets-source/07_ARMAS_Y_HERRAMIENTAS/guadana_titanio
+./assets-source/07_ARMAS_Y_HERRAMIENTAS/guadana_tunche
+./assets-source/07_ARMAS_Y_HERRAMIENTAS/hoja_reliquia_inti
+./assets-source/07_ARMAS_Y_HERRAMIENTAS/pico_del_muki
+./assets-source/08_JEFES_Y_MOBS
+./assets-source/08_JEFES_Y_MOBS/chamo_skeleton
+./assets-source/08_JEFES_Y_MOBS/cuy
+./assets-source/08_JEFES_Y_MOBS/jefe_centinela_vacio
+./assets-source/08_JEFES_Y_MOBS/jefe_chullachaqui
+./assets-source/08_JEFES_Y_MOBS/jefe_supay_azufre
+./assets-source/08_JEFES_Y_MOBS/mobs_la_rinconada
+./assets-source/08_JEFES_Y_MOBS/montura_condor
+./assets-source/08_JEFES_Y_MOBS/montura_llama
+./assets-source/08_JEFES_Y_MOBS/world_boss_amaru
+./assets-source/08_JEFES_Y_MOBS/world_boss_el_muki
+./assets-source/08_JEFES_Y_MOBS/world_boss_el_tunche
+./assets-source/09_NPCS_Y_SKINS
+./assets-source/09_NPCS_Y_SKINS/las_cucardas_aldeanas
+./assets-source/09_NPCS_Y_SKINS/paisana_jacinta_rinconada
+./assets-source/09_NPCS_Y_SKINS/pedro_castillo_spawn
+./assets-source/10_HUD_Y_MENUS_GUI
+./assets-source/10_HUD_Y_MENUS_GUI/betterhud_pantallas
+./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine
+./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/iconos_ui_16x16
+./assets-source/11_SONIDOS_GLOBALES
+./assets-source/11_SONIDOS_GLOBALES/creeper_electrico
+./assets-source/11_SONIDOS_GLOBALES/ui_y_eventos
+./assets-source/12_SCHEMATICS_WORLDEDIT
+./assets-source/12_SCHEMATICS_WORLDEDIT/campamento_rinconada
+./assets-source/12_SCHEMATICS_WORLDEDIT/spawn_overworld
+./assets-source/13_ITEMS_ESPECIALES
+./assets-source/13_ITEMS_ESPECIALES/libro_guia_servidor
+./assets-source/13_ITEMS_ESPECIALES/pase_minero
+./assets-source/13_ITEMS_ESPECIALES/plantilla_herreria_andina
+./assets-source/audio
+./assets-source/blockbench
+./assets-source/celular_stitch
+./assets-source/celular_stitch/demos
+./assets-source/celular_stitch/generated
+./assets-source/celular_stitch/generated/gui
+./assets-source/celular_stitch/generated/icons
+./assets-source/skins
+./assets-source/sprites
+./custom-frames
+./custom-frames/gradle
+./custom-frames/gradle/wrapper
+./custom-frames/src
+./custom-frames/src/main
+./custom-frames/src/main/java
+./custom-frames/src/main/java/com
+./custom-frames/src/main/java/com/elfr8d
+./custom-frames/src/main/java/com/elfr8d/customframes
+./custom-frames/src/main/java/com/elfr8d/customframes/command
+./custom-frames/src/main/java/com/elfr8d/customframes/config
+./custom-frames/src/main/java/com/elfr8d/customframes/db
+./custom-frames/src/main/java/com/elfr8d/customframes/listener
+./custom-frames/src/main/java/com/elfr8d/customframes/media
+./custom-frames/src/main/java/com/elfr8d/customframes/model
+./custom-frames/src/main/java/com/elfr8d/customframes/render
+./custom-frames/src/main/java/com/elfr8d/customframes/service
+./custom-frames/src/main/resources
+./custom-frames/src/test
+./custom-frames/src/test/java
+./custom-frames/src/test/java/com
+./custom-frames/src/test/java/com/elfr8d
+./custom-frames/src/test/java/com/elfr8d/customframes
+./datapack-world
+./datapack-world/data
+./datapack-world/data/ctm
+./datapack-world/data/ctm/dimension
+./datapack-world/data/ctm/dimension_type
+./datapack-world/data/ctm/worldgen
+./datapack-world/data/ctm/worldgen/biome
+./datapack-world/data/ctm/worldgen/noise_settings
+./docs
+./docs/specs
+./plugin-core
+./plugin-core/gradle
+./plugin-core/gradle/wrapper
+./plugin-core/src
+./plugin-core/src/main
+./plugin-core/src/main/java
+./plugin-core/src/main/java/com
+./plugin-core/src/main/java/com/elfr8d
+./plugin-core/src/main/java/com/elfr8d/chichatuminecraft
+./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/boss
+./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/combat
+./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/db
+./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/economy
+./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/phone
+./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/ui
+./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/util
+./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/world
+./plugin-core/src/main/resources
+./plugin-core/src/test
+./plugin-core/src/test/java
+./plugin-core/src/test/java/com
+./plugin-core/src/test/java/com/elfr8d
+./plugin-core/src/test/java/com/elfr8d/chichatuminecraft
+./plugin-core/src/test/java/com/elfr8d/chichatuminecraft/combat
+./plugin-core/src/test/java/com/elfr8d/chichatuminecraft/economy
+./plugin-core/src/test/java/com/elfr8d/chichatuminecraft/world
+./server-local
+./server-local/config
+./server-local/plugins
+./server-local/plugins/BetterHud
+./server-local/plugins/BetterHud/assets
+./server-local/plugins/BetterHud/assets/compass
+./server-local/plugins/BetterHud/assets/ctm
+./server-local/plugins/BetterHud/assets/entity
+./server-local/plugins/BetterHud/assets/entity/head
+./server-local/plugins/BetterHud/compasses
+./server-local/plugins/BetterHud/huds
+./server-local/plugins/BetterHud/images
+./server-local/plugins/BetterHud/layouts
+./server-local/plugins/BetterHud/popups
+./server-local/plugins/BetterHud/texts
+./server-local/plugins/BetterModel
+./server-local/plugins/BetterModel/models
+./server-local/plugins/BetterTeams
+./server-local/plugins/ChichaTuMinecraftCore
+./server-local/plugins/Chunky
+./server-local/plugins/CraftEngine
+./server-local/plugins/CraftEngine/resources
+./server-local/plugins/CraftEngine/resources/ctm
+./server-local/plugins/CraftEngine/resources/ctm/configuration
+./server-local/plugins/CraftEngine/resources/ctm/configuration/blocks
+./server-local/plugins/CraftEngine/resources/ctm/configuration/features
+./server-local/plugins/CraftEngine/resources/ctm/configuration/furniture
+./server-local/plugins/CraftEngine/resources/ctm/configuration/images
+./server-local/plugins/CraftEngine/resources/ctm/configuration/items
+./server-local/plugins/CraftEngine/resources/ctm/configuration/langs
+./server-local/plugins/CraftEngine/resources/ctm/configuration/recipes
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/cosmetics
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/furniture
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/weapons
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/entity
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/entity/equipment
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/entity/equipment/humanoid
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/entity/equipment/humanoid_leggings
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/cosmetics
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/furniture
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/ui
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/weapons
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/shaders
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/shaders/core
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/shaders/include
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/shaders/include/ctm
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/textures
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/textures/gui
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/textures/gui/container
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/textures/gui/sprites
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/textures/gui/sprites/boss_bar
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/textures/gui/sprites/container
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/textures/gui/sprites/hud
+./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/textures/gui/sprites/widget
+./server-local/plugins/CustomFrames
+./server-local/plugins/Essentials
+./server-local/plugins/Essentials/userdata
+./server-local/plugins/FancyAnalytics
+./server-local/plugins/FancyNpcs
+./server-local/plugins/FancyNpcs/.data
+./server-local/plugins/FancyNpcs/.data/skins
+./server-local/plugins/FancyNpcs/languages
+./server-local/plugins/FancyNpcs/logs
+./server-local/plugins/FancyNpcs/skins
+./server-local/plugins/LuckPerms
+./server-local/plugins/LuckPerms/translations
+./server-local/plugins/LuckPerms/translations/repository
+./server-local/plugins/PlaceholderAPI
+./server-local/plugins/Vault
+./server-local/plugins/WorldEdit
+./server-local/plugins/WorldEdit/.archive-unpack
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/af
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/an
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ar
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/arn
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ast
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/av
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/az
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ba
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/be
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/bg
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/bn
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/br-FR
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/brb
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/bs
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ca
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ce
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ckb
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/cs
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/csb
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/cv
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/cy
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/da
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/de
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/de-AT
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/de-CH
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/dsb-DE
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/el
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/en-AU
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/en-CA
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/en-GB
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/en-NZ
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/en-PT
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/en-UD
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/enp
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/enws
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/eo
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/es-AR
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/es-CL
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/es-CO
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/es-CR
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/es-EC
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/es-ES
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/es-MX
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/es-PE
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/es-UY
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/es-VE
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/et
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/eu
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/fa
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/fi
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/fil
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/fo
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/fr
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/fr-CA
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/fra-DE
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/fur-IT
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/fy-NL
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ga-IE
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/gd
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/gl
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/gn
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/got
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/gv
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/haw
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/he
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/hi
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/hr
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/hsb-DE
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/hu
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/hy-AM
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/id
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ido
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ig
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/is
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/it
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ja
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/jbo
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ka
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/kab
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/kk
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/kn
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ko
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ksh
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/kw
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ky
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/la-LA
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/lb
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/li
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/lo
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/lol
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/lt
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/lv
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/me
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/mi
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/mk
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/mn
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/moh
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ms
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/mt
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/nds
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ne-NP
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/nl
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/nl-BE
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/nn-NO
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/no
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/nuk
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/oc
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/oj
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/pa-IN
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/pl
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/pt-BR
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/pt-PT
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/qya-AA
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ro
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ru
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ry-UA
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/sah
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/se
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/sk
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/sl
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/so
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/sq
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/sr
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/sr-CS
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/sr-Cyrl-ME
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/sv-SE
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/swg
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/szl
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ta
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/th
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/tl
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/tlh-AA
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/tr
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/tt-RU
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/tzl
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/uk
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ur-PK
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/uz
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/val-ES
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/vec
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/vi
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/yi
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/yo
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/zh-CN
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/zh-HK
+./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/zh-TW
+./server-local/plugins/WorldEdit/schematics
+./server-local/plugins/WorldGuard
+./server-local/plugins/WorldGuard/worlds
+./server-local/plugins/WorldGuard/worlds/world
+./server-local/plugins/WorldGuard/worlds/world_ctm_la_rinconada
+./server-local/plugins/WorldGuard/worlds/world_nether
+./server-local/plugins/WorldGuard/worlds/world_the_end
+./server-local/plugins/faststats
+./server-local/plugins/zMenu
+./server-local/plugins/zMenu/actions_patterns
+./server-local/plugins/zMenu/commands
+./server-local/plugins/zMenu/commands/punish
+./server-local/plugins/zMenu/dialogs
+./server-local/plugins/zMenu/inventories
+./server-local/plugins/zMenu/inventories/examples
+./server-local/plugins/zMenu/items
+./server-local/plugins/zMenu/patterns
+./tools
+
+== ARCHIVOS (bytes + ruta) ==
+2176	./.geminiignore
+503	./.gitattributes
+5944	./.github/workflows/sync-analisis.yml
+2237	./.gitignore
+2700	./CONTRIBUTING.md
+3896	./GEMINI.md
+5580	./README.md
+4723	./assets-source/00_LEEME_GUIA_GENERAL.txt
+3411	./assets-source/01_MINERALES/INSTRUCCIONES.txt
+158947	./assets-source/01_MINERALES/PALETA_MAESTRA_MINERALES.png
+295189	./assets-source/01_MINERALES/PREVIEW_TODOS_MINERALES.png
+3470	./assets-source/01_MINERALES/cobalto/INSTRUCCIONES.txt
+265	./assets-source/01_MINERALES/cobalto/block.png
+293	./assets-source/01_MINERALES/cobalto/ingot.png
+650	./assets-source/01_MINERALES/cobalto/ore.png
+27759	./assets-source/01_MINERALES/cobalto/paleta_cobalto.png
+323	./assets-source/01_MINERALES/cobalto/raw.png
+3502	./assets-source/01_MINERALES/iridio_platino/INSTRUCCIONES.txt
+397	./assets-source/01_MINERALES/iridio_platino/block.png
+320	./assets-source/01_MINERALES/iridio_platino/ingot.png
+602	./assets-source/01_MINERALES/iridio_platino/ore.png
+29193	./assets-source/01_MINERALES/iridio_platino/paleta_iridio_platino.png
+336	./assets-source/01_MINERALES/iridio_platino/raw.png
+3461	./assets-source/01_MINERALES/osmio/INSTRUCCIONES.txt
+254	./assets-source/01_MINERALES/osmio/block.png
+294	./assets-source/01_MINERALES/osmio/ingot.png
+610	./assets-source/01_MINERALES/osmio/ore.png
+28317	./assets-source/01_MINERALES/osmio/paleta_osmio.png
+329	./assets-source/01_MINERALES/osmio/raw.png
+3383	./assets-source/01_MINERALES/titanio/INSTRUCCIONES.txt
+217	./assets-source/01_MINERALES/titanio/block.png
+267	./assets-source/01_MINERALES/titanio/ingot.png
+552	./assets-source/01_MINERALES/titanio/ore.png
+25932	./assets-source/01_MINERALES/titanio/paleta_titanio.png
+287	./assets-source/01_MINERALES/titanio/raw.png
+3371	./assets-source/01_MINERALES/tungsteno/INSTRUCCIONES.txt
+212	./assets-source/01_MINERALES/tungsteno/block.png
+277	./assets-source/01_MINERALES/tungsteno/ingot.png
+569	./assets-source/01_MINERALES/tungsteno/ore.png
+31465	./assets-source/01_MINERALES/tungsteno/paleta_tungsteno.png
+294	./assets-source/01_MINERALES/tungsteno/raw.png
+2711	./assets-source/02_BLOQUES_PROTECCION/INSTRUCCIONES.txt
+212885	./assets-source/02_BLOQUES_PROTECCION/PREVIEW_BLOQUES_PROTECCION.png
+3897	./assets-source/02_BLOQUES_PROTECCION/apacheta_25x25/INSTRUCCIONES.txt
+269	./assets-source/02_BLOQUES_PROTECCION/apacheta_25x25/bottom.png
+27759	./assets-source/02_BLOQUES_PROTECCION/apacheta_25x25/paleta_cobalto.png
+447	./assets-source/02_BLOQUES_PROTECCION/apacheta_25x25/side.png
+407	./assets-source/02_BLOQUES_PROTECCION/apacheta_25x25/top.png
+3807	./assets-source/02_BLOQUES_PROTECCION/hito_10x10/INSTRUCCIONES.txt
+237	./assets-source/02_BLOQUES_PROTECCION/hito_10x10/bottom.png
+357	./assets-source/02_BLOQUES_PROTECCION/hito_10x10/side.png
+332	./assets-source/02_BLOQUES_PROTECCION/hito_10x10/top.png
+3976	./assets-source/02_BLOQUES_PROTECCION/monolito_50x50/INSTRUCCIONES.txt
+399	./assets-source/02_BLOQUES_PROTECCION/monolito_50x50/bottom.png
+28317	./assets-source/02_BLOQUES_PROTECCION/monolito_50x50/paleta_osmio.png
+491	./assets-source/02_BLOQUES_PROTECCION/monolito_50x50/side.png
+467	./assets-source/02_BLOQUES_PROTECCION/monolito_50x50/top.png
+3586	./assets-source/03_CONSTRUCCION_PERUANA/INSTRUCCIONES.txt
+108358	./assets-source/03_CONSTRUCCION_PERUANA/PALETA_CONSTRUCCION_PERUANA.png
+219734	./assets-source/03_CONSTRUCCION_PERUANA/PREVIEW_CONSTRUCCION_PERUANA.png
+323	./assets-source/03_CONSTRUCCION_PERUANA/adobe_brick.png
+342	./assets-source/03_CONSTRUCCION_PERUANA/aguayo_block.png
+348	./assets-source/03_CONSTRUCCION_PERUANA/algarrobo_planks.png
+271	./assets-source/03_CONSTRUCCION_PERUANA/andean_roof_tile.png
+391	./assets-source/03_CONSTRUCCION_PERUANA/carved_sillar.png
+3669	./assets-source/03_CONSTRUCCION_PERUANA/paletas_arquitectura.json
+318	./assets-source/03_CONSTRUCCION_PERUANA/puno_slate.png
+377	./assets-source/03_CONSTRUCCION_PERUANA/sacsayhuaman_stone.png
+291	./assets-source/03_CONSTRUCCION_PERUANA/sillar_block.png
+3555	./assets-source/04_DECORACION_Y_MUEBLES/INSTRUCCIONES.txt
+191787	./assets-source/04_DECORACION_Y_MUEBLES/PREVIEW_MUEBLES_3D.png
+21408	./assets-source/04_DECORACION_Y_MUEBLES/algarrobo_bench.json
+563	./assets-source/04_DECORACION_Y_MUEBLES/algarrobo_bench.png
+18197	./assets-source/04_DECORACION_Y_MUEBLES/bandera_peru.json
+715	./assets-source/04_DECORACION_Y_MUEBLES/bandera_peru.png
+22681	./assets-source/04_DECORACION_Y_MUEBLES/cabeza_clava.json
+835	./assets-source/04_DECORACION_Y_MUEBLES/cabeza_clava.png
+18019	./assets-source/04_DECORACION_Y_MUEBLES/chicheria_table.json
+968	./assets-source/04_DECORACION_Y_MUEBLES/chicheria_table.png
+34676	./assets-source/04_DECORACION_Y_MUEBLES/jaba_chicha.json
+643	./assets-source/04_DECORACION_Y_MUEBLES/jaba_chicha.png
+21354	./assets-source/04_DECORACION_Y_MUEBLES/miner_lantern.json
+557	./assets-source/04_DECORACION_Y_MUEBLES/miner_lantern.png
+18457	./assets-source/04_DECORACION_Y_MUEBLES/neon_sign_chicha.json
+683	./assets-source/04_DECORACION_Y_MUEBLES/neon_sign_chicha.png
+28566	./assets-source/04_DECORACION_Y_MUEBLES/retablo_ayacuchano.json
+1067	./assets-source/04_DECORACION_Y_MUEBLES/retablo_ayacuchano.png
+3058	./assets-source/05_CONSUMIBLES_PERUANOS/INSTRUCCIONES.txt
+145407	./assets-source/05_CONSUMIBLES_PERUANOS/PREVIEW_CONSUMIBLES.png
+13464	./assets-source/05_CONSUMIBLES_PERUANOS/buff_expira.ogg
+2261	./assets-source/05_CONSUMIBLES_PERUANOS/causa_limena/INSTRUCCIONES.txt
+322	./assets-source/05_CONSUMIBLES_PERUANOS/causa_limena/icon.png
+2307	./assets-source/05_CONSUMIBLES_PERUANOS/ceviche/INSTRUCCIONES.txt
+308	./assets-source/05_CONSUMIBLES_PERUANOS/ceviche/icon.png
+2230	./assets-source/05_CONSUMIBLES_PERUANOS/inca_kola/INSTRUCCIONES.txt
+249	./assets-source/05_CONSUMIBLES_PERUANOS/inca_kola/icon.png
+2327	./assets-source/05_CONSUMIBLES_PERUANOS/mate_de_coca/INSTRUCCIONES.txt
+320	./assets-source/05_CONSUMIBLES_PERUANOS/mate_de_coca/icon.png
+3153	./assets-source/06_ARMADURAS_CLASES/INSTRUCCIONES.txt
+72533	./assets-source/06_ARMADURAS_CLASES/PREVIEW_ARMADURAS.png
+6962	./assets-source/06_ARMADURAS_CLASES/PREVIEW_ARMADURAS_EQUIPADAS.png
+4676	./assets-source/06_ARMADURAS_CLASES/set_ligero_titanio/INSTRUCCIONES.txt
+245	./assets-source/06_ARMADURAS_CLASES/set_ligero_titanio/boots.png
+294	./assets-source/06_ARMADURAS_CLASES/set_ligero_titanio/chestplate.png
+40487	./assets-source/06_ARMADURAS_CLASES/set_ligero_titanio/helm3d_titanium.json
+488	./assets-source/06_ARMADURAS_CLASES/set_ligero_titanio/helm3d_titanium.png
+303	./assets-source/06_ARMADURAS_CLASES/set_ligero_titanio/helmet.png
+1938	./assets-source/06_ARMADURAS_CLASES/set_ligero_titanio/humanoid_leggings_titanium.png
+5019	./assets-source/06_ARMADURAS_CLASES/set_ligero_titanio/humanoid_titanium.png
+945	./assets-source/06_ARMADURAS_CLASES/set_ligero_titanio/layer_1.png
+420	./assets-source/06_ARMADURAS_CLASES/set_ligero_titanio/layer_2.png
+290	./assets-source/06_ARMADURAS_CLASES/set_ligero_titanio/leggings.png
+25932	./assets-source/06_ARMADURAS_CLASES/set_ligero_titanio/paleta_titanio.png
+517548	./assets-source/06_ARMADURAS_CLASES/set_ligero_titanio/reference_full.png
+232	./assets-source/06_ARMADURAS_CLASES/set_ligero_titanio/titanium_boots.png
+358	./assets-source/06_ARMADURAS_CLASES/set_ligero_titanio/titanium_chestplate.png
+314	./assets-source/06_ARMADURAS_CLASES/set_ligero_titanio/titanium_helmet.png
+267	./assets-source/06_ARMADURAS_CLASES/set_ligero_titanio/titanium_leggings.png
+4705	./assets-source/06_ARMADURAS_CLASES/set_magico_cobalto/INSTRUCCIONES.txt
+255	./assets-source/06_ARMADURAS_CLASES/set_magico_cobalto/boots.png
+399	./assets-source/06_ARMADURAS_CLASES/set_magico_cobalto/chestplate.png
+274	./assets-source/06_ARMADURAS_CLASES/set_magico_cobalto/cobalt_boots.png
+396	./assets-source/06_ARMADURAS_CLASES/set_magico_cobalto/cobalt_chestplate.png
+304	./assets-source/06_ARMADURAS_CLASES/set_magico_cobalto/cobalt_helmet.png
+231	./assets-source/06_ARMADURAS_CLASES/set_magico_cobalto/cobalt_leggings.png
+32265	./assets-source/06_ARMADURAS_CLASES/set_magico_cobalto/helm3d_cobalt.json
+493	./assets-source/06_ARMADURAS_CLASES/set_magico_cobalto/helm3d_cobalt.png
+285	./assets-source/06_ARMADURAS_CLASES/set_magico_cobalto/helmet.png
+4176	./assets-source/06_ARMADURAS_CLASES/set_magico_cobalto/humanoid_cobalt.png
+1632	./assets-source/06_ARMADURAS_CLASES/set_magico_cobalto/humanoid_leggings_cobalt.png
+963	./assets-source/06_ARMADURAS_CLASES/set_magico_cobalto/layer_1.png
+398	./assets-source/06_ARMADURAS_CLASES/set_magico_cobalto/layer_2.png
+275	./assets-source/06_ARMADURAS_CLASES/set_magico_cobalto/leggings.png
+27759	./assets-source/06_ARMADURAS_CLASES/set_magico_cobalto/paleta_cobalto.png
+28317	./assets-source/06_ARMADURAS_CLASES/set_magico_cobalto/paleta_osmio.png
+1944178	./assets-source/06_ARMADURAS_CLASES/set_magico_cobalto/reference_full.png
+4845	./assets-source/06_ARMADURAS_CLASES/set_pesado_tungsteno/INSTRUCCIONES.txt
+254	./assets-source/06_ARMADURAS_CLASES/set_pesado_tungsteno/boots.png
+379	./assets-source/06_ARMADURAS_CLASES/set_pesado_tungsteno/chestplate.png
+28783	./assets-source/06_ARMADURAS_CLASES/set_pesado_tungsteno/helm3d_tungsten.json
+577	./assets-source/06_ARMADURAS_CLASES/set_pesado_tungsteno/helm3d_tungsten.png
+299	./assets-source/06_ARMADURAS_CLASES/set_pesado_tungsteno/helmet.png
+1727	./assets-source/06_ARMADURAS_CLASES/set_pesado_tungsteno/humanoid_leggings_tungsten.png
+4033	./assets-source/06_ARMADURAS_CLASES/set_pesado_tungsteno/humanoid_tungsten.png
+1007	./assets-source/06_ARMADURAS_CLASES/set_pesado_tungsteno/layer_1.png
+404	./assets-source/06_ARMADURAS_CLASES/set_pesado_tungsteno/layer_2.png
+327	./assets-source/06_ARMADURAS_CLASES/set_pesado_tungsteno/leggings.png
+28317	./assets-source/06_ARMADURAS_CLASES/set_pesado_tungsteno/paleta_osmio.png
+31465	./assets-source/06_ARMADURAS_CLASES/set_pesado_tungsteno/paleta_tungsteno.png
+1560000	./assets-source/06_ARMADURAS_CLASES/set_pesado_tungsteno/reference_full.png
+215	./assets-source/06_ARMADURAS_CLASES/set_pesado_tungsteno/tungsten_boots.png
+374	./assets-source/06_ARMADURAS_CLASES/set_pesado_tungsteno/tungsten_chestplate.png
+239	./assets-source/06_ARMADURAS_CLASES/set_pesado_tungsteno/tungsten_helmet.png
+258	./assets-source/06_ARMADURAS_CLASES/set_pesado_tungsteno/tungsten_leggings.png
+4764	./assets-source/06_ARMADURAS_CLASES/set_reliquia_iridio/INSTRUCCIONES.txt
+259	./assets-source/06_ARMADURAS_CLASES/set_reliquia_iridio/boots.png
+390	./assets-source/06_ARMADURAS_CLASES/set_reliquia_iridio/chestplate.png
+41590	./assets-source/06_ARMADURAS_CLASES/set_reliquia_iridio/helm3d_iridium.json
+428	./assets-source/06_ARMADURAS_CLASES/set_reliquia_iridio/helm3d_iridium.png
+297	./assets-source/06_ARMADURAS_CLASES/set_reliquia_iridio/helmet.png
+4960	./assets-source/06_ARMADURAS_CLASES/set_reliquia_iridio/humanoid_iridium.png
+2040	./assets-source/06_ARMADURAS_CLASES/set_reliquia_iridio/humanoid_leggings_iridium.png
+218	./assets-source/06_ARMADURAS_CLASES/set_reliquia_iridio/iridium_boots.png
+317	./assets-source/06_ARMADURAS_CLASES/set_reliquia_iridio/iridium_chestplate.png
+302	./assets-source/06_ARMADURAS_CLASES/set_reliquia_iridio/iridium_helmet.png
+269	./assets-source/06_ARMADURAS_CLASES/set_reliquia_iridio/iridium_leggings.png
+1032	./assets-source/06_ARMADURAS_CLASES/set_reliquia_iridio/layer_1.png
+443	./assets-source/06_ARMADURAS_CLASES/set_reliquia_iridio/layer_2.png
+287	./assets-source/06_ARMADURAS_CLASES/set_reliquia_iridio/leggings.png
+29193	./assets-source/06_ARMADURAS_CLASES/set_reliquia_iridio/paleta_iridio_platino.png
+1573468	./assets-source/06_ARMADURAS_CLASES/set_reliquia_iridio/reference_full.png
+3591	./assets-source/07_ARMAS_Y_HERRAMIENTAS/INSTRUCCIONES.txt
+78279	./assets-source/07_ARMAS_Y_HERRAMIENTAS/PREVIEW_ARMAS.png
+4721	./assets-source/07_ARMAS_Y_HERRAMIENTAS/baculo_amaru/INSTRUCCIONES.txt
+33685	./assets-source/07_ARMAS_Y_HERRAMIENTAS/baculo_amaru/amaru_staff_3d.json
+625	./assets-source/07_ARMAS_Y_HERRAMIENTAS/baculo_amaru/amaru_staff_3d.png
+266	./assets-source/07_ARMAS_Y_HERRAMIENTAS/baculo_amaru/amaru_staff_icon.png
+9782	./assets-source/07_ARMAS_Y_HERRAMIENTAS/baculo_amaru/equipar.ogg
+12983	./assets-source/07_ARMAS_Y_HERRAMIENTAS/baculo_amaru/golpe_critico_pasiva.ogg
+8961	./assets-source/07_ARMAS_Y_HERRAMIENTAS/baculo_amaru/golpe_normal.ogg
+18111	./assets-source/07_ARMAS_Y_HERRAMIENTAS/baculo_amaru/habilidad_activa.ogg
+27759	./assets-source/07_ARMAS_Y_HERRAMIENTAS/baculo_amaru/paleta_cobalto.png
+29193	./assets-source/07_ARMAS_Y_HERRAMIENTAS/baculo_amaru/paleta_iridio_platino.png
+252	./assets-source/07_ARMAS_Y_HERRAMIENTAS/baculo_amaru/reference.png
+4708	./assets-source/07_ARMAS_Y_HERRAMIENTAS/baston_cobalto/INSTRUCCIONES.txt
+28587	./assets-source/07_ARMAS_Y_HERRAMIENTAS/baston_cobalto/cobalt_staff_3d.json
+591	./assets-source/07_ARMAS_Y_HERRAMIENTAS/baston_cobalto/cobalt_staff_3d.png
+225	./assets-source/07_ARMAS_Y_HERRAMIENTAS/baston_cobalto/cobalt_staff_icon.png
+10061	./assets-source/07_ARMAS_Y_HERRAMIENTAS/baston_cobalto/equipar.ogg
+12076	./assets-source/07_ARMAS_Y_HERRAMIENTAS/baston_cobalto/golpe_critico_pasiva.ogg
+9469	./assets-source/07_ARMAS_Y_HERRAMIENTAS/baston_cobalto/golpe_normal.ogg
+16403	./assets-source/07_ARMAS_Y_HERRAMIENTAS/baston_cobalto/habilidad_activa.ogg
+27759	./assets-source/07_ARMAS_Y_HERRAMIENTAS/baston_cobalto/paleta_cobalto.png
+28317	./assets-source/07_ARMAS_Y_HERRAMIENTAS/baston_cobalto/paleta_osmio.png
+259	./assets-source/07_ARMAS_Y_HERRAMIENTAS/baston_cobalto/reference.png
+4680	./assets-source/07_ARMAS_Y_HERRAMIENTAS/espada_escarcha/INSTRUCCIONES.txt
+9630	./assets-source/07_ARMAS_Y_HERRAMIENTAS/espada_escarcha/equipar.ogg
+29342	./assets-source/07_ARMAS_Y_HERRAMIENTAS/espada_escarcha/frost_blade_3d.json
+535	./assets-source/07_ARMAS_Y_HERRAMIENTAS/espada_escarcha/frost_blade_3d.png
+235	./assets-source/07_ARMAS_Y_HERRAMIENTAS/espada_escarcha/frost_blade_icon.png
+14254	./assets-source/07_ARMAS_Y_HERRAMIENTAS/espada_escarcha/golpe_critico_pasiva.ogg
+9653	./assets-source/07_ARMAS_Y_HERRAMIENTAS/espada_escarcha/golpe_normal.ogg
+16574	./assets-source/07_ARMAS_Y_HERRAMIENTAS/espada_escarcha/habilidad_activa.ogg
+28317	./assets-source/07_ARMAS_Y_HERRAMIENTAS/espada_escarcha/paleta_osmio.png
+25932	./assets-source/07_ARMAS_Y_HERRAMIENTAS/espada_escarcha/paleta_titanio.png
+262	./assets-source/07_ARMAS_Y_HERRAMIENTAS/espada_escarcha/reference.png
+4736	./assets-source/07_ARMAS_Y_HERRAMIENTAS/espada_fuego_andino/INSTRUCCIONES.txt
+9270	./assets-source/07_ARMAS_Y_HERRAMIENTAS/espada_fuego_andino/equipar.ogg
+11379	./assets-source/07_ARMAS_Y_HERRAMIENTAS/espada_fuego_andino/golpe_critico_pasiva.ogg
+9647	./assets-source/07_ARMAS_Y_HERRAMIENTAS/espada_fuego_andino/golpe_normal.ogg
+16131	./assets-source/07_ARMAS_Y_HERRAMIENTAS/espada_fuego_andino/habilidad_activa.ogg
+28317	./assets-source/07_ARMAS_Y_HERRAMIENTAS/espada_fuego_andino/paleta_osmio.png
+31465	./assets-source/07_ARMAS_Y_HERRAMIENTAS/espada_fuego_andino/paleta_tungsteno.png
+342	./assets-source/07_ARMAS_Y_HERRAMIENTAS/espada_fuego_andino/reference.png
+33464	./assets-source/07_ARMAS_Y_HERRAMIENTAS/espada_fuego_andino/solar_blade_3d.json
+582	./assets-source/07_ARMAS_Y_HERRAMIENTAS/espada_fuego_andino/solar_blade_3d.png
+276	./assets-source/07_ARMAS_Y_HERRAMIENTAS/espada_fuego_andino/solar_blade_icon.png
+4653	./assets-source/07_ARMAS_Y_HERRAMIENTAS/guadana_titanio/INSTRUCCIONES.txt
+8442	./assets-source/07_ARMAS_Y_HERRAMIENTAS/guadana_titanio/equipar.ogg
+9364	./assets-source/07_ARMAS_Y_HERRAMIENTAS/guadana_titanio/golpe_critico_pasiva.ogg
+9695	./assets-source/07_ARMAS_Y_HERRAMIENTAS/guadana_titanio/golpe_normal.ogg
+16080	./assets-source/07_ARMAS_Y_HERRAMIENTAS/guadana_titanio/habilidad_activa.ogg
+28317	./assets-source/07_ARMAS_Y_HERRAMIENTAS/guadana_titanio/paleta_osmio.png
+25932	./assets-source/07_ARMAS_Y_HERRAMIENTAS/guadana_titanio/paleta_titanio.png
+262	./assets-source/07_ARMAS_Y_HERRAMIENTAS/guadana_titanio/reference.png
+29195	./assets-source/07_ARMAS_Y_HERRAMIENTAS/guadana_titanio/titanium_scythe_3d.json
+641	./assets-source/07_ARMAS_Y_HERRAMIENTAS/guadana_titanio/titanium_scythe_3d.png
+311	./assets-source/07_ARMAS_Y_HERRAMIENTAS/guadana_titanio/titanium_scythe_icon.png
+4725	./assets-source/07_ARMAS_Y_HERRAMIENTAS/guadana_tunche/INSTRUCCIONES.txt
+8412	./assets-source/07_ARMAS_Y_HERRAMIENTAS/guadana_tunche/equipar.ogg
+12006	./assets-source/07_ARMAS_Y_HERRAMIENTAS/guadana_tunche/golpe_critico_pasiva.ogg
+9606	./assets-source/07_ARMAS_Y_HERRAMIENTAS/guadana_tunche/golpe_normal.ogg
+15771	./assets-source/07_ARMAS_Y_HERRAMIENTAS/guadana_tunche/habilidad_activa.ogg
+29193	./assets-source/07_ARMAS_Y_HERRAMIENTAS/guadana_tunche/paleta_iridio_platino.png
+25932	./assets-source/07_ARMAS_Y_HERRAMIENTAS/guadana_tunche/paleta_titanio.png
+310	./assets-source/07_ARMAS_Y_HERRAMIENTAS/guadana_tunche/reference.png
+31264	./assets-source/07_ARMAS_Y_HERRAMIENTAS/guadana_tunche/tunche_scythe_3d.json
+650	./assets-source/07_ARMAS_Y_HERRAMIENTAS/guadana_tunche/tunche_scythe_3d.png
+284	./assets-source/07_ARMAS_Y_HERRAMIENTAS/guadana_tunche/tunche_scythe_icon.png
+4736	./assets-source/07_ARMAS_Y_HERRAMIENTAS/hoja_reliquia_inti/INSTRUCCIONES.txt
+8933	./assets-source/07_ARMAS_Y_HERRAMIENTAS/hoja_reliquia_inti/equipar.ogg
+10105	./assets-source/07_ARMAS_Y_HERRAMIENTAS/hoja_reliquia_inti/golpe_critico_pasiva.ogg
+8999	./assets-source/07_ARMAS_Y_HERRAMIENTAS/hoja_reliquia_inti/golpe_normal.ogg
+15157	./assets-source/07_ARMAS_Y_HERRAMIENTAS/hoja_reliquia_inti/habilidad_activa.ogg
+31907	./assets-source/07_ARMAS_Y_HERRAMIENTAS/hoja_reliquia_inti/inti_relic_sword_3d.json
+585	./assets-source/07_ARMAS_Y_HERRAMIENTAS/hoja_reliquia_inti/inti_relic_sword_3d.png
+225	./assets-source/07_ARMAS_Y_HERRAMIENTAS/hoja_reliquia_inti/inti_relic_sword_icon.png
+29193	./assets-source/07_ARMAS_Y_HERRAMIENTAS/hoja_reliquia_inti/paleta_iridio_platino.png
+289	./assets-source/07_ARMAS_Y_HERRAMIENTAS/hoja_reliquia_inti/reference.png
+4787	./assets-source/07_ARMAS_Y_HERRAMIENTAS/pico_del_muki/INSTRUCCIONES.txt
+8867	./assets-source/07_ARMAS_Y_HERRAMIENTAS/pico_del_muki/equipar.ogg
+9761	./assets-source/07_ARMAS_Y_HERRAMIENTAS/pico_del_muki/golpe_critico_pasiva.ogg
+9519	./assets-source/07_ARMAS_Y_HERRAMIENTAS/pico_del_muki/golpe_normal.ogg
+15518	./assets-source/07_ARMAS_Y_HERRAMIENTAS/pico_del_muki/habilidad_activa.ogg
+28782	./assets-source/07_ARMAS_Y_HERRAMIENTAS/pico_del_muki/muki_pickaxe_3d.json
+655	./assets-source/07_ARMAS_Y_HERRAMIENTAS/pico_del_muki/muki_pickaxe_3d.png
+261	./assets-source/07_ARMAS_Y_HERRAMIENTAS/pico_del_muki/muki_pickaxe_icon.png
+28317	./assets-source/07_ARMAS_Y_HERRAMIENTAS/pico_del_muki/paleta_osmio.png
+31465	./assets-source/07_ARMAS_Y_HERRAMIENTAS/pico_del_muki/paleta_tungsteno.png
+319	./assets-source/07_ARMAS_Y_HERRAMIENTAS/pico_del_muki/reference.png
+3710	./assets-source/08_JEFES_Y_MOBS/INSTRUCCIONES.txt
+22758	./assets-source/08_JEFES_Y_MOBS/chamo_skeleton/chamo_skeleton.bbmodel
+21620	./assets-source/08_JEFES_Y_MOBS/cuy/cuy.bbmodel
+4821	./assets-source/08_JEFES_Y_MOBS/jefe_centinela_vacio/INSTRUCCIONES.txt
+11974	./assets-source/08_JEFES_Y_MOBS/jefe_centinela_vacio/ataque_impacto.ogg
+21712	./assets-source/08_JEFES_Y_MOBS/jefe_centinela_vacio/muerte.ogg
+618504	./assets-source/08_JEFES_Y_MOBS/jefe_centinela_vacio/reference.png
+23688	./assets-source/08_JEFES_Y_MOBS/jefe_centinela_vacio/spawn_rugido.ogg
+19663	./assets-source/08_JEFES_Y_MOBS/jefe_centinela_vacio/telegrafia_aviso.ogg
+43436	./assets-source/08_JEFES_Y_MOBS/jefe_centinela_vacio/void_sentinel.bbmodel
+4867	./assets-source/08_JEFES_Y_MOBS/jefe_chullachaqui/INSTRUCCIONES.txt
+10796	./assets-source/08_JEFES_Y_MOBS/jefe_chullachaqui/ataque_impacto.ogg
+76471	./assets-source/08_JEFES_Y_MOBS/jefe_chullachaqui/chullachaqui.bbmodel
+25212	./assets-source/08_JEFES_Y_MOBS/jefe_chullachaqui/muerte.ogg
+856176	./assets-source/08_JEFES_Y_MOBS/jefe_chullachaqui/reference.png
+18716	./assets-source/08_JEFES_Y_MOBS/jefe_chullachaqui/spawn_rugido.ogg
+20476	./assets-source/08_JEFES_Y_MOBS/jefe_chullachaqui/telegrafia_aviso.ogg
+4924	./assets-source/08_JEFES_Y_MOBS/jefe_supay_azufre/INSTRUCCIONES.txt
+14302	./assets-source/08_JEFES_Y_MOBS/jefe_supay_azufre/ataque_impacto.ogg
+318	./assets-source/08_JEFES_Y_MOBS/jefe_supay_azufre/drop_catalizador_azufre.png
+21884	./assets-source/08_JEFES_Y_MOBS/jefe_supay_azufre/muerte.ogg
+31465	./assets-source/08_JEFES_Y_MOBS/jefe_supay_azufre/paleta_tungsteno.png
+806589	./assets-source/08_JEFES_Y_MOBS/jefe_supay_azufre/reference.png
+27013	./assets-source/08_JEFES_Y_MOBS/jefe_supay_azufre/spawn_rugido.ogg
+63294	./assets-source/08_JEFES_Y_MOBS/jefe_supay_azufre/supay_nether.bbmodel
+15722	./assets-source/08_JEFES_Y_MOBS/jefe_supay_azufre/telegrafia_aviso.ogg
+3097	./assets-source/08_JEFES_Y_MOBS/mobs_la_rinconada/INSTRUCCIONES.txt
+43444	./assets-source/08_JEFES_Y_MOBS/mobs_la_rinconada/espectro_altura.bbmodel
+17998	./assets-source/08_JEFES_Y_MOBS/mobs_la_rinconada/espectro_altura_aullido.ogg
+43603	./assets-source/08_JEFES_Y_MOBS/mobs_la_rinconada/golem_escarcha.bbmodel
+13055	./assets-source/08_JEFES_Y_MOBS/mobs_la_rinconada/golem_escarcha_golpe.ogg
+47587	./assets-source/08_JEFES_Y_MOBS/mobs_la_rinconada/minero_congelado.bbmodel
+19967	./assets-source/08_JEFES_Y_MOBS/mobs_la_rinconada/minero_congelado_paso.ogg
+899539	./assets-source/08_JEFES_Y_MOBS/mobs_la_rinconada/reference_espectro_altura.png
+844099	./assets-source/08_JEFES_Y_MOBS/mobs_la_rinconada/reference_golem_escarcha.png
+1171978	./assets-source/08_JEFES_Y_MOBS/mobs_la_rinconada/reference_minero_congelado.png
+15260	./assets-source/08_JEFES_Y_MOBS/montura_condor/montura_condor.bbmodel
+17604	./assets-source/08_JEFES_Y_MOBS/montura_llama/montura_llama.bbmodel
+5366	./assets-source/08_JEFES_Y_MOBS/world_boss_amaru/INSTRUCCIONES.txt
+102463	./assets-source/08_JEFES_Y_MOBS/world_boss_amaru/amaru_boss.bbmodel
+18074	./assets-source/08_JEFES_Y_MOBS/world_boss_amaru/ataque_impacto.ogg
+20588	./assets-source/08_JEFES_Y_MOBS/world_boss_amaru/cambio_fase.ogg
+277	./assets-source/08_JEFES_Y_MOBS/world_boss_amaru/drop_escama_amaru.png
+23487	./assets-source/08_JEFES_Y_MOBS/world_boss_amaru/muerte.ogg
+29193	./assets-source/08_JEFES_Y_MOBS/world_boss_amaru/paleta_iridio_platino.png
+926308	./assets-source/08_JEFES_Y_MOBS/world_boss_amaru/reference.png
+26585	./assets-source/08_JEFES_Y_MOBS/world_boss_amaru/spawn_rugido.ogg
+14995	./assets-source/08_JEFES_Y_MOBS/world_boss_amaru/telegrafia_aviso.ogg
+5330	./assets-source/08_JEFES_Y_MOBS/world_boss_el_muki/INSTRUCCIONES.txt
+9786	./assets-source/08_JEFES_Y_MOBS/world_boss_el_muki/ataque_impacto.ogg
+25828	./assets-source/08_JEFES_Y_MOBS/world_boss_el_muki/cambio_fase.ogg
+359	./assets-source/08_JEFES_Y_MOBS/world_boss_el_muki/drop_corazon_osmio.png
+91649	./assets-source/08_JEFES_Y_MOBS/world_boss_el_muki/el_muki.bbmodel
+23893	./assets-source/08_JEFES_Y_MOBS/world_boss_el_muki/muerte.ogg
+28317	./assets-source/08_JEFES_Y_MOBS/world_boss_el_muki/paleta_osmio.png
+31465	./assets-source/08_JEFES_Y_MOBS/world_boss_el_muki/paleta_tungsteno.png
+793957	./assets-source/08_JEFES_Y_MOBS/world_boss_el_muki/reference.png
+19770	./assets-source/08_JEFES_Y_MOBS/world_boss_el_muki/spawn_rugido.ogg
+20164	./assets-source/08_JEFES_Y_MOBS/world_boss_el_muki/telegrafia_aviso.ogg
+5368	./assets-source/08_JEFES_Y_MOBS/world_boss_el_tunche/INSTRUCCIONES.txt
+14352	./assets-source/08_JEFES_Y_MOBS/world_boss_el_tunche/ataque_impacto.ogg
+20056	./assets-source/08_JEFES_Y_MOBS/world_boss_el_tunche/cambio_fase.ogg
+330	./assets-source/08_JEFES_Y_MOBS/world_boss_el_tunche/drop_alma_silbante.png
+66338	./assets-source/08_JEFES_Y_MOBS/world_boss_el_tunche/el_tunche.bbmodel
+21554	./assets-source/08_JEFES_Y_MOBS/world_boss_el_tunche/muerte.ogg
+28317	./assets-source/08_JEFES_Y_MOBS/world_boss_el_tunche/paleta_osmio.png
+25932	./assets-source/08_JEFES_Y_MOBS/world_boss_el_tunche/paleta_titanio.png
+833103	./assets-source/08_JEFES_Y_MOBS/world_boss_el_tunche/reference.png
+21758	./assets-source/08_JEFES_Y_MOBS/world_boss_el_tunche/spawn_rugido.ogg
+18992	./assets-source/08_JEFES_Y_MOBS/world_boss_el_tunche/telegrafia_aviso.ogg
+2563	./assets-source/09_NPCS_Y_SKINS/INSTRUCCIONES.txt
+4529	./assets-source/09_NPCS_Y_SKINS/las_cucardas_aldeanas/INSTRUCCIONES.txt
+344	./assets-source/09_NPCS_Y_SKINS/las_cucardas_aldeanas/NOTAS_DISENO.txt
+645	./assets-source/09_NPCS_Y_SKINS/las_cucardas_aldeanas/cucarda_1.png
+584	./assets-source/09_NPCS_Y_SKINS/las_cucardas_aldeanas/cucarda_2.png
+1535	./assets-source/09_NPCS_Y_SKINS/las_cucardas_aldeanas/cucarda_3.png
+1587	./assets-source/09_NPCS_Y_SKINS/las_cucardas_aldeanas/cucarda_4.png
+705	./assets-source/09_NPCS_Y_SKINS/las_cucardas_aldeanas/cucarda_5.png
+1450	./assets-source/09_NPCS_Y_SKINS/las_cucardas_aldeanas/cucarda_6.png
+15405	./assets-source/09_NPCS_Y_SKINS/las_cucardas_aldeanas/sonido_corazon_extra.ogg
+11397	./assets-source/09_NPCS_Y_SKINS/las_cucardas_aldeanas/sonido_servicio.ogg
+3550	./assets-source/09_NPCS_Y_SKINS/paisana_jacinta_rinconada/INSTRUCCIONES.txt
+11365	./assets-source/09_NPCS_Y_SKINS/paisana_jacinta_rinconada/saludo_jacinta.ogg
+4294	./assets-source/09_NPCS_Y_SKINS/paisana_jacinta_rinconada/skin_paisana_jacinta.png
+3585	./assets-source/09_NPCS_Y_SKINS/pedro_castillo_spawn/INSTRUCCIONES.txt
+4888	./assets-source/09_NPCS_Y_SKINS/pedro_castillo_spawn/pedro-castillo.png
+22689	./assets-source/09_NPCS_Y_SKINS/pedro_castillo_spawn/saludo_pedro.ogg
+2661	./assets-source/10_HUD_Y_MENUS_GUI/INSTRUCCIONES.txt
+159827	./assets-source/10_HUD_Y_MENUS_GUI/PREVIEW_FASE1_UIKIT.png
+128249	./assets-source/10_HUD_Y_MENUS_GUI/PREVIEW_HUD_MENUS.png
+2535	./assets-source/10_HUD_Y_MENUS_GUI/betterhud_pantallas/INSTRUCCIONES.txt
+242201	./assets-source/10_HUD_Y_MENUS_GUI/betterhud_pantallas/PREVIEW_FASE2_BETTERHUD.png
+536	./assets-source/10_HUD_Y_MENUS_GUI/betterhud_pantallas/boss_banner_bg.png
+252	./assets-source/10_HUD_Y_MENUS_GUI/betterhud_pantallas/coca_buff_icon.png
+330	./assets-source/10_HUD_Y_MENUS_GUI/betterhud_pantallas/hud_buff_causa_limena.png
+328	./assets-source/10_HUD_Y_MENUS_GUI/betterhud_pantallas/hud_buff_ceviche.png
+257	./assets-source/10_HUD_Y_MENUS_GUI/betterhud_pantallas/hud_buff_inca_kola.png
+330	./assets-source/10_HUD_Y_MENUS_GUI/betterhud_pantallas/hud_buff_mate_coca.png
+500	./assets-source/10_HUD_Y_MENUS_GUI/betterhud_pantallas/hud_panel_bg.png
+159	./assets-source/10_HUD_Y_MENUS_GUI/betterhud_pantallas/mana_bar.png
+355	./assets-source/10_HUD_Y_MENUS_GUI/betterhud_pantallas/mana_empty.png
+188	./assets-source/10_HUD_Y_MENUS_GUI/betterhud_pantallas/soroche_bar.png
+358	./assets-source/10_HUD_Y_MENUS_GUI/betterhud_pantallas/soroche_empty.png
+2903	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/INSTRUCCIONES.txt
+250241	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/PREVIEW_FASE3_GUIS_WIREFRAME.png
+1301	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/gui_bosses.png
+1284	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/gui_confirm.png
+1415	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/gui_cucardas.png
+1620	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/gui_glosario.png
+1455	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/gui_jacinta.png
+1536	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/gui_jobs.png
+1375	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/gui_menu_central.png
+1412	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/gui_parcelas.png
+1702	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/gui_rangos.png
+1680	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/gui_recompensas.png
+1737	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/gui_tienda.png
+281	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/iconos_ui_16x16/icon_boss.png
+218	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/iconos_ui_16x16/icon_close.png
+189	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/iconos_ui_16x16/icon_confirm.png
+272	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/iconos_ui_16x16/icon_cucardas.png
+218	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/iconos_ui_16x16/icon_glosario.png
+278	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/iconos_ui_16x16/icon_jobs.png
+224	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/iconos_ui_16x16/icon_lock.png
+207	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/iconos_ui_16x16/icon_next.png
+262	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/iconos_ui_16x16/icon_parcelas.png
+191	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/iconos_ui_16x16/icon_prev.png
+271	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/iconos_ui_16x16/icon_rangos.png
+233	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/iconos_ui_16x16/icon_subastas.png
+279	./assets-source/10_HUD_Y_MENUS_GUI/menus_gui_craftengine/iconos_ui_16x16/icon_tienda.png
+2188	./assets-source/11_SONIDOS_GLOBALES/INSTRUCCIONES.txt
+2865	./assets-source/11_SONIDOS_GLOBALES/creeper_electrico/INSTRUCCIONES.txt
+10072	./assets-source/11_SONIDOS_GLOBALES/creeper_electrico/charged_creeper_explode.ogg
+2761	./assets-source/11_SONIDOS_GLOBALES/ui_y_eventos/INSTRUCCIONES.txt
+31882	./assets-source/11_SONIDOS_GLOBALES/ui_y_eventos/boss_warning.ogg
+23326	./assets-source/11_SONIDOS_GLOBALES/ui_y_eventos/rank_up.ogg
+2932	./assets-source/12_SCHEMATICS_WORLDEDIT/INSTRUCCIONES.txt
+2407	./assets-source/12_SCHEMATICS_WORLDEDIT/campamento_rinconada/DESCRIPCION DEL SCHEMATIC SELECCIONADO.txt
+2473	./assets-source/12_SCHEMATICS_WORLDEDIT/campamento_rinconada/INSTRUCCIONES.txt
+4085	./assets-source/12_SCHEMATICS_WORLDEDIT/campamento_rinconada/campamento_rinconada.schem
+2545	./assets-source/12_SCHEMATICS_WORLDEDIT/spawn_overworld/INSTRUCCIONES.txt
+8438	./assets-source/12_SCHEMATICS_WORLDEDIT/spawn_overworld/spawn_overworld.schem
+2323	./assets-source/13_ITEMS_ESPECIALES/INSTRUCCIONES.txt
+111885	./assets-source/13_ITEMS_ESPECIALES/PREVIEW_DROPS_Y_ESPECIALES.png
+3425	./assets-source/13_ITEMS_ESPECIALES/libro_guia_servidor/INSTRUCCIONES.txt
+383	./assets-source/13_ITEMS_ESPECIALES/libro_guia_servidor/icon.png
+1934	./assets-source/13_ITEMS_ESPECIALES/pase_minero/INSTRUCCIONES.txt
+298	./assets-source/13_ITEMS_ESPECIALES/pase_minero/icon.png
+2178	./assets-source/13_ITEMS_ESPECIALES/plantilla_herreria_andina/INSTRUCCIONES.txt
+310	./assets-source/13_ITEMS_ESPECIALES/plantilla_herreria_andina/icon.png
+29193	./assets-source/13_ITEMS_ESPECIALES/plantilla_herreria_andina/paleta_iridio_platino.png
+0	./assets-source/audio/.gitkeep
+18074	./assets-source/audio/boss_amaru_ataque_impacto.ogg
+20588	./assets-source/audio/boss_amaru_cambio_fase.ogg
+23487	./assets-source/audio/boss_amaru_muerte.ogg
+26585	./assets-source/audio/boss_amaru_spawn_rugido.ogg
+14995	./assets-source/audio/boss_amaru_telegrafia_aviso.ogg
+11974	./assets-source/audio/boss_centinela_ataque_impacto.ogg
+21712	./assets-source/audio/boss_centinela_muerte.ogg
+23688	./assets-source/audio/boss_centinela_spawn_rugido.ogg
+19663	./assets-source/audio/boss_centinela_telegrafia_aviso.ogg
+10796	./assets-source/audio/boss_chullachaqui_ataque_impacto.ogg
+25212	./assets-source/audio/boss_chullachaqui_muerte.ogg
+18716	./assets-source/audio/boss_chullachaqui_spawn_rugido.ogg
+20476	./assets-source/audio/boss_chullachaqui_telegrafia_aviso.ogg
+9786	./assets-source/audio/boss_muki_ataque_impacto.ogg
+25828	./assets-source/audio/boss_muki_cambio_fase.ogg
+23893	./assets-source/audio/boss_muki_muerte.ogg
+19770	./assets-source/audio/boss_muki_spawn_rugido.ogg
+20164	./assets-source/audio/boss_muki_telegrafia_aviso.ogg
+14302	./assets-source/audio/boss_supay_ataque_impacto.ogg
+21884	./assets-source/audio/boss_supay_muerte.ogg
+27013	./assets-source/audio/boss_supay_spawn_rugido.ogg
+15722	./assets-source/audio/boss_supay_telegrafia_aviso.ogg
+14352	./assets-source/audio/boss_tunche_ataque_impacto.ogg
+20056	./assets-source/audio/boss_tunche_cambio_fase.ogg
+21554	./assets-source/audio/boss_tunche_muerte.ogg
+21758	./assets-source/audio/boss_tunche_spawn_rugido.ogg
+18992	./assets-source/audio/boss_tunche_telegrafia_aviso.ogg
+31882	./assets-source/audio/boss_warning.ogg
+13464	./assets-source/audio/buff_expira.ogg
+10072	./assets-source/audio/charged_creeper_explode.ogg
+15405	./assets-source/audio/cucardas_corazon_extra.ogg
+11397	./assets-source/audio/cucardas_servicio.ogg
+17998	./assets-source/audio/mob_espectro_altura_aullido.ogg
+13055	./assets-source/audio/mob_golem_escarcha_golpe.ogg
+19967	./assets-source/audio/mob_minero_congelado_paso.ogg
+11365	./assets-source/audio/npc_jacinta_saludo.ogg
+22689	./assets-source/audio/npc_pedro_saludo.ogg
+23326	./assets-source/audio/rank_up.ogg
+9761	./assets-source/audio/tool_muki_pickaxe_crit.ogg
+8867	./assets-source/audio/tool_muki_pickaxe_equip.ogg
+9519	./assets-source/audio/tool_muki_pickaxe_hit.ogg
+15518	./assets-source/audio/tool_muki_pickaxe_skill.ogg
+12983	./assets-source/audio/weapon_amaru_staff_crit.ogg
+9782	./assets-source/audio/weapon_amaru_staff_equip.ogg
+8961	./assets-source/audio/weapon_amaru_staff_hit.ogg
+18111	./assets-source/audio/weapon_amaru_staff_skill.ogg
+12076	./assets-source/audio/weapon_cobalt_staff_crit.ogg
+10061	./assets-source/audio/weapon_cobalt_staff_equip.ogg
+9469	./assets-source/audio/weapon_cobalt_staff_hit.ogg
+16403	./assets-source/audio/weapon_cobalt_staff_skill.ogg
+14254	./assets-source/audio/weapon_frost_blade_crit.ogg
+9630	./assets-source/audio/weapon_frost_blade_equip.ogg
+9653	./assets-source/audio/weapon_frost_blade_hit.ogg
+16574	./assets-source/audio/weapon_frost_blade_skill.ogg
+10105	./assets-source/audio/weapon_inti_sword_crit.ogg
+8933	./assets-source/audio/weapon_inti_sword_equip.ogg
+8999	./assets-source/audio/weapon_inti_sword_hit.ogg
+15157	./assets-source/audio/weapon_inti_sword_skill.ogg
+11379	./assets-source/audio/weapon_solar_blade_crit.ogg
+9270	./assets-source/audio/weapon_solar_blade_equip.ogg
+9647	./assets-source/audio/weapon_solar_blade_hit.ogg
+16131	./assets-source/audio/weapon_solar_blade_skill.ogg
+9364	./assets-source/audio/weapon_titanium_scythe_crit.ogg
+8442	./assets-source/audio/weapon_titanium_scythe_equip.ogg
+9695	./assets-source/audio/weapon_titanium_scythe_hit.ogg
+16080	./assets-source/audio/weapon_titanium_scythe_skill.ogg
+12006	./assets-source/audio/weapon_tunche_scythe_crit.ogg
+8412	./assets-source/audio/weapon_tunche_scythe_equip.ogg
+9606	./assets-source/audio/weapon_tunche_scythe_hit.ogg
+15771	./assets-source/audio/weapon_tunche_scythe_skill.ogg
+0	./assets-source/blockbench/.gitkeep
+2381	./assets-source/celular_stitch/demos/cel3_panel_andino.png
+3022	./assets-source/celular_stitch/demos/cel3_panel_chicha.png
+30468	./assets-source/celular_stitch/demos/cel3_panel_jenny.png
+2187	./assets-source/celular_stitch/demos/cel3_panel_nether.png
+2005	./assets-source/celular_stitch/demos/cel3_panel_oscuro.png
+1270	./assets-source/celular_stitch/demos/dlg_banner_andino.png
+1945	./assets-source/celular_stitch/demos/dlg_banner_chicha.png
+13897	./assets-source/celular_stitch/demos/dlg_banner_jenny.png
+1136	./assets-source/celular_stitch/demos/dlg_banner_nether.png
+1073	./assets-source/celular_stitch/demos/dlg_banner_oscuro.png
+2583	./assets-source/celular_stitch/demos/gui_cel2_andino.png
+3331	./assets-source/celular_stitch/demos/gui_cel2_chicha.png
+33493	./assets-source/celular_stitch/demos/gui_cel2_jenny.png
+2408	./assets-source/celular_stitch/demos/gui_cel2_nether.png
+2151	./assets-source/celular_stitch/demos/gui_cel2_oscuro.png
+85785	./assets-source/celular_stitch/generated/PREVIEW_CELULAR_5_FONDOS.png
+4284	./assets-source/celular_stitch/generated/celular.json
+446	./assets-source/celular_stitch/generated/celular_3d.png
+2656	./assets-source/celular_stitch/generated/gui/gui_cel_app.png
+3553	./assets-source/celular_stitch/generated/gui/gui_cel_home_andino.png
+4019	./assets-source/celular_stitch/generated/gui/gui_cel_home_chicha.png
+31018	./assets-source/celular_stitch/generated/gui/gui_cel_home_jenny.png
+2917	./assets-source/celular_stitch/generated/gui/gui_cel_home_nether.png
+3175	./assets-source/celular_stitch/generated/gui/gui_cel_home_oscuro.png
+211	./assets-source/celular_stitch/generated/icons/app_ajustes.png
+1241	./assets-source/celular_stitch/generated/icons/app_cofreender.png
+847	./assets-source/celular_stitch/generated/icons/app_crepybank.png
+228	./assets-source/celular_stitch/generated/icons/app_cuadros.png
+1111	./assets-source/celular_stitch/generated/icons/app_enderdrive.png
+333	./assets-source/celular_stitch/generated/icons/app_hablape.png
+1196	./assets-source/celular_stitch/generated/icons/app_ubicatepe.png
+247	./assets-source/celular_stitch/generated/icons/app_whasacarft.png
+645	./assets-source/skins/cucarda_1.png
+584	./assets-source/skins/cucarda_2.png
+1535	./assets-source/skins/cucarda_3.png
+1587	./assets-source/skins/cucarda_4.png
+705	./assets-source/skins/cucarda_5.png
+1450	./assets-source/skins/cucarda_6.png
+4294	./assets-source/skins/skin_paisana_jacinta.png
+4888	./assets-source/skins/skin_pedro_castillo.png
+0	./assets-source/sprites/.gitkeep
+1362	./custom-frames/README.md
+1499	./custom-frames/build.gradle.kts
+45457	./custom-frames/gradle/wrapper/gradle-wrapper.jar
+253	./custom-frames/gradle/wrapper/gradle-wrapper.properties
+8618	./custom-frames/gradlew
+2896	./custom-frames/gradlew.bat
+34	./custom-frames/settings.gradle.kts
+3600	./custom-frames/src/main/java/com/elfr8d/customframes/CustomFramesPlugin.java
+6485	./custom-frames/src/main/java/com/elfr8d/customframes/command/CuadroCommand.java
+5757	./custom-frames/src/main/java/com/elfr8d/customframes/config/ConfigManager.java
+7718	./custom-frames/src/main/java/com/elfr8d/customframes/db/FrameDatabase.java
+5696	./custom-frames/src/main/java/com/elfr8d/customframes/listener/FrameProtectionListener.java
+10252	./custom-frames/src/main/java/com/elfr8d/customframes/media/MapColorQuantizer.java
+12148	./custom-frames/src/main/java/com/elfr8d/customframes/media/MediaProcessor.java
+7559	./custom-frames/src/main/java/com/elfr8d/customframes/media/SafeHttpFetcher.java
+702	./custom-frames/src/main/java/com/elfr8d/customframes/model/FrameRecord.java
+2513	./custom-frames/src/main/java/com/elfr8d/customframes/model/LoadedFrame.java
+5959	./custom-frames/src/main/java/com/elfr8d/customframes/render/MapPacketDispatcher.java
+28689	./custom-frames/src/main/java/com/elfr8d/customframes/service/FrameService.java
+6013	./custom-frames/src/main/java/com/elfr8d/customframes/service/WallScanner.java
+1665	./custom-frames/src/main/java/com/elfr8d/customframes/service/WorldGuardChecker.java
+2281	./custom-frames/src/main/resources/config.yml
+3211	./custom-frames/src/main/resources/messages.yml
+964	./custom-frames/src/main/resources/plugin.yml
+5146	./custom-frames/src/test/java/com/elfr8d/customframes/CustomFramesCoreTest.java
+0	./datapack-world/.gitkeep
+221	./datapack-world/data/ctm/dimension/la_rinconada.json
+1484	./datapack-world/data/ctm/dimension_type/la_rinconada.json
+2420	./datapack-world/data/ctm/worldgen/biome/rinconada_glaciar.json
+5609	./datapack-world/data/ctm/worldgen/noise_settings/la_rinconada.json
+147	./datapack-world/pack.mcmeta
+11804	./docs/BITACORA_DESPLIEGUE_VPS.md
+6700	./docs/CONTEXT.md
+6867	./docs/DEPLOY_VPS.md
+48634	./docs/FORMULARIO_BLOQUES_Y_MUEBLES_3D.pdf
+10019	./docs/GUIA_ECONOMIA.md
+30847	./docs/GUIA_PRUEBAS_QA.md
+17638	./docs/PLAN_AUDITORIA_ANTI_EXPLOIT.md
+12030	./docs/PLAN_MERCADO_P2P.md
+2810	./docs/README.md
+12481	./docs/SERVER_GDD.md
+2679	./docs/UI_UX_RULES.md
+9883	./docs/specs/01_MINERALES_Y_CONSUMIBLES.md
+12940	./docs/specs/02_ARMAS_Y_ARMADURAS.md
+13068	./docs/specs/03_JEFES_Y_ENEMIGOS.md
+20136	./docs/specs/04_ECONOMIA_TIENDAS_Y_NPCS.md
+11162	./docs/specs/05_COMPATIBILIDAD_26_3_Y_RINCONADA.md
+12879	./docs/specs/06_HUD_Y_MENUS.md
+0	./plugin-core/.gitkeep
+1391	./plugin-core/build.gradle.kts
+45457	./plugin-core/gradle/wrapper/gradle-wrapper.jar
+253	./plugin-core/gradle/wrapper/gradle-wrapper.properties
+8618	./plugin-core/gradlew
+2896	./plugin-core/gradlew.bat
+43	./plugin-core/settings.gradle.kts
+0	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/.gitkeep
+47809	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/ChichaTuMinecraftCore.java
+31200	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/boss/BossCombatManager.java
+15056	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/boss/BossSpawnManager.java
+10216	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/boss/RinconadaMobManager.java
+17835	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/combat/ArmorSetManager.java
+9223	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/combat/ConsumableListener.java
+3974	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/combat/ManaManager.java
+26336	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/combat/WeaponAbilityListener.java
+60358	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/db/DatabaseManager.java
+17189	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/db/MarketRepository.java
+14063	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/economy/ClaimManager.java
+29403	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/economy/ClandestineJobManager.java
+35745	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/economy/EconomyConfig.java
+19611	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/economy/GraveManager.java
+1675	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/economy/HumorEventsListener.java
+35151	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/economy/JobManager.java
+7139	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/economy/JobPerksManager.java
+16657	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/economy/MarketCatalogIndex.java
+35032	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/economy/MarketManager.java
+9228	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/economy/RankManager.java
+12734	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/economy/ShopManager.java
+21439	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/economy/TinkaManager.java
+14190	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/phone/PhoneDialogFactory.java
+74922	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/phone/PhoneGuiManager.java
+35112	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/phone/PhoneManager.java
+11330	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/phone/PhonePacketMaskManager.java
+5908	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/ui/ChatAndTabManager.java
+22928	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/ui/CosmeticManager.java
+2428	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/ui/CtmPlaceholderExpansion.java
+66219	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/ui/GuiManager.java
+8599	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/ui/HudBridge.java
+11265	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/ui/LeaderboardManager.java
+56782	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/ui/MarketGuiManager.java
+5987	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/ui/ScoreboardManager.java
+1916	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/util/AuthBridge.java
+1652	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/util/EconomyBridge.java
+5830	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/util/ItemUtil.java
+1862	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/util/TeamBridge.java
+2061	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/util/TextUtil.java
+6363	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/util/WorldGuardBridge.java
+27215	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/world/CucardasManager.java
+6927	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/world/ExpansionMobManager.java
+13478	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/world/MountManager.java
+5119	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/world/NickWhitelistManager.java
+9920	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/world/NpcGuideManager.java
+19816	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/world/RinconadaResetManager.java
+5744	./plugin-core/src/main/java/com/elfr8d/chichatuminecraft/world/SorocheManager.java
+0	./plugin-core/src/main/resources/.gitkeep
+1543	./plugin-core/src/main/resources/config.yml
+7484	./plugin-core/src/main/resources/economy.yml
+4010	./plugin-core/src/main/resources/plugin.yml
+552	./plugin-core/src/main/resources/whitelist.yml
+1927	./plugin-core/src/test/java/com/elfr8d/chichatuminecraft/combat/CombatMathTest.java
+6440	./plugin-core/src/test/java/com/elfr8d/chichatuminecraft/economy/EconomyConfigTest.java
+2253	./plugin-core/src/test/java/com/elfr8d/chichatuminecraft/economy/EconomyMathTest.java
+13210	./plugin-core/src/test/java/com/elfr8d/chichatuminecraft/economy/MarketBuyLogicTest.java
+9514	./plugin-core/src/test/java/com/elfr8d/chichatuminecraft/economy/MarketLogicTest.java
+3982	./plugin-core/src/test/java/com/elfr8d/chichatuminecraft/economy/TinkaManagerTest.java
+1533	./plugin-core/src/test/java/com/elfr8d/chichatuminecraft/world/NickWhitelistManagerTest.java
+3315	./plugin-core/src/test/java/com/elfr8d/chichatuminecraft/world/WorldPersistenceTest.java
+46	./server-local/allowed_symlinks.txt
+1148	./server-local/bukkit.yml
+491	./server-local/commands.yml
+4444	./server-local/config/paper-global.yml
+8816	./server-local/config/paper-world-defaults.yml
+10	./server-local/eula.txt
+157	./server-local/plugins/BetterHud/assets/air_bar.png
+281	./server-local/plugins/BetterHud/assets/air_empty.png
+137	./server-local/plugins/BetterHud/assets/armor_bar.png
+335	./server-local/plugins/BetterHud/assets/armor_empty.png
+161	./server-local/plugins/BetterHud/assets/compass/chain.png
+298	./server-local/plugins/BetterHud/assets/compass/e.png
+359	./server-local/plugins/BetterHud/assets/compass/n.png
+312	./server-local/plugins/BetterHud/assets/compass/ne.png
+345	./server-local/plugins/BetterHud/assets/compass/nw.png
+211	./server-local/plugins/BetterHud/assets/compass/point.png
+359	./server-local/plugins/BetterHud/assets/compass/s.png
+315	./server-local/plugins/BetterHud/assets/compass/se.png
+354	./server-local/plugins/BetterHud/assets/compass/sw.png
+390	./server-local/plugins/BetterHud/assets/compass/w.png
+536	./server-local/plugins/BetterHud/assets/ctm/boss_banner_bg.png
+252	./server-local/plugins/BetterHud/assets/ctm/coca_buff_icon.png
+330	./server-local/plugins/BetterHud/assets/ctm/hud_buff_causa_limena.png
+328	./server-local/plugins/BetterHud/assets/ctm/hud_buff_ceviche.png
+257	./server-local/plugins/BetterHud/assets/ctm/hud_buff_inca_kola.png
+330	./server-local/plugins/BetterHud/assets/ctm/hud_buff_mate_coca.png
+500	./server-local/plugins/BetterHud/assets/ctm/hud_panel_bg.png
+159	./server-local/plugins/BetterHud/assets/ctm/mana_bar.png
+355	./server-local/plugins/BetterHud/assets/ctm/mana_empty.png
+188	./server-local/plugins/BetterHud/assets/ctm/soroche_bar.png
+358	./server-local/plugins/BetterHud/assets/ctm/soroche_empty.png
+199	./server-local/plugins/BetterHud/assets/entity/empty.png
+394	./server-local/plugins/BetterHud/assets/entity/head/allay.png
+385	./server-local/plugins/BetterHud/assets/entity/head/axolotl.png
+394	./server-local/plugins/BetterHud/assets/entity/head/bear.png
+810	./server-local/plugins/BetterHud/assets/entity/head/bee.png
+177	./server-local/plugins/BetterHud/assets/entity/head/breeze.png
+394	./server-local/plugins/BetterHud/assets/entity/head/cat.png
+423	./server-local/plugins/BetterHud/assets/entity/head/cow.png
+414	./server-local/plugins/BetterHud/assets/entity/head/creaking.png
+300	./server-local/plugins/BetterHud/assets/entity/head/creeper.png
+492	./server-local/plugins/BetterHud/assets/entity/head/enderdragon.png
+122	./server-local/plugins/BetterHud/assets/entity/head/enderman.png
+443	./server-local/plugins/BetterHud/assets/entity/head/evoker.png
+551	./server-local/plugins/BetterHud/assets/entity/head/fish.png
+404	./server-local/plugins/BetterHud/assets/entity/head/fox.png
+468	./server-local/plugins/BetterHud/assets/entity/head/ghast.png
+508	./server-local/plugins/BetterHud/assets/entity/head/hoglin.png
+443	./server-local/plugins/BetterHud/assets/entity/head/illusioner.png
+916	./server-local/plugins/BetterHud/assets/entity/head/iron_golem.png
+441	./server-local/plugins/BetterHud/assets/entity/head/panda.png
+178	./server-local/plugins/BetterHud/assets/entity/head/pig.png
+423	./server-local/plugins/BetterHud/assets/entity/head/piglin.png
+443	./server-local/plugins/BetterHud/assets/entity/head/pillager.png
+921	./server-local/plugins/BetterHud/assets/entity/head/player.png
+488	./server-local/plugins/BetterHud/assets/entity/head/ravager.png
+406	./server-local/plugins/BetterHud/assets/entity/head/sheep.png
+383	./server-local/plugins/BetterHud/assets/entity/head/shulker.png
+414	./server-local/plugins/BetterHud/assets/entity/head/skeleton.png
+478	./server-local/plugins/BetterHud/assets/entity/head/slime.png
+437	./server-local/plugins/BetterHud/assets/entity/head/spider.png
+441	./server-local/plugins/BetterHud/assets/entity/head/squid.png
+498	./server-local/plugins/BetterHud/assets/entity/head/strider.png
+1641	./server-local/plugins/BetterHud/assets/entity/head/turtle.png
+391	./server-local/plugins/BetterHud/assets/entity/head/vex.png
+924	./server-local/plugins/BetterHud/assets/entity/head/villager.png
+443	./server-local/plugins/BetterHud/assets/entity/head/vindicator.png
+495	./server-local/plugins/BetterHud/assets/entity/head/warden.png
+917	./server-local/plugins/BetterHud/assets/entity/head/wither.png
+1171	./server-local/plugins/BetterHud/assets/entity/head/zombie.png
+932	./server-local/plugins/BetterHud/assets/entity/head/zombie_villager.png
+203	./server-local/plugins/BetterHud/assets/entity/red.png
+427	./server-local/plugins/BetterHud/assets/entity/white.png
+137	./server-local/plugins/BetterHud/assets/health_bar.png
+340	./server-local/plugins/BetterHud/assets/health_empty.png
+157	./server-local/plugins/BetterHud/assets/hunger_bar.png
+308	./server-local/plugins/BetterHud/assets/hunger_empty.png
+636	./server-local/plugins/BetterHud/compasses/-default_compass.yml
+886	./server-local/plugins/BetterHud/config.yml
+107	./server-local/plugins/BetterHud/database.yml
+75	./server-local/plugins/BetterHud/font.yml
+0	./server-local/plugins/BetterHud/huds/-All file prefixed with a hyphen will be skipped.yml
+234	./server-local/plugins/BetterHud/huds/-default-hud.yml
+383	./server-local/plugins/BetterHud/huds/ctm_main_hud.yml
+881	./server-local/plugins/BetterHud/images/ctm-images.yml
+714	./server-local/plugins/BetterHud/images/default-image.yml
+3877	./server-local/plugins/BetterHud/images/entity-head-image.yml
+440	./server-local/plugins/BetterHud/images/entity-image.yml
+4716	./server-local/plugins/BetterHud/layouts/ctm-layouts.yml
+620	./server-local/plugins/BetterHud/layouts/default-layout.yml
+435	./server-local/plugins/BetterHud/layouts/entity-layout.yml
+198	./server-local/plugins/BetterHud/popups/ctm_boss_banner.yml
+439	./server-local/plugins/BetterHud/popups/entity-popup.yml
+44	./server-local/plugins/BetterHud/shader.yml
+73	./server-local/plugins/BetterHud/texts/ctm-font.yml
+75	./server-local/plugins/BetterHud/texts/entity-font.yml
+3506	./server-local/plugins/BetterModel/config.yml
+102463	./server-local/plugins/BetterModel/models/amaru_boss.bbmodel
+22758	./server-local/plugins/BetterModel/models/chamo_skeleton.bbmodel
+76471	./server-local/plugins/BetterModel/models/chullachaqui.bbmodel
+21620	./server-local/plugins/BetterModel/models/cuy.bbmodel
+91649	./server-local/plugins/BetterModel/models/el_muki.bbmodel
+66338	./server-local/plugins/BetterModel/models/el_tunche.bbmodel
+43444	./server-local/plugins/BetterModel/models/espectro_altura.bbmodel
+43603	./server-local/plugins/BetterModel/models/golem_escarcha.bbmodel
+47587	./server-local/plugins/BetterModel/models/minero_congelado.bbmodel
+15260	./server-local/plugins/BetterModel/models/montura_condor.bbmodel
+17604	./server-local/plugins/BetterModel/models/montura_llama.bbmodel
+63294	./server-local/plugins/BetterModel/models/supay_nether.bbmodel
+43436	./server-local/plugins/BetterModel/models/void_sentinel.bbmodel
+139	./server-local/plugins/BetterTeams/chestpermissions.yml
+32366	./server-local/plugins/BetterTeams/config.yml
+22624	./server-local/plugins/BetterTeams/messages.yml
+851	./server-local/plugins/BetterTeams/team.yml
+1443	./server-local/plugins/BetterTeams/teampermissions.yml
+70	./server-local/plugins/BetterTeams/teams.yml
+66	./server-local/plugins/BetterTeams/teamsBACKUP.yml
+1551	./server-local/plugins/ChichaTuMinecraftCore/config.yml
+7484	./server-local/plugins/ChichaTuMinecraftCore/economy.yml
+552	./server-local/plugins/ChichaTuMinecraftCore/whitelist.yml
+197	./server-local/plugins/Chunky/config.yml
+10902	./server-local/plugins/CraftEngine/commands.yml
+44825	./server-local/plugins/CraftEngine/config.yml
+4813	./server-local/plugins/CraftEngine/resources/ctm/configuration/blocks/construction.yml
+5652	./server-local/plugins/CraftEngine/resources/ctm/configuration/blocks/ores.yml
+2685	./server-local/plugins/CraftEngine/resources/ctm/configuration/blocks/protection_blocks.yml
+145	./server-local/plugins/CraftEngine/resources/ctm/configuration/categories.yml
+2061	./server-local/plugins/CraftEngine/resources/ctm/configuration/expansion_items.yml
+4430	./server-local/plugins/CraftEngine/resources/ctm/configuration/features/ores_populator.yml
+11090	./server-local/plugins/CraftEngine/resources/ctm/configuration/furniture/peruvian_furniture.yml
+3297	./server-local/plugins/CraftEngine/resources/ctm/configuration/images/badges_and_icons.yml
+3904	./server-local/plugins/CraftEngine/resources/ctm/configuration/images/guis.yml
+20557	./server-local/plugins/CraftEngine/resources/ctm/configuration/items/armors.yml
+1304	./server-local/plugins/CraftEngine/resources/ctm/configuration/items/boss_drops.yml
+2457	./server-local/plugins/CraftEngine/resources/ctm/configuration/items/consumables.yml
+1380	./server-local/plugins/CraftEngine/resources/ctm/configuration/items/cosmetics.yml
+5344	./server-local/plugins/CraftEngine/resources/ctm/configuration/items/minerals.yml
+1664	./server-local/plugins/CraftEngine/resources/ctm/configuration/items/special_items.yml
+2875	./server-local/plugins/CraftEngine/resources/ctm/configuration/items/ui_icons.yml
+11898	./server-local/plugins/CraftEngine/resources/ctm/configuration/items/weapons.yml
+451	./server-local/plugins/CraftEngine/resources/ctm/configuration/langs/ctm_ui.yml
+1772	./server-local/plugins/CraftEngine/resources/ctm/configuration/recipes/consumables_and_special.yml
+7748	./server-local/plugins/CraftEngine/resources/ctm/configuration/recipes/gear_and_weapons.yml
+4845	./server-local/plugins/CraftEngine/resources/ctm/configuration/recipes/smelting.yml
+133	./server-local/plugins/CraftEngine/resources/ctm/pack.yml
+4284	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/celular.json
+13338	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/cosmetics/hat_chullo.json
+13348	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/cosmetics/hat_corona_inti.json
+8828	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/cosmetics/hat_lentes_chicha.json
+9155	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/cosmetics/hat_mascara_muki.json
+7687	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/cosmetics/hat_pedro.json
+32265	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/cosmetics/helm3d_cobalt.json
+41590	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/cosmetics/helm3d_iridium.json
+40487	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/cosmetics/helm3d_titanium.json
+28783	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/cosmetics/helm3d_tungsten.json
+21408	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/furniture/algarrobo_bench.json
+18197	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/furniture/bandera_peru.json
+22681	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/furniture/cabeza_clava.json
+18019	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/furniture/chicheria_table.json
+34676	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/furniture/jaba_chicha.json
+21354	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/furniture/miner_lantern.json
+18457	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/furniture/neon_sign_chicha.json
+28566	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/furniture/retablo_ayacuchano.json
+33685	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/weapons/amaru_staff_3d.json
+28587	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/weapons/cobalt_staff_3d.json
+29342	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/weapons/frost_blade_3d.json
+31907	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/weapons/inti_relic_sword_3d.json
+28782	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/weapons/muki_pickaxe_3d.json
+33464	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/weapons/solar_blade_3d.json
+29195	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/weapons/titanium_scythe_3d.json
+31264	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/models/item/weapons/tunche_scythe_3d.json
+14842	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds.json
+18074	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_amaru_ataque_impacto.ogg
+20588	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_amaru_cambio_fase.ogg
+23487	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_amaru_muerte.ogg
+26585	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_amaru_spawn_rugido.ogg
+14995	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_amaru_telegrafia_aviso.ogg
+11974	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_centinela_ataque_impacto.ogg
+21712	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_centinela_muerte.ogg
+23688	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_centinela_spawn_rugido.ogg
+19663	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_centinela_telegrafia_aviso.ogg
+10796	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_chullachaqui_ataque_impacto.ogg
+25212	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_chullachaqui_muerte.ogg
+18716	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_chullachaqui_spawn_rugido.ogg
+20476	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_chullachaqui_telegrafia_aviso.ogg
+9786	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_muki_ataque_impacto.ogg
+25828	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_muki_cambio_fase.ogg
+23893	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_muki_muerte.ogg
+19770	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_muki_spawn_rugido.ogg
+20164	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_muki_telegrafia_aviso.ogg
+14302	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_supay_ataque_impacto.ogg
+21884	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_supay_muerte.ogg
+27013	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_supay_spawn_rugido.ogg
+15722	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_supay_telegrafia_aviso.ogg
+14352	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_tunche_ataque_impacto.ogg
+20056	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_tunche_cambio_fase.ogg
+21554	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_tunche_muerte.ogg
+21758	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_tunche_spawn_rugido.ogg
+18992	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_tunche_telegrafia_aviso.ogg
+31882	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/boss_warning.ogg
+13464	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/buff_expira.ogg
+10072	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/charged_creeper_explode.ogg
+15405	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/cucardas_corazon_extra.ogg
+11397	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/cucardas_servicio.ogg
+17998	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/mob_espectro_altura_aullido.ogg
+13055	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/mob_golem_escarcha_golpe.ogg
+19967	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/mob_minero_congelado_paso.ogg
+11365	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/npc_jacinta_saludo.ogg
+22689	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/npc_pedro_saludo.ogg
+23326	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/rank_up.ogg
+9761	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/tool_muki_pickaxe_crit.ogg
+8867	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/tool_muki_pickaxe_equip.ogg
+9519	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/tool_muki_pickaxe_hit.ogg
+15518	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/tool_muki_pickaxe_skill.ogg
+12983	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_amaru_staff_crit.ogg
+9782	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_amaru_staff_equip.ogg
+8961	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_amaru_staff_hit.ogg
+18111	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_amaru_staff_skill.ogg
+12076	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_cobalt_staff_crit.ogg
+10061	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_cobalt_staff_equip.ogg
+9469	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_cobalt_staff_hit.ogg
+16403	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_cobalt_staff_skill.ogg
+14254	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_frost_blade_crit.ogg
+9630	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_frost_blade_equip.ogg
+9653	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_frost_blade_hit.ogg
+16574	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_frost_blade_skill.ogg
+10105	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_inti_sword_crit.ogg
+8933	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_inti_sword_equip.ogg
+8999	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_inti_sword_hit.ogg
+15157	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_inti_sword_skill.ogg
+11379	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_solar_blade_crit.ogg
+9270	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_solar_blade_equip.ogg
+9647	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_solar_blade_hit.ogg
+16131	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_solar_blade_skill.ogg
+9364	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_titanium_scythe_crit.ogg
+8442	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_titanium_scythe_equip.ogg
+9695	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_titanium_scythe_hit.ogg
+16080	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_titanium_scythe_skill.ogg
+12006	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_tunche_scythe_crit.ogg
+8412	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_tunche_scythe_equip.ogg
+9606	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_tunche_scythe_hit.ogg
+15771	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/sounds/weapon_tunche_scythe_skill.ogg
+323	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/adobe_brick.png
+342	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/aguayo_block.png
+348	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/algarrobo_planks.png
+271	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/andean_roof_tile.png
+391	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/carved_sillar.png
+237	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/claim_10_bottom.png
+357	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/claim_10_side.png
+332	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/claim_10_top.png
+269	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/claim_25_bottom.png
+447	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/claim_25_side.png
+407	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/claim_25_top.png
+399	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/claim_50_bottom.png
+491	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/claim_50_side.png
+467	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/claim_50_top.png
+265	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/cobalt_block.png
+650	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/cobalt_ore.png
+397	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/iridium_block.png
+602	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/iridium_ore.png
+254	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/osmium_block.png
+610	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/osmium_ore.png
+318	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/puno_slate.png
+377	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/sacsayhuaman_stone.png
+291	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/sillar_block.png
+217	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/titanium_block.png
+552	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/titanium_ore.png
+212	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/tungsten_block.png
+569	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/block/tungsten_ore.png
+4176	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/entity/equipment/humanoid/cobalt.png
+4960	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/entity/equipment/humanoid/iridium.png
+5019	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/entity/equipment/humanoid/titanium.png
+4033	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/entity/equipment/humanoid/tungsten.png
+1632	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/entity/equipment/humanoid_leggings/cobalt.png
+2040	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/entity/equipment/humanoid_leggings/iridium.png
+1938	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/entity/equipment/humanoid_leggings/titanium.png
+1727	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/entity/equipment/humanoid_leggings/tungsten.png
+343	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/badge_admin.png
+265	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/badge_apu.png
+331	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/badge_chasqui.png
+282	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/badge_conde.png
+385	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/badge_conquistador.png
+288	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/badge_curaca.png
+304	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/badge_duque.png
+307	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/badge_hidalgo.png
+320	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/badge_inca.png
+314	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/badge_sinchi.png
+300	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/badge_viajero.png
+359	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/badge_virrey.png
+436	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/footer_ctm.png
+786	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/logo_ctm.png
+157	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/mi_alerta.png
+149	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/mi_cal.png
+152	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/mi_espada.png
+145	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/mi_jefe.png
+145	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/mi_job.png
+181	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/mi_jugadores.png
+158	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/mi_mana.png
+188	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/mi_sol.png
+116	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/mi_soroche.png
+170	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/mi_trofeo_bronce.png
+165	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/mi_trofeo_oro.png
+173	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/badges/mi_trofeo_plata.png
+2346	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/gui_bosses.png
+2656	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/gui_cel_app.png
+3553	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/gui_cel_home_andino.png
+4019	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/gui_cel_home_chicha.png
+31018	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/gui_cel_home_jenny.png
+2917	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/gui_cel_home_nether.png
+3175	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/gui_cel_home_oscuro.png
+2978	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/gui_cel_narrow_andino.png
+3299	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/gui_cel_narrow_chicha.png
+16541	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/gui_cel_narrow_jenny.png
+1948	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/gui_cel_narrow_nether.png
+2978	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/gui_cel_narrow_oscuro.png
+2280	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/gui_confirm.png
+2354	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/gui_cucardas.png
+2618	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/gui_glosario.png
+2453	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/gui_jacinta.png
+2604	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/gui_jobs.png
+2469	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/gui_menu_central.png
+2497	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/gui_parcelas.png
+2788	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/gui_rangos.png
+2669	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/gui_recompensas.png
+2744	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/gui_tienda.png
+694	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/vanilla_chest_1.png
+773	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/vanilla_chest_2.png
+849	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/vanilla_chest_3.png
+912	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/vanilla_chest_4.png
+987	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/vanilla_chest_5.png
+1048	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/font/gui/vanilla_chest_6.png
+277	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/amaru_scale.png
+266	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/amaru_staff.png
+322	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/causa_limena.png
+446	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/celular_3d.png
+308	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/ceviche.png
+274	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/cobalt_boots.png
+396	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/cobalt_chestplate.png
+304	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/cobalt_helmet.png
+293	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/cobalt_ingot.png
+231	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/cobalt_leggings.png
+225	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/cobalt_staff.png
+182	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/cosmetics/hat_chullo.png
+163	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/cosmetics/hat_corona_inti.png
+162	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/cosmetics/hat_lentes_chicha.png
+161	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/cosmetics/hat_mascara_muki.png
+162	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/cosmetics/hat_pedro.png
+493	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/cosmetics/helm3d_cobalt.png
+428	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/cosmetics/helm3d_iridium.png
+488	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/cosmetics/helm3d_titanium.png
+577	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/cosmetics/helm3d_tungsten.png
+147	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/cuy_chactado.png
+140	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/cuy_crudo.png
+141	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/fierro.png
+235	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/frost_blade.png
+563	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/furniture/algarrobo_bench.png
+715	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/furniture/bandera_peru.png
+835	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/furniture/cabeza_clava.png
+968	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/furniture/chicheria_table.png
+643	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/furniture/jaba_chicha.png
+557	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/furniture/miner_lantern.png
+683	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/furniture/neon_sign_chicha.png
+1067	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/furniture/retablo_ayacuchano.png
+383	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/guia_del_servidor.png
+249	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/inca_kola.png
+225	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/inti_relic_sword.png
+218	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/iridium_boots.png
+317	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/iridium_chestplate.png
+302	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/iridium_helmet.png
+320	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/iridium_ingot.png
+269	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/iridium_leggings.png
+320	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/mate_de_coca.png
+359	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/muki_osmium_heart.png
+261	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/muki_pickaxe.png
+294	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/osmium_ingot.png
+298	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/pase_minero.png
+138	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/penicilina.png
+157	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/proteccion_cucardas.png
+323	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/raw_cobalt.png
+336	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/raw_iridium.png
+329	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/raw_osmium.png
+287	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/raw_titanium.png
+294	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/raw_tungsten.png
+310	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/smithing_template_andino.png
+276	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/solar_blade.png
+318	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/sulfur_catalyst.png
+232	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/titanium_boots.png
+358	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/titanium_chestplate.png
+314	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/titanium_helmet.png
+267	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/titanium_ingot.png
+267	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/titanium_leggings.png
+311	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/titanium_scythe.png
+284	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/tunche_scythe.png
+330	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/tunche_whistling_soul.png
+215	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/tungsten_boots.png
+374	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/tungsten_chestplate.png
+239	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/tungsten_helmet.png
+277	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/tungsten_ingot.png
+258	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/tungsten_leggings.png
+211	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/ui/app_ajustes.png
+1241	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/ui/app_cofreender.png
+847	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/ui/app_crepybank.png
+228	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/ui/app_cuadros.png
+1111	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/ui/app_enderdrive.png
+333	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/ui/app_hablape.png
+1196	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/ui/app_ubicatepe.png
+247	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/ui/app_whasacarft.png
+281	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/ui/icon_boss.png
+218	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/ui/icon_close.png
+189	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/ui/icon_confirm.png
+272	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/ui/icon_cucardas.png
+218	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/ui/icon_glosario.png
+278	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/ui/icon_jobs.png
+224	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/ui/icon_lock.png
+207	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/ui/icon_next.png
+262	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/ui/icon_parcelas.png
+191	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/ui/icon_prev.png
+271	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/ui/icon_rangos.png
+233	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/ui/icon_subastas.png
+279	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/ui/icon_tienda.png
+625	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/weapons/amaru_staff_3d.png
+591	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/weapons/cobalt_staff_3d.png
+535	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/weapons/frost_blade_3d.png
+585	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/weapons/inti_relic_sword_3d.png
+655	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/weapons/muki_pickaxe_3d.png
+582	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/weapons/solar_blade_3d.png
+641	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/weapons/titanium_scythe_3d.png
+650	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/ctm/textures/item/weapons/tunche_scythe_3d.png
+3297	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/shaders/core/entity.fsh
+2726	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/shaders/core/entity.vsh
+2695	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/shaders/core/item.fsh
+3076	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/shaders/core/item.vsh
+18861	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/shaders/include/ctm/armor_3d.glsl
+3620	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/shaders/include/ctm/weapon_3d.glsl
+334	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/textures/gui/container/generic_54.png
+120	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/textures/gui/sprites/boss_bar/white_background.png
+116	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/textures/gui/sprites/boss_bar/white_progress.png
+113	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/textures/gui/sprites/container/slot_highlight_back.png
+139	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/textures/gui/sprites/container/slot_highlight_front.png
+302	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/textures/gui/sprites/hud/hotbar.png
+190	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/textures/gui/sprites/hud/hotbar_selection.png
+254	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/textures/gui/sprites/widget/button.png
+127	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/textures/gui/sprites/widget/button.png.mcmeta
+262	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/textures/gui/sprites/widget/button_disabled.png
+127	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/textures/gui/sprites/widget/button_disabled.png.mcmeta
+268	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/textures/gui/sprites/widget/button_highlighted.png
+127	./server-local/plugins/CraftEngine/resources/ctm/resourcepack/assets/minecraft/textures/gui/sprites/widget/button_highlighted.png.mcmeta
+2237	./server-local/plugins/CustomFrames/config.yml
+3211	./server-local/plugins/CustomFrames/messages.yml
+57635	./server-local/plugins/Essentials/config.yml
+178	./server-local/plugins/Essentials/custom_items.yml
+2445820	./server-local/plugins/Essentials/items.json
+2243	./server-local/plugins/Essentials/kits.yml
+242	./server-local/plugins/Essentials/motd.txt
+387	./server-local/plugins/Essentials/tpr.yml
+459	./server-local/plugins/Essentials/upgrades-done.yml
+805	./server-local/plugins/Essentials/userdata/775de383-76a2-41cf-b085-b58edb35f0fa.yml
+45	./server-local/plugins/Essentials/usermap.bin
+32	./server-local/plugins/Essentials/uuids.bin
+3473	./server-local/plugins/Essentials/worth.yml
+206	./server-local/plugins/FancyAnalytics/config.json
+1291	./server-local/plugins/FancyNpcs/.data/skins/Y3VjYXJkYV80LnBuZw==.json
+1367	./server-local/plugins/FancyNpcs/.data/skins/Y3VjYXJkYV81LnBuZw==.json
+1367	./server-local/plugins/FancyNpcs/.data/skins/Y3VjYXJkYV82LnBuZw==.json
+1363	./server-local/plugins/FancyNpcs/.data/skins/Y3VjYXJkYV8xLnBuZw==.json
+1359	./server-local/plugins/FancyNpcs/.data/skins/Y3VjYXJkYV8yLnBuZw==.json
+1355	./server-local/plugins/FancyNpcs/.data/skins/Y3VjYXJkYV8zLnBuZw==.json
+1294	./server-local/plugins/FancyNpcs/.data/skins/c2tpbl9wYWlzYW5hX2phY2ludGEucG5n.json
+1297	./server-local/plugins/FancyNpcs/.data/skins/c2tpbl9wZWRyb19jYXN0aWxsby5wbmc=.json
+2063	./server-local/plugins/FancyNpcs/config.yml
+524	./server-local/plugins/FancyNpcs/featureFlags.yml
+38122	./server-local/plugins/FancyNpcs/languages/default.yml
+78978	./server-local/plugins/FancyNpcs/logs/FN-logs-2026-12-05.txt
+71313	./server-local/plugins/FancyNpcs/logs/FN-logs-2026-12-06.txt
+8422	./server-local/plugins/FancyNpcs/logs/FN-logs-2026-12-07.txt
+11291	./server-local/plugins/FancyNpcs/npcs.yml
+645	./server-local/plugins/FancyNpcs/skins/cucarda_1.png
+584	./server-local/plugins/FancyNpcs/skins/cucarda_2.png
+1535	./server-local/plugins/FancyNpcs/skins/cucarda_3.png
+1587	./server-local/plugins/FancyNpcs/skins/cucarda_4.png
+705	./server-local/plugins/FancyNpcs/skins/cucarda_5.png
+1450	./server-local/plugins/FancyNpcs/skins/cucarda_6.png
+4294	./server-local/plugins/FancyNpcs/skins/skin_paisana_jacinta.png
+4888	./server-local/plugins/FancyNpcs/skins/skin_pedro_castillo.png
+10	./server-local/plugins/FancyNpcs/version.yml
+37469	./server-local/plugins/LuckPerms/config.yml
+53	./server-local/plugins/LuckPerms/contexts.json
+61066	./server-local/plugins/LuckPerms/translations/repository/ar_SA.properties
+63043	./server-local/plugins/LuckPerms/translations/repository/bg_BG.properties
+51438	./server-local/plugins/LuckPerms/translations/repository/cs_CZ.properties
+51207	./server-local/plugins/LuckPerms/translations/repository/da_DK.properties
+54896	./server-local/plugins/LuckPerms/translations/repository/de_DE.properties
+73455	./server-local/plugins/LuckPerms/translations/repository/el_GR.properties
+52527	./server-local/plugins/LuckPerms/translations/repository/en_PT.properties
+53097	./server-local/plugins/LuckPerms/translations/repository/es_ES.properties
+6828	./server-local/plugins/LuckPerms/translations/repository/fa_IR.properties
+51769	./server-local/plugins/LuckPerms/translations/repository/fi_FI.properties
+53479	./server-local/plugins/LuckPerms/translations/repository/fil_PH.properties
+54994	./server-local/plugins/LuckPerms/translations/repository/fr_FR.properties
+57500	./server-local/plugins/LuckPerms/translations/repository/he_IL.properties
+22658	./server-local/plugins/LuckPerms/translations/repository/hi_IN.properties
+54110	./server-local/plugins/LuckPerms/translations/repository/hu_HU.properties
+47522	./server-local/plugins/LuckPerms/translations/repository/id_ID.properties
+52814	./server-local/plugins/LuckPerms/translations/repository/it_IT.properties
+58648	./server-local/plugins/LuckPerms/translations/repository/ja_JP.properties
+14830	./server-local/plugins/LuckPerms/translations/repository/ka_GE.properties
+56842	./server-local/plugins/LuckPerms/translations/repository/ko_KR.properties
+53277	./server-local/plugins/LuckPerms/translations/repository/nl_NL.properties
+50437	./server-local/plugins/LuckPerms/translations/repository/no_NO.properties
+51585	./server-local/plugins/LuckPerms/translations/repository/pl_PL.properties
+52280	./server-local/plugins/LuckPerms/translations/repository/pt_BR.properties
+28960	./server-local/plugins/LuckPerms/translations/repository/ro_RO.properties
+72020	./server-local/plugins/LuckPerms/translations/repository/ru_RU.properties
+52138	./server-local/plugins/LuckPerms/translations/repository/sk_SK.properties
+38738	./server-local/plugins/LuckPerms/translations/repository/sr_CS.properties
+34	./server-local/plugins/LuckPerms/translations/repository/status.json
+51296	./server-local/plugins/LuckPerms/translations/repository/sv_SE.properties
+51446	./server-local/plugins/LuckPerms/translations/repository/tr_TR.properties
+69543	./server-local/plugins/LuckPerms/translations/repository/uk_UA.properties
+57026	./server-local/plugins/LuckPerms/translations/repository/vi_VN.properties
+48015	./server-local/plugins/LuckPerms/translations/repository/zh_CN.properties
+47819	./server-local/plugins/LuckPerms/translations/repository/zh_TW.properties
+881	./server-local/plugins/PlaceholderAPI/config.yml
+19	./server-local/plugins/Vault/config.yml
+0	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/.unpack_finished
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/af/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/an/strings.json
+4566	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ar/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/arn/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ast/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/av/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/az/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ba/strings.json
+3957	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/be/strings.json
+4177	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/bg/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/bn/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/br-FR/strings.json
+36943	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/brb/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/bs/strings.json
+554	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ca/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ce/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ckb/strings.json
+36902	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/cs/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/csb/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/cv/strings.json
+103	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/cy/strings.json
+33155	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/da/strings.json
+39152	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/de-AT/strings.json
+38783	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/de-CH/strings.json
+39152	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/de/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/dsb-DE/strings.json
+399	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/el/strings.json
+1120	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/en-AU/strings.json
+712	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/en-CA/strings.json
+1878	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/en-GB/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/en-NZ/strings.json
+1992	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/en-PT/strings.json
+17489	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/en-UD/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/enp/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/enws/strings.json
+1007	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/eo/strings.json
+41097	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/es-AR/strings.json
+41218	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/es-CL/strings.json
+41315	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/es-CO/strings.json
+41315	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/es-CR/strings.json
+41315	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/es-EC/strings.json
+41315	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/es-ES/strings.json
+41315	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/es-MX/strings.json
+41315	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/es-PE/strings.json
+41315	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/es-UY/strings.json
+40953	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/es-VE/strings.json
+5563	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/et/strings.json
+8577	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/eu/strings.json
+1123	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/fa/strings.json
+1550	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/fi/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/fil/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/fo/strings.json
+39802	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/fr-CA/strings.json
+39752	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/fr/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/fra-DE/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/fur-IT/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/fy-NL/strings.json
+58	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ga-IE/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/gd/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/gl/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/gn/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/got/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/gv/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/haw/strings.json
+1460	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/he/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/hi/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/hr/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/hsb-DE/strings.json
+11082	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/hu/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/hy-AM/strings.json
+32582	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/id/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ido/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ig/strings.json
+279	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/is/strings.json
+35477	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/it/strings.json
+43206	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ja/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/jbo/strings.json
+1241	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ka/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/kab/strings.json
+3419	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/kk/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/kn/strings.json
+32660	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ko/strings.json
+39152	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ksh/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/kw/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ky/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/la-LA/strings.json
+5185	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/lb/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/li/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/lo/strings.json
+22110	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/lol/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/lt/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/lv/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/me/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/mi/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/mk/strings.json
+2954	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/mn/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/moh/strings.json
+3478	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ms/strings.json
+1759	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/mt/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/nds/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ne-NP/strings.json
+36933	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/nl-BE/strings.json
+36943	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/nl/strings.json
+34714	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/nn-NO/strings.json
+34714	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/no/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/nuk/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/oc/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/oj/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/pa-IN/strings.json
+35953	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/pl/strings.json
+35925	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/pt-BR/strings.json
+5382	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/pt-PT/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/qya-AA/strings.json
+1892	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ro/strings.json
+49324	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ru/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ry-UA/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/sah/strings.json
+826	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/se/strings.json
+10042	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/sk/strings.json
+2380	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/sl/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/so/strings.json
+12832	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/sq/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/sr-CS/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/sr-Cyrl-ME/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/sr/strings.json
+36261	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/strings.json
+28243	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/sv-SE/strings.json
+39152	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/swg/strings.json
+35953	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/szl/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ta/strings.json
+8162	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/th/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/tl/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/tlh-AA/strings.json
+37345	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/tr/strings.json
+1467	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/tt-RU/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/tzl/strings.json
+48695	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/uk/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/ur-PK/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/uz/strings.json
+10535	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/val-ES/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/vec/strings.json
+5928	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/vi/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/yi/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/yo/strings.json
+35203	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/zh-CN/strings.json
+3	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/zh-HK/strings.json
+35489	./server-local/plugins/WorldEdit/.archive-unpack/8241ddf7/zh-TW/strings.json
+4670	./server-local/plugins/WorldEdit/config.yml
+4085	./server-local/plugins/WorldEdit/schematics/campamento_rinconada.schem
+8438	./server-local/plugins/WorldEdit/schematics/spawn_overworld.schem
+5179	./server-local/plugins/WorldGuard/config.yml
+2260	./server-local/plugins/WorldGuard/worlds/world/blacklist.txt
+423	./server-local/plugins/WorldGuard/worlds/world/config.yml
+1482	./server-local/plugins/WorldGuard/worlds/world/regions.yml
+2260	./server-local/plugins/WorldGuard/worlds/world_ctm_la_rinconada/blacklist.txt
+423	./server-local/plugins/WorldGuard/worlds/world_ctm_la_rinconada/config.yml
+776	./server-local/plugins/WorldGuard/worlds/world_ctm_la_rinconada/regions.yml
+2260	./server-local/plugins/WorldGuard/worlds/world_nether/blacklist.txt
+423	./server-local/plugins/WorldGuard/worlds/world_nether/config.yml
+2260	./server-local/plugins/WorldGuard/worlds/world_the_end/blacklist.txt
+423	./server-local/plugins/WorldGuard/worlds/world_the_end/config.yml
+1076	./server-local/plugins/faststats/config.properties
+331	./server-local/plugins/zMenu/actions_patterns/default-actions.yml
+984	./server-local/plugins/zMenu/commands/commands.yml
+676	./server-local/plugins/zMenu/commands/punish/punish.yml
+14726	./server-local/plugins/zMenu/config.yml
+450	./server-local/plugins/zMenu/default_values.yml
+5020	./server-local/plugins/zMenu/dialogs/confirmation-dialog.yml
+4731	./server-local/plugins/zMenu/dialogs/default-dialog.yml
+2185	./server-local/plugins/zMenu/dialogs/dialog_list-dialog.yml
+1384	./server-local/plugins/zMenu/dialogs/dynamic-dialog-example.yml
+4926	./server-local/plugins/zMenu/dialogs/multi_action-dialog.yml
+4649	./server-local/plugins/zMenu/dialogs/server_link-dialog.yml
+286	./server-local/plugins/zMenu/global-placeholders.yml
+8817	./server-local/plugins/zMenu/inventories/advanced_inventory.yml
+1810	./server-local/plugins/zMenu/inventories/animated_title_inventory.yml
+10240	./server-local/plugins/zMenu/inventories/basic_inventory.yml
+3602	./server-local/plugins/zMenu/inventories/example_punish.yml
+4519	./server-local/plugins/zMenu/inventories/examples/cookies.yml
+3507	./server-local/plugins/zMenu/inventories/examples/item_drag.yml
+4567	./server-local/plugins/zMenu/inventories/examples/playtimes.yml
+4987	./server-local/plugins/zMenu/inventories/examples/switch.yml
+6309	./server-local/plugins/zMenu/inventories/pro_inventory.yml
+445	./server-local/plugins/zMenu/items/default-items.yml
+11914	./server-local/plugins/zMenu/messages.yml
+4623	./server-local/plugins/zMenu/patterns/pattern_cookies.yml
+393	./server-local/plugins/zMenu/patterns/pattern_example.yml
+3704	./server-local/plugins/zMenu/patterns/playtime_reward.yml
+883	./server-local/run_server.bat
+1426	./server-local/run_server.sh
+12768	./server-local/server-icon.png
+1805	./server-local/server.properties
+4980	./server-local/spigot.yml
+117	./server-local/start.sh
+1440	./server-local/wepif.yml
+2910	./tools/backup_vps.sh
+18146	./tools/bbmodel_kit.py
+27721	./tools/ctm_3d_armor_compiler.py
+8797	./tools/package_prod.sh
+52217	./tools/sculpt_cobalt_set.py
+16702	./tools/sculpt_expansion_assets.py
+54795	./tools/sculpt_iridium_set.py
+47759	./tools/sculpt_minibosses.py
+35666	./tools/sculpt_rinconada_mobs.py
+54702	./tools/sculpt_titanium_set.py
+49479	./tools/sculpt_tungsten_set.py
+63292	./tools/sculpt_weapons_3d.py
+47333	./tools/sculpt_world_bosses.py

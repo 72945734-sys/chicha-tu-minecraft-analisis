@@ -1,0 +1,110 @@
+name: ChichaTuMinecraftCore
+version: '1.0.0'
+main: com.elfr8d.chichatuminecraft.ChichaTuMinecraftCore
+api-version: '26.3'
+authors: [elfr8d]
+description: Core gameplay, economy, RPG combat, La Rinconada, bosses, NPCs, HUD & GUI suite for Chicha tu Minecraft.
+depend:
+  - CraftEngine
+softdepend:
+  - BetterModel
+  - BetterHud
+  - Vault
+  - WorldEdit
+  - WorldGuard
+  - BetterTeams
+  - FancyNpcs
+  - LuckPerms
+  - PlaceholderAPI
+  - Essentials
+  - CustomFrames
+  - packetevents
+
+commands:
+  cel:
+    description: Abre el Celular de Chicha tu Minecraft (todas las apps y menús)
+    usage: /cel [fondo <tema>|modo <angosto|ancho>|item|ajustes]
+    aliases: [celular, telefono, phone]
+  fondo:
+    description: Cambia el fondo de pantalla del celular (oscuro, jenny, andino, chicha, nether)
+    usage: /fondo [oscuro|jenny|andino|chicha|nether]
+    aliases: [wallpaper, tema]
+  tpaaceptar:
+    description: Acepta una solicitud pendiente de teletransporte de Ender Drive
+    usage: /tpaaceptar
+  tparechazar:
+    description: Rechaza una solicitud pendiente de teletransporte de Ender Drive
+    usage: /tparechazar
+  menu:
+    description: Abre el Celular / Menú Central de Chicha tu Minecraft
+    usage: /menu
+  glosario:
+    description: Abre el Glosario / Guía interactiva del servidor
+    usage: /glosario [capitulo]
+  guia:
+    description: Entrega una copia gratuita del Libro Guía del servidor
+    usage: /guia
+  tienda:
+    description: Abre la Tienda Oficial (Decorativos, Construcción y Vender)
+    usage: /tienda [decorativos|construccion|vender]
+  vender:
+    description: Abre la pestaña de venta diaria de recursos
+    usage: /vender
+  parcelas:
+    description: Abre el menú de Parcelas y Clanes
+    usage: /parcelas
+  boss:
+    description: Abre el Radar de Jefes Mayores y acceso a La Rinconada
+    usage: /boss
+  jobs:
+    description: Abre el sistema de Trabajos con tope escalable
+    usage: /jobs
+  rangos:
+    description: Abre el árbol de Rangos Nobiliarios (Andino / Virreinal)
+    usage: /rangos
+  recompensas:
+    description: Abre el cofre virtual de botín instanciado de Jefes
+    usage: /recompensas
+  hud:
+    description: Activa o desactiva la tarjeta lateral y el Scoreboard de Chicha tu Minecraft
+    usage: /hud
+  cosmeticos:
+    description: Abre el Armario de Cosméticos 3D (Sombreros peruanos y Auras/Estelas)
+    usage: /cosmeticos
+    aliases: [armario, sombreros, auras]
+  tumba:
+    description: Teletransporte a tu lápida activa (Rango 5+, costo alto con confirmación)
+    usage: /tumba tp [confirmar]
+    aliases: [lapida, grave]
+  choro:
+    description: Activa/desactiva la profesión clandestina de Choro o lista choros activos
+    usage: /choro [toggle|lista]
+    aliases: [ladron]
+  asesino:
+    description: Activa/desactiva la profesión clandestina de Asesino o lista asesinos activos
+    usage: /asesino [toggle|lista]
+    aliases: [sicario]
+  bounty:
+    description: Crea o consulta contratos de recompensa para la profesión de Asesino
+    usage: /bounty <jugador> <monto> | /bounty lista
+    aliases: [contrato, recompensa]
+  mercado:
+    description: Abre el Mercado P2P de jugadores (ventas directas y encargos con escrow)
+    usage: /mercado [vender <precio_total>|buscar <texto>|misventas|encargos|misencargos|encargar <item_id> <cantidad> <precio_total>]
+    aliases: [market]
+  tinka:
+    description: Abre La Tinka Chicha (pozo acumulado semanal, clasificación y boletos extra)
+    usage: /tinka [boleto]
+    aliases: [latinka, loteria, pozo]
+  ctm:
+    description: Comandos administrativos de Chicha tu Minecraft
+    usage: /ctm <setspawn|pastespawn|pastecamp|setupnpcs|movepedro|movejacinta|setupcucardas|setcucardas|cucardanpc|spawnboss|spawnmob|settop|removetop|testreset|tinka|wl|give|reload|info>
+    permission: ctm.admin
+
+permissions:
+  ctm.admin:
+    description: Acceso administrativo completo a Chicha tu Minecraft
+    default: op
+  ctm.player:
+    description: Permisos base de jugador de Chicha tu Minecraft
+    default: true

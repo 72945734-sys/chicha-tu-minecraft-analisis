@@ -1,0 +1,245 @@
+ctm_mana_layout:
+  images:
+    1:
+      name: ctm_mana_empty
+      x: 0
+      y: 0
+      conditions:
+        1:
+          first: ctm_hud_card
+          second: true
+          operation: "=="
+    2:
+      name: ctm_mana_bar
+      x: 15
+      y: 4
+      conditions:
+        1:
+          first: ctm_hud_card
+          second: true
+          operation: "=="
+
+ctm_soroche_layout:
+  images:
+    1:
+      name: ctm_soroche_empty
+      x: 0
+      y: 0
+      conditions:
+        1:
+          first: ctm_hud_card
+          second: true
+          operation: "=="
+        2:
+          first: ctm_in_rinconada
+          second: true
+          operation: "=="
+    2:
+      name: ctm_soroche_bar
+      x: 15
+      y: 4
+      conditions:
+        1:
+          first: ctm_hud_card
+          second: true
+          operation: "=="
+        2:
+          first: ctm_in_rinconada
+          second: true
+          operation: "=="
+    3:
+      name: ctm_coca_icon
+      x: 61
+      y: -1
+      conditions:
+        1:
+          first: ctm_hud_card
+          second: true
+          operation: "=="
+        2:
+          first: ctm_in_rinconada
+          second: true
+          operation: "=="
+        3:
+          first: ctm_coca_active
+          second: true
+          operation: "=="
+
+ctm_card_layout:
+  images:
+    1:
+      name: ctm_panel_bg
+      x: 0
+      y: 0
+      conditions:
+        1:
+          first: ctm_hud_card
+          second: true
+          operation: "=="
+  texts:
+    1:
+      name: ctm_font
+      pattern: "<#FACC15>[ctm_soles]"
+      x: 26
+      y: 4
+      scale: 0.62
+      align: left
+      conditions:
+        1:
+          first: ctm_hud_card
+          second: true
+          operation: "=="
+    2:
+      name: ctm_font
+      pattern: "<#38BDF8>[ctm_rank]"
+      x: 26
+      y: 16
+      scale: 0.52
+      align: left
+      conditions:
+        1:
+          first: ctm_hud_card
+          second: true
+          operation: "=="
+
+ctm_buffs_layout:
+  images:
+    1:
+      name: ctm_buff_mate
+      x: 0
+      y: 0
+      conditions:
+        1:
+          first: ctm_hud_card
+          second: true
+          operation: "=="
+        2:
+          first: ctm_coca_active
+          second: true
+          operation: "=="
+    2:
+      name: ctm_buff_inca
+      x: 24
+      y: 0
+      conditions:
+        1:
+          first: ctm_hud_card
+          second: true
+          operation: "=="
+        2:
+          first: ctm_inca_active
+          second: true
+          operation: "=="
+    3:
+      name: ctm_buff_ceviche
+      x: 48
+      y: 0
+      conditions:
+        1:
+          first: ctm_hud_card
+          second: true
+          operation: "=="
+        2:
+          first: ctm_ceviche_active
+          second: true
+          operation: "=="
+    4:
+      name: ctm_buff_causa
+      x: 72
+      y: 0
+      conditions:
+        1:
+          first: ctm_hud_card
+          second: true
+          operation: "=="
+        2:
+          first: ctm_causa_active
+          second: true
+          operation: "=="
+  texts:
+    1:
+      name: ctm_font
+      pattern: "<#4ADE80>[ctm_coca_time]"
+      x: 8
+      y: 17
+      scale: 0.48
+      align: center
+      conditions:
+        1:
+          first: ctm_hud_card
+          second: true
+          operation: "=="
+        2:
+          first: ctm_coca_active
+          second: true
+          operation: "=="
+    2:
+      name: ctm_font
+      pattern: "<#FACC15>[ctm_inca_time]"
+      x: 32
+      y: 17
+      scale: 0.48
+      align: center
+      conditions:
+        1:
+          first: ctm_hud_card
+          second: true
+          operation: "=="
+        2:
+          first: ctm_inca_active
+          second: true
+          operation: "=="
+    3:
+      name: ctm_font
+      pattern: "<#FB923C>[ctm_ceviche_time]"
+      x: 56
+      y: 17
+      scale: 0.48
+      align: center
+      conditions:
+        1:
+          first: ctm_hud_card
+          second: true
+          operation: "=="
+        2:
+          first: ctm_ceviche_active
+          second: true
+          operation: "=="
+    4:
+      name: ctm_font
+      pattern: "<#E2E8F0>[ctm_causa_time]"
+      x: 80
+      y: 17
+      scale: 0.48
+      align: center
+      conditions:
+        1:
+          first: ctm_hud_card
+          second: true
+          operation: "=="
+        2:
+          first: ctm_causa_active
+          second: true
+          operation: "=="
+
+ctm_boss_banner_layout:
+  images:
+    1:
+      name: ctm_boss_banner_bg
+      x: 0
+      y: 0
+  texts:
+    1:
+      name: ctm_font
+      pattern: "<#FACC15>[ctm_boss_banner_title]"
+      x: 98
+      y: 5
+      scale: 0.65
+      align: center
+    2:
+      name: ctm_font
+      pattern: "<#CBD5E1>[ctm_boss_banner_sub]"
+      x: 98
+      y: 16
+      scale: 0.55
+      align: center

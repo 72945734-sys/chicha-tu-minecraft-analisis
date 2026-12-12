@@ -1,0 +1,66 @@
+# ==============================================================================
+# Chicha tu Minecraft (ChichaTuMinecraftCore) — Configuración Maestra (Paper 26.3 Vanilla+)
+# ==============================================================================
+timezone: "America/Lima"
+
+worlds:
+  overworld: "world"
+  rinconada: "world_ctm_la_rinconada"
+  rinconada_key: "ctm:la_rinconada"
+
+spawn:
+  world: "world"
+  x: 0.5
+  y: 70.0
+  z: 0.5
+  yaw: 0.0
+  pitch: 0.0
+
+rinconada:
+  camp_x: 0
+  camp_y: 100
+  camp_z: 0
+  safe_radius: 20
+  mining_pass_price: 1500.0
+  reset_hour: 6
+  reset_minute: 0
+  soroche_tick_seconds: 15
+  soroche_increment: 10.0
+
+cucardas:
+  service_cost: 1000.0
+  heart_chance: 0.10
+  max_extra_hp: 6.0
+  deslechado_duration_seconds: 300
+  cooldown_seconds: 5
+  min_distance_from_spawn: 400
+  max_distance_from_spawn: 700
+  region_name: "ctm_las_cucardas"
+
+economy:
+  jobs_base_daily_cap: 6000.0
+  jobs_per_level_cap_bonus: 100.0
+  jobs_max_daily_cap: 12000.0
+  jobs_level_cost_multiplier: 400.0
+  sell_daily_cap: 5000.0
+  sell_dynamic_step_stacks: 10
+  sell_dynamic_drop_per_step: 0.05
+  sell_dynamic_floor: 0.40
+  confirm_threshold: 15000.0
+
+graves:
+  private_minutes: 15
+  public_minutes: 5
+
+bosses:
+  major_cooldown_ms: 10800000
+  mini_cooldown_ms: 3600000
+  inactivity_despawn_ms: 1200000
+  loot_damage_threshold: 0.05
+  hp_scale_per_extra_player: 0.25
+
+ai_guide:
+  # Opcional: si se configura api_key, Shift+Clic derecho en Pedro Castillo consulta IA async.
+  provider: "none"
+  api_key: ""
+  model: "gemini-2.5-flash"

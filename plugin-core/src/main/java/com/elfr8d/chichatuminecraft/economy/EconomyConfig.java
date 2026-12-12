@@ -1,0 +1,624 @@
+package com.elfr8d.chichatuminecraft.economy;
+
+import com.elfr8d.chichatuminecraft.ChichaTuMinecraftCore;
+import com.elfr8d.chichatuminecraft.phone.PhoneManager;
+import org.bukkit.Material;
+import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.configuration.file.YamlConfiguration;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+/**
+ * Live economy configuration loader backed by plugins/ChichaTuMinecraftCore/economy.yml.
+ * Reloadable at runtime via /ctm reload without recompiling Java or restarting Paper.
+ */
+public final class EconomyConfig {
+
+    private final ChichaTuMinecraftCore plugin;
+    private final File file;
+    private final FileConfiguration fallbackConfig;
+    private final Logger logger;
+
+    private volatile double confirmThreshold = ShopManager.CONFIRM_THRESHOLD;
+    private volatile double sellDailyCap = ShopManager.SELL_DAILY_CAP;
+    private volatile int dynamicStepItems = ShopManager.DYNAMIC_STEP_ITEMS;
+    private volatile double dynamicDropPerStep = ShopManager.DYNAMIC_DROP_PER_STEP;
+    private volatile double dynamicFloor = ShopManager.DYNAMIC_FLOOR;
+    private volatile List<ShopManager.ShopEntry> decoratives = ShopManager.DECORATIVES;
+    private volatile List<ShopManager.ShopEntry> construction = ShopManager.CONSTRUCTION;
+    private volatile List<ShopManager.SellEntry> sellables = ShopManager.SELLABLES;
+
+    private volatile double jobsBaseDailyCap = JobManager.BASE_DAILY_CAP;
+    private volatile double jobsCapPerLevel = JobManager.CAP_PER_LEVEL;
+    private volatile double jobsMaxDailyCap = JobManager.MAX_DAILY_CAP;
+    private volatile double jobsLevelCostMultiplier = JobManager.LEVEL_COST_MULT;
+    private volatile double jobsSpawnerPayRatio = JobManager.SPAWNER_PAY_RATIO;
+    private final Map<String, Double> jobUnlockCosts = new ConcurrentHashMap<>();
+
+    // Jobs anti-exploit
+    private volatile boolean jobsBlockSilkTouchOres = true;
+    private volatile boolean jobsBlockBonemealedCrops = true;
+    private volatile int hunterGrinderWindowSeconds = 60;
+    private volatile double hunterGrinderRadius = 6.0;
+    private volatile int hunterGrinderMaxKills = 12;
+    private volatile int fisherAntiAfkMaxStatic = 10;
+
+    // Jobs payouts
+    private volatile double minerStoneCommonPay = 0.0;
+    private volatile double minerNetherQuartzPay = 3.0;
+    private volatile double minerCoalCopperPay = 4.0;
+    private volatile double minerNetherGoldPay = 5.0;
+    private volatile double minerIronRedstoneLapisPay = 7.0;
+    private volatile double minerGoldPay = 10.0;
+    private volatile double minerDiamondEmeraldPay = 20.0;
+    private volatile double minerAncientDebrisPay = 35.0;
+    private volatile double minerCobaltPay = 18.0;
+    private volatile double minerTitaniumPay = 24.0;
+    private volatile double minerTungstenPay = 28.0;
+    private volatile double minerOsmiumPay = 36.0;
+    private volatile double minerIridiumPay = 45.0;
+    private volatile double woodcutterLogPay = 3.0;
+    private volatile double farmerCropPay = 2.5;
+    private volatile double farmerNetherWartPay = 2.0;
+    private volatile double hunterCommonMobPay = 8.0;
+    private volatile double hunterGrinderMobPay = 4.0;
+    private volatile double hunterEliteMobPay = 14.0;
+    private volatile double hunterRinconadaMobPay = 28.0;
+    private volatile double hunterMiniBossPay = 60.0;
+    private volatile double hunterMajorBossPay = 120.0;
+    private volatile double fisherCatchPay = 18.0;
+    private volatile double explorerLootChestPay = 65.0;
+
+    private volatile double choroMinStealPct = 0.01;
+    private volatile double choroMaxStealPct = 0.03;
+    private volatile double choroMinStealSoles = 10.0;
+    private volatile double choroMaxStealSoles = 500.0;
+    private volatile long choroCooldownMinSeconds = 900L;
+    private volatile long choroCooldownMaxSeconds = 1200L;
+    private volatile double asesinoMinBountySoles = ClandestineJobManager.MIN_BOUNTY_SOLES;
+    private volatile double clandestineLevelCostMultiplier = 1200.0;
+    private volatile double bountyExpireRefundRatio = 0.90;
+
+    private volatile double[] rankCosts = {5000.0, 15000.0, 40000.0, 100000.0, 250000.0};
+    private volatile double miningPassDiscountR2 = 0.10;
+
+    private volatile double claim10Price = 3500.0;
+    private volatile double claim25Price = 18000.0;
+    private volatile double claim50Price = 75000.0;
+    private volatile int claim50OsmiumCost = 4;
+
+    private volatile double llamaPrice = 25000.0;
+    private volatile int llamaMinRank = 3;
+    private volatile double condorPrice = 45000.0;
+    private volatile int condorMinRank = 3;
+
+    private volatile double enderDriveCucardasFirstVisit = 500.0;
+    private volatile double enderDriveCucardasRepeat = 200.0;
+    private volatile double enderDriveSameWorldBase = 15.0;
+    private volatile double enderDriveSameWorldPerBlock = 0.12;
+    private volatile double enderDriveSameWorldMax = 250.0;
+    private volatile double enderDriveCrossWorld = 80.0;
+    private volatile double enderChestFee = 250.0;
+    private volatile int enderChestFreeRank = 4;
+
+    private volatile double rinconadaMiningPass = 1500.0;
+    private volatile double cucardasServiceCost = 1000.0;
+    private volatile double cucardasHeartChance = 0.10;
+    private volatile double cucardasVenerealChance = 0.10;
+    private volatile double graveTpCost = 20000.0;
+    private volatile double graveTpMinCost = 15000.0;
+    private volatile long graveTpCooldownMinutes = 30L;
+
+    // Market P2P (/mercado)
+    private volatile double marketBaseTaxRate = 0.08;
+    private volatile double marketLuxuryTaxRate = 0.12;
+    private volatile double marketLuxuryThresholdSoles = 25000.0;
+    private volatile double marketMaxPriceSoles = 1500000.0;
+    private volatile long marketExpireHours = 72L;
+    private volatile boolean marketAllowPartialFulfill = true;
+    private volatile int marketBaseMaxOrders = 2;
+    private volatile int marketExtraOrdersPerRank = 1;
+    private volatile int marketMinRankForRareOrders = 1;
+    private volatile List<String> marketBlacklist = List.of();
+
+    // La Tinka Chicha (/tinka)
+    private volatile boolean tinkaEnabled = true;
+    private volatile String tinkaDrawDayOfWeek = "SATURDAY";
+    private volatile int tinkaDrawHour = 21;
+    private volatile int tinkaDrawMinute = 0;
+    private volatile int tinkaTicketCloseMinutesBefore = 5;
+    private volatile double tinkaMinPoolToDraw = 1500.0;
+    private volatile int tinkaMinEligibleOnline = 2;
+    private volatile int tinkaWinnersCount = 3;
+    private volatile double tinkaWinnerShareRatio = 0.25;
+    private volatile double tinkaMaxPayoutPerWinner = 5000.0;
+    private volatile double tinkaMinWeeklyContribution = 100.0;
+    private volatile double tinkaExtraTicketPrice = 400.0;
+    private volatile double tinkaExtraTicketPoolRatio = 0.50;
+    private volatile double tinkaExtraTicketWeight = 0.12;
+    private volatile int tinkaMaxExtraTickets = 3;
+    private volatile double tinkaEnderDrivePoolRatio = 1.00;
+    private volatile double tinkaMarketTaxPoolRatio = 0.50;
+    private volatile double tinkaServicesPoolRatio = 0.25;
+
+    public EconomyConfig(ChichaTuMinecraftCore plugin) {
+        this.plugin = plugin;
+        this.file = new File(plugin.getDataFolder(), "economy.yml");
+        this.fallbackConfig = plugin.getConfig();
+        this.logger = plugin.getLogger();
+        if (!file.exists()) {
+            plugin.saveResource("economy.yml", false);
+        }
+        reload();
+    }
+
+    /**
+     * Standalone constructor for JUnit tests without a running Bukkit server.
+     */
+    public EconomyConfig(File file, FileConfiguration fallbackConfig, Logger logger) {
+        this.plugin = null;
+        this.file = file;
+        this.fallbackConfig = fallbackConfig;
+        this.logger = logger != null ? logger : Logger.getLogger("EconomyConfig");
+        reload();
+    }
+
+    public void reload() {
+        if (plugin != null && !file.exists()) {
+            plugin.saveResource("economy.yml", false);
+        }
+        YamlConfiguration yaml = new YamlConfiguration();
+        if (file.exists()) {
+            try {
+                yaml.load(file);
+            } catch (Exception e) {
+                logger.log(Level.WARNING, "[EconomyConfig] Error leyendo " + file.getName()
+                    + " (se conservan valores por defecto/previos): " + e.getMessage());
+                return;
+            }
+        }
+
+        // Shop & /vender
+        this.confirmThreshold = readPositiveDouble(yaml, "shop.confirm_threshold",
+            fallbackDouble("economy.confirm_threshold", ShopManager.CONFIRM_THRESHOLD));
+        this.sellDailyCap = readPositiveDouble(yaml, "shop.sell_daily_cap",
+            fallbackDouble("economy.sell_daily_cap", ShopManager.SELL_DAILY_CAP));
+        this.dynamicStepItems = Math.max(1, readInt(yaml, "shop.dynamic_step_items",
+            fallbackInt("economy.sell_dynamic_step_stacks", 10) * 64));
+        this.dynamicDropPerStep = readNonNegativeDouble(yaml, "shop.dynamic_drop_per_step",
+            fallbackDouble("economy.sell_dynamic_drop_per_step", ShopManager.DYNAMIC_DROP_PER_STEP));
+        this.dynamicFloor = clamp(readNonNegativeDouble(yaml, "shop.dynamic_floor",
+            fallbackDouble("economy.sell_dynamic_floor", ShopManager.DYNAMIC_FLOOR)), 0.05, 1.0);
+
+        List<ShopManager.ShopEntry> parsedDecor = parseShopEntries(yaml, "shop.decoratives", ShopManager.Branch.DECORATIVOS);
+        this.decoratives = parsedDecor.isEmpty() ? ShopManager.DECORATIVES : Collections.unmodifiableList(parsedDecor);
+
+        List<ShopManager.ShopEntry> parsedConstr = parseShopEntries(yaml, "shop.construction", ShopManager.Branch.CONSTRUCCION);
+        this.construction = parsedConstr.isEmpty() ? ShopManager.CONSTRUCTION : Collections.unmodifiableList(parsedConstr);
+
+        List<ShopManager.SellEntry> parsedSell = parseSellEntries(yaml, "shop.sellables");
+        this.sellables = parsedSell.isEmpty() ? ShopManager.SELLABLES : Collections.unmodifiableList(parsedSell);
+
+        // Jobs
+        this.jobsBaseDailyCap = readNonNegativeDouble(yaml, "jobs.base_daily_cap",
+            fallbackDouble("economy.jobs_base_daily_cap", JobManager.BASE_DAILY_CAP));
+        this.jobsCapPerLevel = readNonNegativeDouble(yaml, "jobs.cap_per_level",
+            fallbackDouble("economy.jobs_per_level_cap_bonus", JobManager.CAP_PER_LEVEL));
+        this.jobsMaxDailyCap = Math.max(this.jobsBaseDailyCap, readNonNegativeDouble(yaml, "jobs.max_daily_cap",
+            fallbackDouble("economy.jobs_max_daily_cap", JobManager.MAX_DAILY_CAP)));
+        this.jobsLevelCostMultiplier = readNonNegativeDouble(yaml, "jobs.level_cost_multiplier",
+            fallbackDouble("economy.jobs_level_cost_multiplier", JobManager.LEVEL_COST_MULT));
+        this.jobsSpawnerPayRatio = clamp(readNonNegativeDouble(yaml, "jobs.spawner_pay_ratio", JobManager.SPAWNER_PAY_RATIO), 0.0, 1.0);
+
+        jobUnlockCosts.clear();
+        for (JobManager.JobDef def : JobManager.JOBS) {
+            double cost = readNonNegativeDouble(yaml, "jobs.unlock_costs." + def.id(), def.unlockCost());
+            jobUnlockCosts.put(def.id(), cost);
+        }
+
+        // Jobs anti-exploit
+        this.jobsBlockSilkTouchOres = readBoolean(yaml, "jobs.anti_exploit.block_silk_touch_ores", true);
+        this.jobsBlockBonemealedCrops = readBoolean(yaml, "jobs.anti_exploit.block_bonemealed_crops", true);
+        this.hunterGrinderWindowSeconds = Math.max(5, readInt(yaml, "jobs.anti_exploit.hunter_grinder_window_seconds", 60));
+        this.hunterGrinderRadius = readNonNegativeDouble(yaml, "jobs.anti_exploit.hunter_grinder_radius", 6.0);
+        this.hunterGrinderMaxKills = Math.max(2, readInt(yaml, "jobs.anti_exploit.hunter_grinder_max_kills", 12));
+        this.fisherAntiAfkMaxStatic = Math.max(2, readInt(yaml, "jobs.anti_exploit.fisher_anti_afk_max_static", 10));
+
+        // Jobs payouts
+        this.minerStoneCommonPay = readNonNegativeDouble(yaml, "jobs.payouts.miner.stone_common", 0.0);
+        this.minerNetherQuartzPay = readNonNegativeDouble(yaml, "jobs.payouts.miner.nether_quartz", 3.0);
+        this.minerCoalCopperPay = readNonNegativeDouble(yaml, "jobs.payouts.miner.coal_copper", 4.0);
+        this.minerNetherGoldPay = readNonNegativeDouble(yaml, "jobs.payouts.miner.nether_gold", 5.0);
+        this.minerIronRedstoneLapisPay = readNonNegativeDouble(yaml, "jobs.payouts.miner.iron_redstone_lapis", 7.0);
+        this.minerGoldPay = readNonNegativeDouble(yaml, "jobs.payouts.miner.gold", 10.0);
+        this.minerDiamondEmeraldPay = readNonNegativeDouble(yaml, "jobs.payouts.miner.diamond_emerald", 20.0);
+        this.minerAncientDebrisPay = readNonNegativeDouble(yaml, "jobs.payouts.miner.ancient_debris", 35.0);
+        this.minerCobaltPay = readNonNegativeDouble(yaml, "jobs.payouts.miner.cobalt", 18.0);
+        this.minerTitaniumPay = readNonNegativeDouble(yaml, "jobs.payouts.miner.titanium", 24.0);
+        this.minerTungstenPay = readNonNegativeDouble(yaml, "jobs.payouts.miner.tungsten", 28.0);
+        this.minerOsmiumPay = readNonNegativeDouble(yaml, "jobs.payouts.miner.osmium", 36.0);
+        this.minerIridiumPay = readNonNegativeDouble(yaml, "jobs.payouts.miner.iridium", 45.0);
+        this.woodcutterLogPay = readNonNegativeDouble(yaml, "jobs.payouts.woodcutter.log", 3.0);
+        this.farmerCropPay = readNonNegativeDouble(yaml, "jobs.payouts.farmer.crop", 2.5);
+        this.farmerNetherWartPay = readNonNegativeDouble(yaml, "jobs.payouts.farmer.nether_wart", 2.0);
+        this.hunterCommonMobPay = readNonNegativeDouble(yaml, "jobs.payouts.hunter.common_mob", 8.0);
+        this.hunterGrinderMobPay = readNonNegativeDouble(yaml, "jobs.payouts.hunter.grinder_mob", 4.0);
+        this.hunterEliteMobPay = readNonNegativeDouble(yaml, "jobs.payouts.hunter.elite_mob", 14.0);
+        this.hunterRinconadaMobPay = readNonNegativeDouble(yaml, "jobs.payouts.hunter.rinconada_mob", 28.0);
+        this.hunterMiniBossPay = readNonNegativeDouble(yaml, "jobs.payouts.hunter.mini_boss", 60.0);
+        this.hunterMajorBossPay = readNonNegativeDouble(yaml, "jobs.payouts.hunter.major_boss", 120.0);
+        this.fisherCatchPay = readNonNegativeDouble(yaml, "jobs.payouts.fisher.catch", 18.0);
+        this.explorerLootChestPay = readNonNegativeDouble(yaml, "jobs.payouts.explorer.loot_chest", 65.0);
+
+        // Clandestine
+        double minPct = clamp(readNonNegativeDouble(yaml, "clandestine.choro.min_steal_pct", 0.01), 0.0, 1.0);
+        double maxPct = clamp(readNonNegativeDouble(yaml, "clandestine.choro.max_steal_pct", 0.03), 0.0, 1.0);
+        this.choroMinStealPct = Math.min(minPct, maxPct);
+        this.choroMaxStealPct = Math.max(minPct, maxPct);
+
+        double minSoles = readNonNegativeDouble(yaml, "clandestine.choro.min_steal_soles", 10.0);
+        double maxSoles = readNonNegativeDouble(yaml, "clandestine.choro.max_steal_soles", 500.0);
+        this.choroMinStealSoles = Math.min(minSoles, maxSoles);
+        this.choroMaxStealSoles = Math.max(minSoles, maxSoles);
+
+        long minCd = Math.max(1L, readLong(yaml, "clandestine.choro.cooldown_min_seconds", 900L));
+        long maxCd = Math.max(1L, readLong(yaml, "clandestine.choro.cooldown_max_seconds", 1200L));
+        this.choroCooldownMinSeconds = Math.min(minCd, maxCd);
+        this.choroCooldownMaxSeconds = Math.max(minCd, maxCd);
+        this.asesinoMinBountySoles = readNonNegativeDouble(yaml, "clandestine.asesino.min_bounty_soles",
+            ClandestineJobManager.MIN_BOUNTY_SOLES);
+        this.clandestineLevelCostMultiplier = readNonNegativeDouble(yaml, "clandestine.level_cost_multiplier", 1200.0);
+        this.bountyExpireRefundRatio = clamp(readNonNegativeDouble(yaml, "clandestine.asesino.bounty_expire_refund_ratio", 0.90), 0.0, 1.0);
+
+        // Ranks
+        this.rankCosts = new double[]{
+            readNonNegativeDouble(yaml, "ranks.costs.n1", 5000.0),
+            readNonNegativeDouble(yaml, "ranks.costs.n2", 15000.0),
+            readNonNegativeDouble(yaml, "ranks.costs.n3", 40000.0),
+            readNonNegativeDouble(yaml, "ranks.costs.n4", 100000.0),
+            readNonNegativeDouble(yaml, "ranks.costs.n5", 250000.0)
+        };
+        this.miningPassDiscountR2 = clamp(readNonNegativeDouble(yaml, "ranks.mining_pass_discount_r2", 0.10), 0.0, 1.0);
+
+        // Claims
+        this.claim10Price = readNonNegativeDouble(yaml, "claims.claim_10", 3500.0);
+        this.claim25Price = readNonNegativeDouble(yaml, "claims.claim_25", 18000.0);
+        this.claim50Price = readNonNegativeDouble(yaml, "claims.claim_50", 75000.0);
+        this.claim50OsmiumCost = Math.max(0, readInt(yaml, "claims.claim_50_osmium_cost", 4));
+
+        // Mounts
+        this.llamaPrice = readNonNegativeDouble(yaml, "mounts.llama.price", 25000.0);
+        this.llamaMinRank = Math.max(0, readInt(yaml, "mounts.llama.min_rank", 3));
+        this.condorPrice = readNonNegativeDouble(yaml, "mounts.condor.price", 45000.0);
+        this.condorMinRank = Math.max(0, readInt(yaml, "mounts.condor.min_rank", 3));
+
+        // Ender Drive & Cofre Ender
+        this.enderDriveCucardasFirstVisit = readNonNegativeDouble(yaml, "ender_drive.cucardas_first_visit", 500.0);
+        this.enderDriveCucardasRepeat = readNonNegativeDouble(yaml, "ender_drive.cucardas_repeat", 200.0);
+        this.enderDriveSameWorldBase = readNonNegativeDouble(yaml, "ender_drive.same_world_base", 15.0);
+        this.enderDriveSameWorldPerBlock = readNonNegativeDouble(yaml, "ender_drive.same_world_per_block", 0.12);
+        this.enderDriveSameWorldMax = Math.max(this.enderDriveSameWorldBase,
+            readNonNegativeDouble(yaml, "ender_drive.same_world_max", 250.0));
+        this.enderDriveCrossWorld = readNonNegativeDouble(yaml, "ender_drive.cross_world", 80.0);
+        this.enderChestFee = readNonNegativeDouble(yaml, "ender_drive.ender_chest_fee", PhoneManager.ENDER_CHEST_FEE);
+        this.enderChestFreeRank = Math.max(0, readInt(yaml, "ender_drive.ender_chest_free_rank", PhoneManager.ENDER_CHEST_FREE_RANK));
+
+        // Services (La Rinconada, Las Cucardas, Graves)
+        this.rinconadaMiningPass = readNonNegativeDouble(yaml, "services.rinconada_mining_pass",
+            fallbackDouble("rinconada.mining_pass_price", 1500.0));
+        this.cucardasServiceCost = readNonNegativeDouble(yaml, "services.cucardas_service_cost",
+            fallbackDouble("cucardas.service_cost", 1000.0));
+        this.cucardasHeartChance = clamp(readNonNegativeDouble(yaml, "services.cucardas_heart_chance",
+            fallbackDouble("cucardas.heart_chance", 0.10)), 0.0, 1.0);
+        this.cucardasVenerealChance = clamp(readNonNegativeDouble(yaml, "services.cucardas_venereal_chance",
+            fallbackDouble("cucardas.venereal_chance", 0.10)), 0.0, 1.0);
+        this.graveTpMinCost = readNonNegativeDouble(yaml, "services.grave_tp_min_cost", 15000.0);
+        this.graveTpCost = readNonNegativeDouble(yaml, "services.grave_tp_cost",
+            fallbackDouble("graves.tp_cost_soles", 20000.0));
+        this.graveTpCooldownMinutes = Math.max(1L, readLong(yaml, "services.grave_tp_cooldown_minutes",
+            fallbackLong("graves.tp_cooldown_minutes", 30L)));
+
+        // Market P2P (/mercado)
+        this.marketBaseTaxRate = clamp(readNonNegativeDouble(yaml, "market.base_tax_rate", 0.08), 0.0, 1.0);
+        this.marketLuxuryTaxRate = clamp(readNonNegativeDouble(yaml, "market.luxury_tax_rate", 0.12), 0.0, 1.0);
+        this.marketLuxuryThresholdSoles = readNonNegativeDouble(yaml, "market.luxury_threshold_soles", 25000.0);
+        this.marketMaxPriceSoles = readNonNegativeDouble(yaml, "market.max_price_soles", 1500000.0);
+        this.marketExpireHours = Math.max(1L, readLong(yaml, "market.expire_hours", 72L));
+        this.marketAllowPartialFulfill = readBoolean(yaml, "market.allow_partial_fulfill", true);
+        this.marketBaseMaxOrders = Math.max(0, readInt(yaml, "market.base_max_orders", 2));
+        this.marketExtraOrdersPerRank = Math.max(0, readInt(yaml, "market.extra_orders_per_rank", 1));
+        this.marketMinRankForRareOrders = Math.max(0, readInt(yaml, "market.min_rank_for_rare_orders", 1));
+        this.marketBlacklist = yaml.getStringList("market.blacklist").stream()
+            .map(String::trim)
+            .filter(s -> !s.isEmpty())
+            .toList();
+
+        // La Tinka Chicha (/tinka)
+        this.tinkaEnabled = readBoolean(yaml, "tinka.enabled", true);
+        String rawDay = yaml.getString("tinka.draw_day_of_week", "SATURDAY");
+        this.tinkaDrawDayOfWeek = (rawDay == null || rawDay.isBlank()) ? "SATURDAY" : rawDay.trim().toUpperCase(Locale.ROOT);
+        this.tinkaDrawHour = Math.max(0, Math.min(23, readInt(yaml, "tinka.draw_hour", 21)));
+        this.tinkaDrawMinute = Math.max(0, Math.min(59, readInt(yaml, "tinka.draw_minute", 0)));
+        this.tinkaTicketCloseMinutesBefore = Math.max(0, Math.min(60, readInt(yaml, "tinka.ticket_close_minutes_before", 5)));
+        this.tinkaMinPoolToDraw = readNonNegativeDouble(yaml, "tinka.min_pool_to_draw", 1500.0);
+        this.tinkaMinEligibleOnline = Math.max(1, readInt(yaml, "tinka.min_eligible_online", 2));
+        this.tinkaWinnersCount = Math.max(1, Math.min(10, readInt(yaml, "tinka.winners_count", 3)));
+        this.tinkaWinnerShareRatio = clamp(readNonNegativeDouble(yaml, "tinka.winner_share_ratio", 0.25), 0.01, 1.0);
+        this.tinkaMaxPayoutPerWinner = Math.max(1.0, readNonNegativeDouble(yaml, "tinka.max_payout_per_winner", 5000.0));
+        this.tinkaMinWeeklyContribution = readNonNegativeDouble(yaml, "tinka.min_weekly_contribution", 100.0);
+        this.tinkaExtraTicketPrice = Math.max(1.0, readNonNegativeDouble(yaml, "tinka.extra_ticket_price", 400.0));
+        this.tinkaExtraTicketPoolRatio = clamp(readNonNegativeDouble(yaml, "tinka.extra_ticket_pool_ratio", 0.50), 0.0, 1.0);
+        this.tinkaExtraTicketWeight = clamp(readNonNegativeDouble(yaml, "tinka.extra_ticket_weight", 0.12), 0.01, 1.0);
+        this.tinkaMaxExtraTickets = Math.max(0, Math.min(20, readInt(yaml, "tinka.max_extra_tickets", 3)));
+        this.tinkaEnderDrivePoolRatio = clamp(readNonNegativeDouble(yaml, "tinka.ender_drive_pool_ratio", 1.00), 0.0, 1.0);
+        this.tinkaMarketTaxPoolRatio = clamp(readNonNegativeDouble(yaml, "tinka.market_tax_pool_ratio", 0.50), 0.0, 1.0);
+        this.tinkaServicesPoolRatio = clamp(readNonNegativeDouble(yaml, "tinka.services_pool_ratio", 0.25), 0.0, 1.0);
+    }
+
+    private List<ShopManager.ShopEntry> parseShopEntries(YamlConfiguration yaml, String path, ShopManager.Branch branch) {
+        List<ShopManager.ShopEntry> out = new ArrayList<>();
+        List<Map<?, ?>> rawList = yaml.getMapList(path);
+        for (Map<?, ?> row : rawList) {
+            String id = asString(row.get("id"));
+            String name = asString(row.get("name"));
+            int amount = asInt(row.get("amount"), 1);
+            double price = asDouble(row.get("price"), -1.0);
+            if (id.isBlank() || name.isBlank() || amount <= 0 || price < 0.0) {
+                logger.warning("[EconomyConfig] Entrada inválida en " + path + ": " + row);
+                continue;
+            }
+            out.add(new ShopManager.ShopEntry(id, name, branch, amount, price));
+        }
+        return out;
+    }
+
+    private List<ShopManager.SellEntry> parseSellEntries(YamlConfiguration yaml, String path) {
+        List<ShopManager.SellEntry> out = new ArrayList<>();
+        List<Map<?, ?>> rawList = yaml.getMapList(path);
+        for (Map<?, ?> row : rawList) {
+            String matRaw = asString(row.get("material"));
+            String name = asString(row.get("name"));
+            double price = asDouble(row.get("price"), -1.0);
+            Material mat = matRaw.isBlank() ? null : Material.matchMaterial(matRaw.trim().toUpperCase(Locale.ROOT));
+            if (mat == null || name.isBlank() || price < 0.0) {
+                logger.warning("[EconomyConfig] Material o precio inválido en " + path + ": " + row);
+                continue;
+            }
+            out.add(new ShopManager.SellEntry(mat, name, price));
+        }
+        return out;
+    }
+
+    private double fallbackDouble(String path, double def) {
+        return fallbackConfig != null ? fallbackConfig.getDouble(path, def) : def;
+    }
+
+    private int fallbackInt(String path, int def) {
+        return fallbackConfig != null ? fallbackConfig.getInt(path, def) : def;
+    }
+
+    private long fallbackLong(String path, long def) {
+        return fallbackConfig != null ? fallbackConfig.getLong(path, def) : def;
+    }
+
+    private double readPositiveDouble(YamlConfiguration yaml, String path, double def) {
+        if (!yaml.contains(path)) return def;
+        Object raw = yaml.get(path);
+        if (raw instanceof Number n && Double.isFinite(n.doubleValue()) && n.doubleValue() > 0.0) {
+            return n.doubleValue();
+        }
+        logger.warning("[EconomyConfig] Valor inválido en '" + path + "' (" + raw + "), usando " + def);
+        return def;
+    }
+
+    private double readNonNegativeDouble(YamlConfiguration yaml, String path, double def) {
+        if (!yaml.contains(path)) return def;
+        Object raw = yaml.get(path);
+        if (raw instanceof Number n && Double.isFinite(n.doubleValue()) && n.doubleValue() >= 0.0) {
+            return n.doubleValue();
+        }
+        logger.warning("[EconomyConfig] Valor inválido en '" + path + "' (" + raw + "), usando " + def);
+        return def;
+    }
+
+    private int readInt(YamlConfiguration yaml, String path, int def) {
+        if (!yaml.contains(path)) return def;
+        Object raw = yaml.get(path);
+        if (raw instanceof Number n) {
+            return n.intValue();
+        }
+        logger.warning("[EconomyConfig] Entero inválido en '" + path + "' (" + raw + "), usando " + def);
+        return def;
+    }
+
+    private long readLong(YamlConfiguration yaml, String path, long def) {
+        if (!yaml.contains(path)) return def;
+        Object raw = yaml.get(path);
+        if (raw instanceof Number n) {
+            return n.longValue();
+        }
+        logger.warning("[EconomyConfig] Entero largo inválido en '" + path + "' (" + raw + "), usando " + def);
+        return def;
+    }
+
+    private boolean readBoolean(YamlConfiguration yaml, String path, boolean def) {
+        if (!yaml.contains(path)) return def;
+        Object raw = yaml.get(path);
+        if (raw instanceof Boolean b) {
+            return b;
+        }
+        logger.warning("[EconomyConfig] Booleano inválido en '" + path + "' (" + raw + "), usando " + def);
+        return def;
+    }
+
+    private static String asString(Object obj) {
+        return obj == null ? "" : String.valueOf(obj).trim();
+    }
+
+    private static int asInt(Object obj, int def) {
+        if (obj instanceof Number n) return n.intValue();
+        if (obj != null) {
+            try {
+                return Integer.parseInt(String.valueOf(obj).trim());
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        return def;
+    }
+
+    private static double asDouble(Object obj, double def) {
+        if (obj instanceof Number n && Double.isFinite(n.doubleValue())) return n.doubleValue();
+        if (obj != null) {
+            try {
+                double v = Double.parseDouble(String.valueOf(obj).trim());
+                return Double.isFinite(v) ? v : def;
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        return def;
+    }
+
+    private static double clamp(double v, double min, double max) {
+        return Math.max(min, Math.min(max, v));
+    }
+
+    // ==================== GETTERS ====================
+
+    public double confirmThreshold() { return confirmThreshold; }
+    public double sellDailyCap() { return sellDailyCap; }
+    public int dynamicStepItems() { return dynamicStepItems; }
+    public double dynamicDropPerStep() { return dynamicDropPerStep; }
+    public double dynamicFloor() { return dynamicFloor; }
+    public List<ShopManager.ShopEntry> decoratives() { return decoratives; }
+    public List<ShopManager.ShopEntry> construction() { return construction; }
+    public List<ShopManager.SellEntry> sellables() { return sellables; }
+
+    public double jobsBaseDailyCap() { return jobsBaseDailyCap; }
+    public double jobsCapPerLevel() { return jobsCapPerLevel; }
+    public double jobsMaxDailyCap() { return jobsMaxDailyCap; }
+    public double jobsLevelCostMultiplier() { return jobsLevelCostMultiplier; }
+    public double jobsSpawnerPayRatio() { return jobsSpawnerPayRatio; }
+    public double jobUnlockCost(String jobId, double def) {
+        return jobUnlockCosts.getOrDefault(jobId, def);
+    }
+
+    public boolean jobsBlockSilkTouchOres() { return jobsBlockSilkTouchOres; }
+    public boolean jobsBlockBonemealedCrops() { return jobsBlockBonemealedCrops; }
+    public int hunterGrinderWindowSeconds() { return hunterGrinderWindowSeconds; }
+    public double hunterGrinderRadius() { return hunterGrinderRadius; }
+    public int hunterGrinderMaxKills() { return hunterGrinderMaxKills; }
+    public int fisherAntiAfkMaxStatic() { return fisherAntiAfkMaxStatic; }
+
+    public double minerStoneCommonPay() { return minerStoneCommonPay; }
+    public double minerNetherQuartzPay() { return minerNetherQuartzPay; }
+    public double minerCoalCopperPay() { return minerCoalCopperPay; }
+    public double minerNetherGoldPay() { return minerNetherGoldPay; }
+    public double minerIronRedstoneLapisPay() { return minerIronRedstoneLapisPay; }
+    public double minerGoldPay() { return minerGoldPay; }
+    public double minerDiamondEmeraldPay() { return minerDiamondEmeraldPay; }
+    public double minerAncientDebrisPay() { return minerAncientDebrisPay; }
+    public double minerCobaltPay() { return minerCobaltPay; }
+    public double minerTitaniumPay() { return minerTitaniumPay; }
+    public double minerTungstenPay() { return minerTungstenPay; }
+    public double minerOsmiumPay() { return minerOsmiumPay; }
+    public double minerIridiumPay() { return minerIridiumPay; }
+    public double woodcutterLogPay() { return woodcutterLogPay; }
+    public double farmerCropPay() { return farmerCropPay; }
+    public double farmerNetherWartPay() { return farmerNetherWartPay; }
+    public double hunterCommonMobPay() { return hunterCommonMobPay; }
+    public double hunterGrinderMobPay() { return hunterGrinderMobPay; }
+    public double hunterEliteMobPay() { return hunterEliteMobPay; }
+    public double hunterRinconadaMobPay() { return hunterRinconadaMobPay; }
+    public double hunterMiniBossPay() { return hunterMiniBossPay; }
+    public double hunterMajorBossPay() { return hunterMajorBossPay; }
+    public double fisherCatchPay() { return fisherCatchPay; }
+    public double explorerLootChestPay() { return explorerLootChestPay; }
+
+    public double choroMinStealPct() { return choroMinStealPct; }
+    public double choroMaxStealPct() { return choroMaxStealPct; }
+    public double choroMinStealSoles() { return choroMinStealSoles; }
+    public double choroMaxStealSoles() { return choroMaxStealSoles; }
+    public long choroCooldownMinSeconds() { return choroCooldownMinSeconds; }
+    public long choroCooldownMaxSeconds() { return choroCooldownMaxSeconds; }
+    public double asesinoMinBountySoles() { return asesinoMinBountySoles; }
+    public double clandestineLevelCostMultiplier() { return clandestineLevelCostMultiplier; }
+    public double bountyExpireRefundRatio() { return bountyExpireRefundRatio; }
+
+    public double rankCost(int level) {
+        if (level < 1 || level > rankCosts.length) return 0.0;
+        return rankCosts[level - 1];
+    }
+    public double miningPassDiscountR2() { return miningPassDiscountR2; }
+
+    public double claim10Price() { return claim10Price; }
+    public double claim25Price() { return claim25Price; }
+    public double claim50Price() { return claim50Price; }
+    public int claim50OsmiumCost() { return claim50OsmiumCost; }
+
+    public double mountPrice(String mountId, double def) {
+        if ("llama".equals(mountId)) return llamaPrice;
+        if ("condor".equals(mountId)) return condorPrice;
+        return def;
+    }
+
+    public int mountMinRank(String mountId, int def) {
+        if ("llama".equals(mountId)) return llamaMinRank;
+        if ("condor".equals(mountId)) return condorMinRank;
+        return def;
+    }
+
+    public double enderDriveCucardasFirstVisit() { return enderDriveCucardasFirstVisit; }
+    public double enderDriveCucardasRepeat() { return enderDriveCucardasRepeat; }
+    public double enderDriveSameWorldBase() { return enderDriveSameWorldBase; }
+    public double enderDriveSameWorldPerBlock() { return enderDriveSameWorldPerBlock; }
+    public double enderDriveSameWorldMax() { return enderDriveSameWorldMax; }
+    public double enderDriveCrossWorld() { return enderDriveCrossWorld; }
+    public double enderChestFee() { return enderChestFee; }
+    public int enderChestFreeRank() { return enderChestFreeRank; }
+
+    public double rinconadaMiningPass() { return rinconadaMiningPass; }
+    public double cucardasServiceCost() { return cucardasServiceCost; }
+    public double cucardasHeartChance() { return cucardasHeartChance; }
+    public double cucardasVenerealChance() { return cucardasVenerealChance; }
+    public double graveTpCost() { return graveTpCost; }
+    public double graveTpMinCost() { return graveTpMinCost; }
+    public long graveTpCooldownMinutes() { return graveTpCooldownMinutes; }
+
+    public double marketBaseTaxRate() { return marketBaseTaxRate; }
+    public double marketLuxuryTaxRate() { return marketLuxuryTaxRate; }
+    public double marketLuxuryThresholdSoles() { return marketLuxuryThresholdSoles; }
+    public double marketMaxPriceSoles() { return marketMaxPriceSoles; }
+    public long marketExpireHours() { return marketExpireHours; }
+    public boolean marketAllowPartialFulfill() { return marketAllowPartialFulfill; }
+    public int marketBaseMaxOrders() { return marketBaseMaxOrders; }
+    public int marketExtraOrdersPerRank() { return marketExtraOrdersPerRank; }
+    public int marketMinRankForRareOrders() { return marketMinRankForRareOrders; }
+    public List<String> marketBlacklist() { return marketBlacklist; }
+
+    public boolean tinkaEnabled() { return tinkaEnabled; }
+    public String tinkaDrawDayOfWeek() { return tinkaDrawDayOfWeek; }
+    public int tinkaDrawHour() { return tinkaDrawHour; }
+    public int tinkaDrawMinute() { return tinkaDrawMinute; }
+    public int tinkaTicketCloseMinutesBefore() { return tinkaTicketCloseMinutesBefore; }
+    public double tinkaMinPoolToDraw() { return tinkaMinPoolToDraw; }
+    public int tinkaMinEligibleOnline() { return tinkaMinEligibleOnline; }
+    public int tinkaWinnersCount() { return tinkaWinnersCount; }
+    public double tinkaWinnerShareRatio() { return tinkaWinnerShareRatio; }
+    public double tinkaMaxPayoutPerWinner() { return tinkaMaxPayoutPerWinner; }
+    public double tinkaMinWeeklyContribution() { return tinkaMinWeeklyContribution; }
+    public double tinkaExtraTicketPrice() { return tinkaExtraTicketPrice; }
+    public double tinkaExtraTicketPoolRatio() { return tinkaExtraTicketPoolRatio; }
+    public double tinkaExtraTicketWeight() { return tinkaExtraTicketWeight; }
+    public int tinkaMaxExtraTickets() { return tinkaMaxExtraTickets; }
+    public double tinkaEnderDrivePoolRatio() { return tinkaEnderDrivePoolRatio; }
+    public double tinkaMarketTaxPoolRatio() { return tinkaMarketTaxPoolRatio; }
+    public double tinkaServicesPoolRatio() { return tinkaServicesPoolRatio; }
+}

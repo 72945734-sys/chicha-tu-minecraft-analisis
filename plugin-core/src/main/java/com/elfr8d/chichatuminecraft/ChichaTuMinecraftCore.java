@@ -1,0 +1,911 @@
+package com.elfr8d.chichatuminecraft;
+
+import com.elfr8d.chichatuminecraft.boss.BossCombatManager;
+import com.elfr8d.chichatuminecraft.boss.BossSpawnManager;
+import com.elfr8d.chichatuminecraft.boss.RinconadaMobManager;
+import com.elfr8d.chichatuminecraft.combat.ArmorSetManager;
+import com.elfr8d.chichatuminecraft.combat.ConsumableListener;
+import com.elfr8d.chichatuminecraft.combat.ManaManager;
+import com.elfr8d.chichatuminecraft.combat.WeaponAbilityListener;
+import com.elfr8d.chichatuminecraft.db.DatabaseManager;
+import com.elfr8d.chichatuminecraft.db.MarketRepository;
+import com.elfr8d.chichatuminecraft.economy.ClaimManager;
+import com.elfr8d.chichatuminecraft.economy.ClandestineJobManager;
+import com.elfr8d.chichatuminecraft.economy.EconomyConfig;
+import com.elfr8d.chichatuminecraft.economy.GraveManager;
+import com.elfr8d.chichatuminecraft.economy.HumorEventsListener;
+import com.elfr8d.chichatuminecraft.economy.JobManager;
+import com.elfr8d.chichatuminecraft.economy.JobPerksManager;
+import com.elfr8d.chichatuminecraft.economy.MarketCatalogIndex;
+import com.elfr8d.chichatuminecraft.economy.MarketManager;
+import com.elfr8d.chichatuminecraft.economy.RankManager;
+import com.elfr8d.chichatuminecraft.economy.ShopManager;
+import com.elfr8d.chichatuminecraft.economy.TinkaManager;
+import com.elfr8d.chichatuminecraft.phone.PhoneGuiManager;
+import com.elfr8d.chichatuminecraft.phone.PhoneManager;
+import com.elfr8d.chichatuminecraft.phone.PhonePacketMaskManager;
+import com.elfr8d.chichatuminecraft.ui.ChatAndTabManager;
+import com.elfr8d.chichatuminecraft.ui.CosmeticManager;
+import com.elfr8d.chichatuminecraft.ui.GuiManager;
+import com.elfr8d.chichatuminecraft.ui.HudBridge;
+import com.elfr8d.chichatuminecraft.ui.LeaderboardManager;
+import com.elfr8d.chichatuminecraft.ui.MarketGuiManager;
+import com.elfr8d.chichatuminecraft.ui.ScoreboardManager;
+import com.elfr8d.chichatuminecraft.util.AuthBridge;
+import com.elfr8d.chichatuminecraft.util.EconomyBridge;
+import com.elfr8d.chichatuminecraft.util.ItemUtil;
+import com.elfr8d.chichatuminecraft.util.TeamBridge;
+import com.elfr8d.chichatuminecraft.util.TextUtil;
+import com.elfr8d.chichatuminecraft.util.WorldGuardBridge;
+import com.elfr8d.chichatuminecraft.world.CucardasManager;
+import com.elfr8d.chichatuminecraft.world.ExpansionMobManager;
+import com.elfr8d.chichatuminecraft.world.MountManager;
+import com.elfr8d.chichatuminecraft.world.NickWhitelistManager;
+import com.elfr8d.chichatuminecraft.world.NpcGuideManager;
+import com.elfr8d.chichatuminecraft.world.RinconadaResetManager;
+import com.elfr8d.chichatuminecraft.world.SorocheManager;
+import org.bukkit.Bukkit;
+import org.bukkit.World;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.PlayerRespawnEvent;
+import org.bukkit.plugin.java.JavaPlugin;
+
+import java.io.File;
+import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.List;
+import java.util.logging.Level;
+
+/**
+ * Main entrypoint for ChichaTuMinecraftCore (Paper 26.3 · Java 25).
+ */
+public final class ChichaTuMinecraftCore extends JavaPlugin implements Listener {
+
+    private static ChichaTuMinecraftCore instance;
+
+    private DatabaseManager database;
+    private EconomyConfig economyConfig;
+    private NickWhitelistManager nickWhitelistManager;
+    private EconomyBridge economy;
+    private TeamBridge teams;
+    private WorldGuardBridge worldGuard;
+    private ManaManager manaManager;
+    private ConsumableListener consumableListener;
+    private ArmorSetManager armorSetManager;
+    private WeaponAbilityListener weaponAbilityListener;
+    private ClaimManager claimManager;
+    private RankManager rankManager;
+    private JobManager jobManager;
+    private JobPerksManager jobPerksManager;
+    private MarketRepository marketRepository;
+    private MarketCatalogIndex marketCatalogIndex;
+    private MarketManager marketManager;
+    private MarketGuiManager marketGuiManager;
+    private TinkaManager tinkaManager;
+    private ClandestineJobManager clandestineJobManager;
+    private ShopManager shopManager;
+    private GraveManager graveManager;
+    private HumorEventsListener humorListener;
+    private SorocheManager sorocheManager;
+    private RinconadaResetManager rinconadaResetManager;
+    private NpcGuideManager npcGuideManager;
+    private CucardasManager cucardasManager;
+    private BossSpawnManager bossSpawnManager;
+    private BossCombatManager bossCombatManager;
+    private RinconadaMobManager rinconadaMobManager;
+    private HudBridge hudBridge;
+    private GuiManager guiManager;
+    private ChatAndTabManager chatAndTabManager;
+    private ScoreboardManager scoreboardManager;
+    private LeaderboardManager leaderboardManager;
+    private CosmeticManager cosmeticManager;
+    private PhoneManager phoneManager;
+    private PhoneGuiManager phoneGuiManager;
+    private PhonePacketMaskManager phonePacketMask;
+    private ExpansionMobManager expansionMobManager;
+    private MountManager mountManager;
+    private ZoneId serverZone;
+
+    public static ChichaTuMinecraftCore get() {
+        return instance;
+    }
+
+    @Override
+    public void onEnable() {
+        instance = this;
+        saveDefaultConfig();
+
+        this.serverZone = ZoneId.of(getConfig().getString("timezone", "America/Lima"));
+        this.economyConfig = new EconomyConfig(this);
+        this.nickWhitelistManager = new NickWhitelistManager(this);
+        this.database = new DatabaseManager(new File(getDataFolder(), "ctm.db"), getLogger());
+        try {
+            this.database.init();
+        } catch (SQLException e) {
+            getLogger().log(Level.SEVERE, "No se pudo inicializar SQLite ctm.db — deshabilitando plugin", e);
+            Bukkit.getPluginManager().disablePlugin(this);
+            return;
+        }
+
+        this.economy = new EconomyBridge();
+        if (!this.economy.hook()) {
+            getLogger().warning("VaultUnlocked/EssentialsX Economy aún no registrado; se reintentará bajo demanda.");
+        }
+        this.teams = new TeamBridge();
+        this.worldGuard = new WorldGuardBridge();
+
+        this.manaManager = new ManaManager(this);
+        this.manaManager.start();
+        this.consumableListener = new ConsumableListener(this, manaManager);
+        this.consumableListener.start();
+        this.armorSetManager = new ArmorSetManager(this, manaManager);
+        this.armorSetManager.start();
+        this.weaponAbilityListener = new WeaponAbilityListener(this, manaManager, armorSetManager, consumableListener);
+
+        this.claimManager = new ClaimManager(this);
+        this.rankManager = new RankManager(this);
+        this.jobManager = new JobManager(this);
+        this.jobPerksManager = new JobPerksManager(this);
+        this.jobPerksManager.start();
+        this.marketRepository = new MarketRepository(this.database, getLogger());
+        this.marketCatalogIndex = new MarketCatalogIndex(this);
+        this.marketManager = new MarketManager(this, marketRepository, marketCatalogIndex);
+        this.marketManager.start();
+        this.marketGuiManager = new MarketGuiManager(this);
+        this.tinkaManager = new TinkaManager(this);
+        this.tinkaManager.start();
+        Bukkit.getScheduler().runTaskLater(this, () -> marketCatalogIndex.rebuild(), 40L);
+        this.shopManager = new ShopManager(this);
+        this.graveManager = new GraveManager(this);
+        this.graveManager.start();
+        this.humorListener = new HumorEventsListener();
+
+        this.sorocheManager = new SorocheManager(this, armorSetManager, consumableListener);
+        this.sorocheManager.start();
+        this.rinconadaResetManager = new RinconadaResetManager(this);
+        this.rinconadaResetManager.start();
+        this.npcGuideManager = new NpcGuideManager(this);
+        this.cucardasManager = new CucardasManager(this);
+        this.cucardasManager.start();
+        this.bossSpawnManager = new BossSpawnManager(this);
+        this.bossCombatManager = new BossCombatManager(this, bossSpawnManager);
+        this.bossSpawnManager.setCombatManager(bossCombatManager);
+        this.bossCombatManager.start();
+        this.rinconadaMobManager = new RinconadaMobManager(this);
+        this.hudBridge = new HudBridge(this);
+        this.hudBridge.register();
+        this.guiManager = new GuiManager(this);
+        this.chatAndTabManager = new ChatAndTabManager(this);
+        this.chatAndTabManager.start();
+        this.scoreboardManager = new ScoreboardManager(this);
+        this.scoreboardManager.start();
+        this.leaderboardManager = new LeaderboardManager(this);
+        this.leaderboardManager.start();
+        this.cosmeticManager = new CosmeticManager(this);
+        this.cosmeticManager.start();
+        this.phoneManager = new PhoneManager(this);
+        this.phoneManager.start();
+        this.phonePacketMask = new PhonePacketMaskManager(this);
+        this.phonePacketMask.start();
+        this.phoneGuiManager = new PhoneGuiManager(this);
+        this.clandestineJobManager = new ClandestineJobManager(this);
+        this.clandestineJobManager.start();
+        this.expansionMobManager = new ExpansionMobManager(this);
+        this.mountManager = new MountManager(this);
+        this.mountManager.start();
+
+        var pm = Bukkit.getPluginManager();
+        pm.registerEvents(this, this);
+        pm.registerEvents(nickWhitelistManager, this);
+        pm.registerEvents(consumableListener, this);
+        pm.registerEvents(armorSetManager, this);
+        pm.registerEvents(weaponAbilityListener, this);
+        pm.registerEvents(claimManager, this);
+        pm.registerEvents(jobManager, this);
+        pm.registerEvents(jobPerksManager, this);
+        pm.registerEvents(marketManager, this);
+        pm.registerEvents(marketGuiManager, this);
+        pm.registerEvents(graveManager, this);
+        pm.registerEvents(humorListener, this);
+        pm.registerEvents(cucardasManager, this);
+        pm.registerEvents(rinconadaResetManager, this);
+        pm.registerEvents(bossSpawnManager, this);
+        pm.registerEvents(bossCombatManager, this);
+        pm.registerEvents(rinconadaMobManager, this);
+        pm.registerEvents(guiManager, this);
+        pm.registerEvents(chatAndTabManager, this);
+        pm.registerEvents(scoreboardManager, this);
+        pm.registerEvents(leaderboardManager, this);
+        pm.registerEvents(cosmeticManager, this);
+        pm.registerEvents(phoneManager, this);
+        pm.registerEvents(phonePacketMask, this);
+        pm.registerEvents(phoneGuiManager, this);
+        pm.registerEvents(clandestineJobManager, this);
+        pm.registerEvents(expansionMobManager, this);
+        pm.registerEvents(mountManager, this);
+        if (npcGuideManager.isFancyNpcsReady()) {
+            pm.registerEvents(npcGuideManager, this);
+        }
+        getLogger().info("ChichaTuMinecraftCore v" + getPluginMeta().getVersion() + " habilitado correctamente (SQLite ctm.db + Celular activos).");
+    }
+
+    @Override
+    public void onDisable() {
+        if (this.cosmeticManager != null) this.cosmeticManager.stop();
+        if (this.leaderboardManager != null) this.leaderboardManager.stop();
+        if (this.scoreboardManager != null) this.scoreboardManager.stop();
+        if (this.chatAndTabManager != null) this.chatAndTabManager.stop();
+        if (this.phonePacketMask != null) this.phonePacketMask.stop();
+        if (this.phoneManager != null) this.phoneManager.stop();
+        if (this.clandestineJobManager != null) this.clandestineJobManager.stop();
+        if (this.mountManager != null) this.mountManager.stop();
+        if (this.jobPerksManager != null) this.jobPerksManager.stop();
+        if (this.tinkaManager != null) this.tinkaManager.stop();
+        if (this.marketManager != null) this.marketManager.stop();
+        if (this.bossCombatManager != null) this.bossCombatManager.stop();
+        if (this.cucardasManager != null) this.cucardasManager.stop();
+        if (this.rinconadaResetManager != null) this.rinconadaResetManager.stop();
+        if (this.sorocheManager != null) this.sorocheManager.stop();
+        if (this.graveManager != null) this.graveManager.stop();
+        if (this.armorSetManager != null) this.armorSetManager.stop();
+        if (this.consumableListener != null) this.consumableListener.stop();
+        if (this.manaManager != null) this.manaManager.stop();
+        if (this.database != null) {
+            this.database.close();
+        }
+        getLogger().info("ChichaTuMinecraftCore deshabilitado limpiamente.");
+    }
+
+    @EventHandler
+    public void onJoin(PlayerJoinEvent event) {
+        Player p = event.getPlayer();
+        database.ensurePlayer(p.getUniqueId(), p.getName());
+        var prof = database.getPlayerProfile(p.getUniqueId());
+        manaManager.initPlayer(p.getUniqueId(), prof.rankLevel());
+        for (DatabaseManager.OfflinePayoutRecord pay : database.claimOfflinePayouts(p.getUniqueId())) {
+            economy.deposit(p, pay.amount());
+            p.sendMessage(TextUtil.msg("<#4ADE80>✔ Reembolso pendiente acreditado: <#FACC15>"
+                + TextUtil.formatSoles(pay.amount()) + " <#94A3B8>(" + pay.reason() + ")"));
+        }
+        if (!prof.guideReceived()) {
+            ItemUtil.giveOrDrop(p, ItemUtil.buildItem("ctm:celular", 1));
+            database.updatePlayerColumn(p.getUniqueId(), "guide_received", 1);
+            p.sendMessage(TextUtil.msg("<#4ADE80>✔ ¡Bienvenido a <#FACC15>Chicha tu Minecraft<#4ADE80>! Recibiste tu <#8ED5FF>Celular Chicha<#4ADE80>. Haz clic derecho (o <#FACC15>/cel<#4ADE80>) para abrir todas las apps."));
+            // Send first-time joiners directly to the configured custom Overworld Spawn
+            if (getConfig().getBoolean("spawn.custom_set", false)) {
+                Bukkit.getScheduler().runTaskLater(this, () -> {
+                    if (p.isOnline()) p.teleport(rinconadaResetManager.getOverworldSpawn());
+                }, 2L);
+            }
+        }
+    }
+
+    @EventHandler
+    public void onRespawn(PlayerRespawnEvent event) {
+        if (!event.isBedSpawn() && !event.isAnchorSpawn() && getConfig().getBoolean("spawn.custom_set", false)) {
+            event.setRespawnLocation(rinconadaResetManager.getOverworldSpawn());
+        }
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        manaManager.removePlayer(event.getPlayer().getUniqueId());
+        consumableListener.clearPlayer(event.getPlayer().getUniqueId());
+        sorocheManager.clearPlayer(event.getPlayer().getUniqueId());
+        database.evictPlayerCache(event.getPlayer().getUniqueId());
+    }
+
+    @Override
+    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (sender instanceof Player plCheck && !AuthBridge.isAuthenticated(plCheck)) {
+            plCheck.sendMessage(TextUtil.msg("<#F87171>Debes iniciar sesión (/login) antes de usar comandos del servidor."));
+            return true;
+        }
+        String cmd = command.getName().toLowerCase();
+        if (cmd.equals("guia") && sender instanceof Player p) {
+            ItemUtil.giveOrDrop(p, ItemUtil.buildItem("ctm:celular", 1));
+            p.sendMessage(TextUtil.msg("<#4ADE80>✔ Recibiste tu <#8ED5FF>Celular Chicha<#4ADE80>. Haz clic derecho para abrir todas las apps y la Wiki/Glosario."));
+            return true;
+        }
+        if (cmd.equals("cel") && sender instanceof Player p) {
+            if (args.length >= 2 && args[0].equalsIgnoreCase("fondo")) {
+                phoneManager.setWallpaper(p, args[1]);
+                return true;
+            }
+            if (args.length >= 2 && args[0].equalsIgnoreCase("modo")) {
+                if (phoneManager.setPhoneLayout(p, args[1])) {
+                    phoneGuiManager.openPhoneHome(p);
+                }
+                return true;
+            }
+            if (args.length >= 1 && args[0].equalsIgnoreCase("item")) {
+                ItemUtil.giveOrDrop(p, ItemUtil.buildItem("ctm:celular", 1));
+                p.sendMessage(TextUtil.msg("<#4ADE80>✔ Recibiste tu <#8ED5FF>Celular Chicha<#4ADE80>."));
+                return true;
+            }
+            if (args.length >= 1 && args[0].equalsIgnoreCase("ajustes")) {
+                phoneGuiManager.openAjustes(p);
+                return true;
+            }
+            if (args.length >= 1 && args[0].equalsIgnoreCase("monturas")) {
+                phoneGuiManager.openMonturasApp(p);
+                return true;
+            }
+            if (ItemUtil.countCustomItem(p, "ctm:celular") == 0) {
+                ItemUtil.giveOrDrop(p, ItemUtil.buildItem("ctm:celular", 1));
+            }
+            phoneGuiManager.openPhoneHome(p);
+            return true;
+        }
+        if (cmd.equals("fondo") && sender instanceof Player p) {
+            if (args.length == 0) {
+                phoneGuiManager.openAjustes(p);
+                p.sendMessage(TextUtil.msg("<#CBD5E1>Fondos disponibles: <#FACC15>" + String.join(", ", PhoneManager.VALID_WALLPAPERS)
+                    + " <#94A3B8>· Uso rápido: <#38BDF8>/fondo jenny"));
+                return true;
+            }
+            phoneManager.setWallpaper(p, args[0]);
+            return true;
+        }
+        if (cmd.equals("tpaaceptar") && sender instanceof Player p) {
+            phoneManager.acceptPendingTpa(p);
+            return true;
+        }
+        if (cmd.equals("tparechazar") && sender instanceof Player p) {
+            phoneManager.denyPendingTpa(p);
+            return true;
+        }
+        if (cmd.equals("tumba") && sender instanceof Player p) {
+            if (args.length >= 1 && args[0].equalsIgnoreCase("tp")) {
+                boolean confirmed = args.length >= 2 && args[1].equalsIgnoreCase("confirmar");
+                return graveManager.handleGraveTpCommand(p, confirmed);
+            }
+            p.sendMessage(TextUtil.msg("<#CBD5E1>Uso: <#FACC15>/tumba tp <#94A3B8>(Rango 5+, costo: " + TextUtil.formatSoles(graveManager.tpCostSoles()) + ")"));
+            return true;
+        }
+        if (cmd.equals("choro") && sender instanceof Player p) {
+            if (args.length >= 1 && args[0].equalsIgnoreCase("lista")) {
+                clandestineJobManager.showActiveChoros(p);
+                return true;
+            }
+            clandestineJobManager.toggleChoro(p);
+            return true;
+        }
+        if (cmd.equals("asesino") && sender instanceof Player p) {
+            if (args.length >= 1 && args[0].equalsIgnoreCase("lista")) {
+                clandestineJobManager.showActiveAssassins(p);
+                return true;
+            }
+            clandestineJobManager.toggleAssassin(p);
+            return true;
+        }
+        if (cmd.equals("bounty") && sender instanceof Player p) {
+            return clandestineJobManager.handleBountyCommand(p, args);
+        }
+        if (cmd.equals("mercado") && sender instanceof Player p) {
+            return handleMercadoCommand(p, args);
+        }
+        if (cmd.equals("ctm")) {
+            if (!sender.hasPermission("ctm.admin")) {
+                sender.sendMessage(TextUtil.msg("<#F87171>Sin permisos (ctm.admin)."));
+                return true;
+            }
+            String sub = args.length > 0 ? args[0].toLowerCase() : "info";
+            switch (sub) {
+                case "testreset" -> rinconadaResetManager.triggerTestReset(sender);
+                case "pastecamp" -> {
+                    boolean ok = rinconadaResetManager.pasteRinconadaCamp();
+                    sender.sendMessage(TextUtil.msg("Pegado campamento_rinconada.schem (centrado en Cúpula Blanca): " + ok));
+                }
+                case "setspawn" -> {
+                    if (!(sender instanceof Player pl)) {
+                        sender.sendMessage(TextUtil.msg("<#F87171>Ejecuta /ctm setspawn dentro del juego."));
+                        return true;
+                    }
+                    rinconadaResetManager.setOverworldSpawn(pl.getLocation());
+                    getConfig().set("spawn.custom_set", true);
+                    saveConfig();
+                    if (Bukkit.getPluginManager().isPluginEnabled("EssentialsSpawn")) {
+                        pl.performCommand("setspawn");
+                    }
+                    var l = pl.getLocation();
+                    pl.sendMessage(TextUtil.msg("<#4ADE80>✔ Spawn del servidor fijado en <#FACC15>["
+                        + l.getBlockX() + ", " + l.getBlockY() + ", " + l.getBlockZ()
+                        + "] <#CBD5E1>(región WorldGuard ctm_spawn_overworld y nuevos jugadores actualizados)."));
+                }
+                case "pastespawn" -> {
+                    boolean here = args.length > 1 && args[1].equalsIgnoreCase("here") && sender instanceof Player;
+                    boolean ok = here
+                        ? rinconadaResetManager.pasteSpawnSchematicAt(((Player) sender).getLocation())
+                        : rinconadaResetManager.pasteSpawnSchematic();
+                    if (ok) {
+                        getConfig().set("spawn.custom_set", true);
+                        saveConfig();
+                    }
+                    sender.sendMessage(TextUtil.msg("Pegado spawn_overworld.schem" + (here ? " (en tu posición)" : "") + ": " + ok
+                        + " <#94A3B8>· Usa /ctm setspawn para ajustar el punto exacto donde aparecen los jugadores."));
+                }
+                case "setupnpcs" -> {
+                    npcGuideManager.setupCoreNpcs();
+                    sender.sendMessage(TextUtil.msg("<#4ADE80>✔ NPCs Pedro Castillo y La Paisana Jacinta configurados (Jacinta en el centro de la Cúpula Blanca)."));
+                }
+                case "movepedro" -> {
+                    if (sender instanceof Player pl) {
+                        npcGuideManager.movePedroTo(pl.getLocation());
+                        pl.sendMessage(TextUtil.msg("<#4ADE80>✔ Pedro Castillo movido exactamente a tu posición."));
+                    }
+                }
+                case "movejacinta" -> {
+                    if (sender instanceof Player pl) {
+                        npcGuideManager.moveJacintaTo(pl.getLocation());
+                        pl.sendMessage(TextUtil.msg("<#4ADE80>✔ La Paisana Jacinta movida exactamente a tu posición."));
+                    }
+                }
+                case "setupcucardas" -> {
+                    boolean here = args.length > 1 && args[1].equalsIgnoreCase("here");
+                    cucardasManager.setupMegaVillage(sender, here);
+                }
+                case "setcucardas" -> {
+                    if (sender instanceof Player pl) {
+                        cucardasManager.setCucardasCenterManual(pl);
+                    }
+                }
+                case "cucardanpc" -> {
+                    if (!(sender instanceof Player pl) || args.length < 2) {
+                        sender.sendMessage(TextUtil.msg("Uso: /ctm cucardanpc <1..15> (coloca/mueve esa NPC exactamente donde estás parado)"));
+                        return true;
+                    }
+                    try {
+                        int idx = Integer.parseInt(args[1]);
+                        cucardasManager.placeSingleCucardaNpc(pl, idx);
+                    } catch (NumberFormatException e) {
+                        sender.sendMessage(TextUtil.msg("<#F87171>Indica un número del 1 al 15: /ctm cucardanpc 1"));
+                    }
+                }
+                case "spawnboss" -> {
+                    if (args.length < 2) {
+                        sender.sendMessage(TextUtil.msg("Uso: /ctm spawnboss <el_muki|el_tunche|amaru|chullachaqui|supay_azufre|centinela_vacio>"));
+                        return true;
+                    }
+                    var specOpt = BossSpawnManager.findSpec(args[1]);
+                    if (specOpt.isEmpty()) {
+                        sender.sendMessage(TextUtil.msg("<#F87171>Jefe desconocido: " + args[1]));
+                        return true;
+                    }
+                    org.bukkit.Location spawnLoc = (sender instanceof Player pl)
+                        ? pl.getLocation()
+                        : rinconadaResetManager.getOverworldSpawn();
+                    var spawned = bossSpawnManager.spawnBoss(specOpt.get(), spawnLoc);
+                    sender.sendMessage(TextUtil.msg(spawned != null
+                        ? "<#4ADE80>✔ Jefe <#FACC15>" + specOpt.get().displayName() + " <#4ADE80>spawneado (Glowing + Cooldown SQLite registrado)."
+                        : "<#F87171>Error spawneando jefe."));
+                }
+                case "spawnmob" -> {
+                    if (args.length < 2) {
+                        sender.sendMessage(TextUtil.msg("Uso: /ctm spawnmob <minero_congelado|golem_escarcha|espectro_altura>"));
+                        return true;
+                    }
+                    org.bukkit.Location spawnLoc = (sender instanceof Player pl)
+                        ? pl.getLocation()
+                        : rinconadaResetManager.getOverworldSpawn();
+                    var spawned = rinconadaMobManager.spawnCustomMob(args[1], spawnLoc);
+                    sender.sendMessage(TextUtil.msg(spawned != null
+                        ? "<#4ADE80>✔ Mob de La Rinconada <#38BDF8>" + args[1].toLowerCase() + " <#4ADE80>spawneado con IA y BetterModel."
+                        : "<#F87171>Mob desconocido: " + args[1] + ". Usa: minero_congelado, golem_escarcha o espectro_altura."));
+                }
+                case "give" -> {
+                    if (sender instanceof Player pl && args.length >= 2) {
+                        int qty = args.length >= 3 ? Integer.parseInt(args[2]) : 1;
+                        ItemUtil.giveOrDrop(pl, ItemUtil.buildItem(args[1], qty));
+                        pl.sendMessage(TextUtil.msg("<#4ADE80>✔ Entregado ×" + qty + " " + args[1]));
+                    }
+                }
+                case "settop" -> {
+                    if (!(sender instanceof Player pl) || args.length < 2) {
+                        sender.sendMessage(TextUtil.msg("Uso: /ctm settop <soles|jefes|jobs>"));
+                        return true;
+                    }
+                    boolean ok = leaderboardManager.setLeaderboardLocation(args[1], pl.getLocation());
+                    sender.sendMessage(TextUtil.msg(ok
+                        ? "<#4ADE80>✔ Clasificación flotante <#FACC15>" + args[1].toLowerCase() + " <#4ADE80>colocada en tu posición."
+                        : "<#F87171>Categoría inválida. Usa: soles, jefes o jobs."));
+                }
+                case "removetop" -> {
+                    if (args.length < 2) {
+                        sender.sendMessage(TextUtil.msg("Uso: /ctm removetop <soles|jefes|jobs>"));
+                        return true;
+                    }
+                    boolean ok = leaderboardManager.removeLeaderboard(args[1]);
+                    sender.sendMessage(TextUtil.msg(ok
+                        ? "<#4ADE80>✔ Clasificación flotante <#FACC15>" + args[1].toLowerCase() + " <#4ADE80>eliminada."
+                        : "<#F87171>Categoría inválida. Usa: soles, jefes o jobs."));
+                }
+                case "wl" -> handleWhitelistCommand(sender, args);
+                case "tinka" -> handleTinkaAdminCommand(sender, args);
+                case "reload" -> {
+                    reloadConfig();
+                    economyConfig.reload();
+                    if (marketCatalogIndex != null) marketCatalogIndex.rebuild();
+                    nickWhitelistManager.reload();
+                    sender.sendMessage(TextUtil.msg("<#4ADE80>✔ Recargado: <#FACC15>economy.yml <#CBD5E1>("
+                        + economyConfig.decoratives().size() + " dec., "
+                        + economyConfig.construction().size() + " constr., "
+                        + economyConfig.sellables().size() + " venta) · <#38BDF8>whitelist.yml <#CBD5E1>("
+                        + (nickWhitelistManager.isEnabled() ? "ON" : "OFF") + ", "
+                        + nickWhitelistManager.list().size() + " nicks)."));
+                }
+                default -> {
+                    World rw = getRinconadaWorld();
+                    sender.sendMessage(TextUtil.msg("ChichaTuMinecraftCore v" + getPluginMeta().getVersion()
+                        + " · La Rinconada=" + (rw != null ? rw.getName() + " (" + rw.getKey() + ")" : "NO CARGADA")
+                        + " · Las Cucardas=" + cucardasManager.formatCoordsAndDirection(sender instanceof Player p ? p : null)));
+                }
+            }
+            return true;
+        }
+        if (sender instanceof Player p) {
+            switch (cmd) {
+                case "menu" -> guiManager.openMenu(p);
+                case "glosario" -> guiManager.openGlosario(p, 1);
+                case "tienda" -> guiManager.openTienda(p, 0, 0);
+                case "vender" -> guiManager.openTienda(p, 2, 0);
+                case "parcelas" -> guiManager.openParcelas(p);
+                case "boss" -> guiManager.openBosses(p);
+                case "jobs" -> guiManager.openJobs(p);
+                case "rangos" -> guiManager.openRangos(p);
+                case "recompensas" -> guiManager.openRecompensas(p);
+                case "tinka" -> {
+                    if (args.length >= 1 && (args[0].equalsIgnoreCase("boleto") || args[0].equalsIgnoreCase("comprar"))) {
+                        tinkaManager.buyExtraTicket(p);
+                    } else {
+                        phoneGuiManager.openTinkaApp(p);
+                    }
+                }
+                case "cosmeticos" -> {
+                    if (args.length >= 1 && (args[0].equalsIgnoreCase("ver") || args[0].equalsIgnoreCase("f5") || args[0].equalsIgnoreCase("toggle"))) {
+                        cosmeticManager.toggleSelfPreview(p);
+                    } else {
+                        phoneGuiManager.openCosmeticos(p);
+                    }
+                }
+                case "hud" -> {
+                    var prof = database.getPlayerProfile(p.getUniqueId());
+                    boolean next = !prof.hudCardEnabled();
+                    database.updatePlayerColumn(p.getUniqueId(), "hud_card_enabled", next ? 1 : 0);
+                    if (scoreboardManager != null) scoreboardManager.refreshPlayerNow(p);
+                    p.sendMessage(TextUtil.msg("HUD y Scoreboard de Chicha tu Minecraft: " + (next ? "<#4ADE80>ACTIVADO" : "<#F87171>OCULTO")));
+                }
+            }
+            return true;
+        }
+        return true;
+    }
+
+    private boolean handleMercadoCommand(Player p, String[] args) {
+        if (args.length == 0) {
+            marketGuiManager.openMarket(p, null, 0, null);
+            return true;
+        }
+        switch (args[0].toLowerCase(java.util.Locale.ROOT)) {
+            case "vender" -> {
+                if (args.length < 2) {
+                    p.sendMessage(TextUtil.msg("<#CBD5E1>Uso: <#FACC15>/mercado vender <precio_total>"));
+                    return true;
+                }
+                try {
+                    double price = Double.parseDouble(args[1].replace(",", "."));
+                    marketManager.createSellOrder(p, p.getInventory().getItemInMainHand(), price);
+                } catch (NumberFormatException e) {
+                    p.sendMessage(TextUtil.msg("<#F87171>[Mercado] Precio inválido. Ingresa solo números."));
+                }
+                return true;
+            }
+            case "buscar" -> {
+                String q = args.length >= 2
+                    ? String.join(" ", java.util.Arrays.copyOfRange(args, 1, args.length))
+                    : "";
+                marketGuiManager.openMarket(p, null, 0, q);
+                return true;
+            }
+            case "misventas" -> {
+                marketGuiManager.openMySales(p);
+                return true;
+            }
+            case "encargos" -> {
+                String q = args.length >= 2
+                    ? String.join(" ", java.util.Arrays.copyOfRange(args, 1, args.length))
+                    : null;
+                marketGuiManager.openBuyOrders(p, null, 0, q);
+                return true;
+            }
+            case "misencargos" -> {
+                marketGuiManager.openMyBuyOrders(p);
+                return true;
+            }
+            case "encargar", "pedir" -> {
+                if (args.length < 4) {
+                    p.sendMessage(TextUtil.msg("<#CBD5E1>Uso: <#FACC15>/mercado encargar <item_id> <cantidad> <precio_total>"));
+                    return true;
+                }
+                try {
+                    int qty = Integer.parseInt(args[2].trim());
+                    double totalPrice = Double.parseDouble(args[3].trim().replace(",", "."));
+                    marketManager.createBuyOrder(p, args[1], qty, totalPrice);
+                } catch (NumberFormatException e) {
+                    p.sendMessage(TextUtil.msg("<#F87171>[Mercado] Cantidad o precio total inválido. Uso: <#FACC15>/mercado encargar <item_id> <cantidad> <precio_total>"));
+                }
+                return true;
+            }
+            case "ayuda", "help" -> {
+                p.sendMessage(TextUtil.msg("<#FACC15><bold>Comandos de /mercado:</bold>\n"
+                    + " <#4ADE80>/mercado <#94A3B8>— Abre el catálogo de ventas\n"
+                    + " <#4ADE80>/mercado vender <precio_total> <#94A3B8>— Vende el lote en tu mano por un precio total fijo\n"
+                    + " <#4ADE80>/mercado buscar <texto> <#94A3B8>— Busca ventas activas\n"
+                    + " <#4ADE80>/mercado misventas <#94A3B8>— Gestiona tus ventas activas\n"
+                    + " <#38BDF8>/mercado encargos <#94A3B8>— Abre el catálogo de encargos (BUY)\n"
+                    + " <#38BDF8>/mercado misencargos <#94A3B8>— Gestiona tus encargos activos\n"
+                    + " <#38BDF8>/mercado encargar <item_id> <cantidad> <precio_total> <#94A3B8>— Crea un encargo con escrow"));
+                return true;
+            }
+            default -> {
+                marketGuiManager.openMarket(p, null, 0, null);
+                return true;
+            }
+        }
+    }
+
+    @Override
+    public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        String cmd = command.getName().toLowerCase();
+        if (cmd.equals("mercado")) {
+            if (args.length == 1) {
+                String pref = args[0].toLowerCase(java.util.Locale.ROOT);
+                return List.of("vender", "buscar", "misventas", "encargos", "misencargos", "encargar")
+                    .stream().filter(s -> s.startsWith(pref)).toList();
+            }
+            if (args[0].equalsIgnoreCase("encargar") || args[0].equalsIgnoreCase("pedir")) {
+                if (args.length == 2 && marketCatalogIndex != null) {
+                    java.util.Set<String> liveBl = economyConfig != null
+                        ? java.util.Set.copyOf(economyConfig.marketBlacklist())
+                        : java.util.Set.of();
+                    return marketCatalogIndex.suggestBuyableIds(args[1], liveBl, 40);
+                }
+                if (args.length == 3) {
+                    String pref = args[2];
+                    return List.of("1", "16", "32", "64", "256", "576", "1728")
+                        .stream().filter(s -> s.startsWith(pref)).toList();
+                }
+                if (args.length == 4) {
+                    String pref = args[3];
+                    return List.of("250", "500", "1000", "5000", "25000")
+                        .stream().filter(s -> s.startsWith(pref)).toList();
+                }
+            }
+            if (args.length == 2 && args[0].equalsIgnoreCase("vender")) {
+                String pref = args[1];
+                return List.of("250", "500", "1000", "5000", "25000")
+                    .stream().filter(s -> s.startsWith(pref)).toList();
+            }
+            return List.of();
+        }
+        if (cmd.equals("fondo") && args.length == 1) {
+            String pref = args[0].toLowerCase();
+            return PhoneManager.VALID_WALLPAPERS.stream().filter(w -> w.startsWith(pref)).toList();
+        }
+        if (cmd.equals("cel")) {
+            if (args.length == 1) {
+                String pref = args[0].toLowerCase();
+                return List.of("fondo", "modo", "item", "ajustes").stream().filter(s -> s.startsWith(pref)).toList();
+            }
+            if (args.length == 2 && args[0].equalsIgnoreCase("fondo")) {
+                String pref = args[1].toLowerCase();
+                return PhoneManager.VALID_WALLPAPERS.stream().filter(w -> w.startsWith(pref)).toList();
+            }
+            if (args.length == 2 && args[0].equalsIgnoreCase("modo")) {
+                String pref = args[1].toLowerCase();
+                return List.of("angosto", "ancho").stream().filter(s -> s.startsWith(pref)).toList();
+            }
+        }
+        if (cmd.equals("tinka")) {
+            if (args.length == 1) {
+                String pref = args[0].toLowerCase();
+                return List.of("boleto").stream().filter(s -> s.startsWith(pref)).toList();
+            }
+        }
+        if (cmd.equals("ctm")) {
+            if (args.length == 1) {
+                String pref = args[0].toLowerCase();
+                return List.of("spawnboss", "spawnmob", "give", "setspawn", "pastespawn", "pastecamp",
+                    "setupnpcs", "movepedro", "movejacinta", "setupcucardas", "setcucardas", "cucardanpc",
+                    "settop", "removetop", "testreset", "tinka", "wl", "reload", "info")
+                    .stream().filter(s -> s.startsWith(pref)).toList();
+            }
+            if (args.length == 2 && args[0].equalsIgnoreCase("tinka")) {
+                String pref = args[1].toLowerCase();
+                return List.of("info", "bono", "sortear").stream().filter(s -> s.startsWith(pref)).toList();
+            }
+            if (args.length == 2 && args[0].equalsIgnoreCase("wl")) {
+                String pref = args[1].toLowerCase();
+                return List.of("on", "off", "add", "remove", "list", "reload")
+                    .stream().filter(s -> s.startsWith(pref)).toList();
+            }
+            if (args.length == 3 && args[0].equalsIgnoreCase("wl") && args[1].equalsIgnoreCase("remove")) {
+                String pref = args[2].toLowerCase();
+                return nickWhitelistManager.list().stream().filter(s -> s.startsWith(pref)).toList();
+            }
+            if (args.length == 2 && args[0].equalsIgnoreCase("spawnboss")) {
+                String pref = args[1].toLowerCase();
+                return List.of("el_muki", "el_tunche", "amaru", "chullachaqui", "supay_azufre", "centinela_vacio")
+                    .stream().filter(s -> s.startsWith(pref)).toList();
+            }
+            if (args.length == 2 && args[0].equalsIgnoreCase("spawnmob")) {
+                String pref = args[1].toLowerCase();
+                return List.of("golem_escarcha", "espectro_altura", "minero_congelado")
+                    .stream().filter(s -> s.startsWith(pref)).toList();
+            }
+        }
+        return super.onTabComplete(sender, command, alias, args);
+    }
+
+    private void handleWhitelistCommand(CommandSender sender, String[] args) {
+        if (args.length < 2) {
+            sender.sendMessage(TextUtil.msg("Uso: <#FACC15>/ctm wl <on|off|add <nick>|remove <nick>|list|reload>"));
+            return;
+        }
+        String action = args[1].toLowerCase();
+        switch (action) {
+            case "on" -> {
+                nickWhitelistManager.setEnabled(true);
+                sender.sendMessage(TextUtil.msg("<#4ADE80>✔ Whitelist por nick ACTIVADA (" + nickWhitelistManager.list().size() + " nicks)."));
+            }
+            case "off" -> {
+                nickWhitelistManager.setEnabled(false);
+                sender.sendMessage(TextUtil.msg("<#FACC15>⚠ Whitelist por nick DESACTIVADA."));
+            }
+            case "add" -> {
+                if (args.length < 3) {
+                    sender.sendMessage(TextUtil.msg("Uso: <#FACC15>/ctm wl add <nick>"));
+                    return;
+                }
+                String nick = args[2].trim();
+                boolean added = nickWhitelistManager.add(nick);
+                sender.sendMessage(TextUtil.msg(added
+                    ? "<#4ADE80>✔ Agregado <#FACC15>" + nick + " <#4ADE80>a whitelist.yml."
+                    : "<#FACC15>" + nick + " ya estaba en la whitelist (o es inválido)."));
+            }
+            case "remove", "rm", "del" -> {
+                if (args.length < 3) {
+                    sender.sendMessage(TextUtil.msg("Uso: <#FACC15>/ctm wl remove <nick>"));
+                    return;
+                }
+                String nick = args[2].trim();
+                boolean removed = nickWhitelistManager.remove(nick);
+                sender.sendMessage(TextUtil.msg(removed
+                    ? "<#4ADE80>✔ Eliminado <#FACC15>" + nick + " <#4ADE80>de whitelist.yml."
+                    : "<#F87171>" + nick + " no estaba en la whitelist."));
+            }
+            case "list" -> {
+                List<String> nicks = nickWhitelistManager.list();
+                sender.sendMessage(TextUtil.msg("Whitelist <#FACC15>" + (nickWhitelistManager.isEnabled() ? "ACTIVA" : "INACTIVA")
+                    + " <#94A3B8>(" + nicks.size() + "): <#F8FAFC>" + (nicks.isEmpty() ? "(vacía)" : String.join(", ", nicks))));
+            }
+            case "reload" -> {
+                nickWhitelistManager.reload();
+                sender.sendMessage(TextUtil.msg("<#4ADE80>✔ whitelist.yml recargada ("
+                    + (nickWhitelistManager.isEnabled() ? "ON" : "OFF") + ", "
+                    + nickWhitelistManager.list().size() + " nicks)."));
+            }
+            default -> sender.sendMessage(TextUtil.msg("Uso: <#FACC15>/ctm wl <on|off|add <nick>|remove <nick>|list|reload>"));
+        }
+    }
+
+    private void handleTinkaAdminCommand(CommandSender sender, String[] args) {
+        if (args.length < 2 || args[1].equalsIgnoreCase("info")) {
+            double pool = tinkaManager.getPoolSoles();
+            int onlineEligible = tinkaManager.collectLiveEligibleCandidates().size();
+            sender.sendMessage(TextUtil.msg("<#FACC15>🎰 [La Tinka Admin] <#CBD5E1>Pozo: <#4ADE80>" + TextUtil.formatSoles(pool)
+                + " <#CBD5E1>· Próximo sorteo en: <#38BDF8>" + tinkaManager.formatCountdownToNextDraw()
+                + " <#CBD5E1>· Clasificados online: <#FACC15>" + onlineEligible
+                + "\n <#94A3B8>Uso: /ctm tinka <info|bono <monto>|sortear>"));
+            return;
+        }
+        switch (args[1].toLowerCase(java.util.Locale.ROOT)) {
+            case "bono" -> {
+                if (args.length < 3) {
+                    sender.sendMessage(TextUtil.msg("Uso: <#FACC15>/ctm tinka bono <monto>"));
+                    return;
+                }
+                try {
+                    double amt = Double.parseDouble(args[2].replace(",", "."));
+                    if (amt <= 0 || !Double.isFinite(amt)) {
+                        sender.sendMessage(TextUtil.msg("<#F87171>El monto debe ser mayor a 0."));
+                        return;
+                    }
+                    tinkaManager.addAdminBonusToPool(amt);
+                    sender.sendMessage(TextUtil.msg("<#4ADE80>✔ Se agregaron <#FACC15>" + TextUtil.formatSoles(amt)
+                        + " <#4ADE80>al pozo de La Tinka (nuevo total: <#FACC15>"
+                        + TextUtil.formatSoles(tinkaManager.getPoolSoles()) + "<#4ADE80>)."));
+                } catch (NumberFormatException e) {
+                    sender.sendMessage(TextUtil.msg("<#F87171>Monto inválido."));
+                }
+            }
+            case "sortear" -> {
+                boolean started = tinkaManager.runLiveDraw(true);
+                if (!started) {
+                    sender.sendMessage(TextUtil.msg("<#F87171>No se pudo iniciar el sorteo (verifica que haya pozo > 0, al menos 1 clasificado online y que no haya un sorteo en curso)."));
+                }
+            }
+            default -> sender.sendMessage(TextUtil.msg("Uso: <#FACC15>/ctm tinka <info|bono <monto>|sortear>"));
+        }
+    }
+
+    public DatabaseManager db() { return database; }
+    public EconomyConfig economyConfig() { return economyConfig; }
+    public NickWhitelistManager whitelist() { return nickWhitelistManager; }
+    public EconomyBridge eco() { return economy; }
+    public TeamBridge teams() { return teams; }
+    public WorldGuardBridge wg() { return worldGuard; }
+    public ManaManager mana() { return manaManager; }
+    public ConsumableListener consumables() { return consumableListener; }
+    public ArmorSetManager armorSets() { return armorSetManager; }
+    public WeaponAbilityListener weapons() { return weaponAbilityListener; }
+    public ClaimManager claims() { return claimManager; }
+    public RankManager ranks() { return rankManager; }
+    public JobManager jobs() { return jobManager; }
+    public MarketManager market() { return marketManager; }
+    public MarketGuiManager marketGui() { return marketGuiManager; }
+    public TinkaManager tinka() { return tinkaManager; }
+    public ShopManager shop() { return shopManager; }
+    public GraveManager graves() { return graveManager; }
+    public SorocheManager soroche() { return sorocheManager; }
+    public RinconadaResetManager rinconadaReset() { return rinconadaResetManager; }
+    public NpcGuideManager npcs() { return npcGuideManager; }
+    public CucardasManager cucardas() { return cucardasManager; }
+    public BossSpawnManager bossSpawns() { return bossSpawnManager; }
+    public BossCombatManager bossCombat() { return bossCombatManager; }
+    public HudBridge hud() { return hudBridge; }
+    public GuiManager gui() { return guiManager; }
+    public ChatAndTabManager chatTab() { return chatAndTabManager; }
+    public ScoreboardManager scoreboard() { return scoreboardManager; }
+    public LeaderboardManager leaderboards() { return leaderboardManager; }
+    public CosmeticManager cosmetics() { return cosmeticManager; }
+    public PhoneManager phone() { return phoneManager; }
+    public PhoneGuiManager phoneGui() { return phoneGuiManager; }
+    public PhonePacketMaskManager phoneMask() { return phonePacketMask; }
+    public ClandestineJobManager clandestine() { return clandestineJobManager; }
+    public ExpansionMobManager expansionMobs() { return expansionMobManager; }
+    public MountManager mounts() { return mountManager; }
+    public ZoneId serverZone() { return serverZone; }
+
+    public World getRinconadaWorld() {
+        for (World w : Bukkit.getWorlds()) {
+            if (isRinconada(w)) return w;
+        }
+        return null;
+    }
+
+    public String currentDayKey() {
+        return LocalDate.now(serverZone).toString();
+    }
+
+    public boolean isInRinconada(Player player) {
+        return player != null && isRinconada(player.getWorld());
+    }
+
+    public boolean isRinconada(World world) {
+        if (world == null) return false;
+        String key = world.getKey().asString();
+        String configuredKey = getConfig().getString("worlds.rinconada_key", "ctm:la_rinconada");
+        String configuredName = getConfig().getString("worlds.rinconada", "world_ctm_la_rinconada");
+        return key.equalsIgnoreCase(configuredKey)
+            || world.getName().equalsIgnoreCase(configuredName)
+            || world.getName().toLowerCase().contains("rinconada");
+    }
+}

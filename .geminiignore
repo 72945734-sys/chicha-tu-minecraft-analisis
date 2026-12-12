@@ -1,0 +1,92 @@
+# ==============================================================================
+# .geminiignore — Chicha tu Minecraft (Paper 26.3 · Java 25 · Gradle 9.1.0)
+# Excluye binarios, mundos, DBs, logs, cachés y ruido multimedia para ahorrar
+# tokens sin bloquear código Java, YAMLs de configuración, scripts ni docs.
+# ==============================================================================
+
+# 1. Compilados, JARs, empaquetados y cachés de build
+*.jar
+*.class
+*.zip
+*.tar.gz
+*.gz
+*.spv
+*.pdf
+dist/
+cache/
+.gradle/
+*/.gradle/
+*/build/
+gradle/wrapper/
+__pycache__/
+*.pyc
+
+# 2. Datos de mundo, runtime Paper, logs y respaldos
+server-local/world/
+server-local/world_nether/
+server-local/world_the_end/
+server-local/world*/
+server-local/logs/
+server-local/cache/
+server-local/libraries/
+server-local/versions/
+server-local/.paper/
+server-local/crash-reports/
+server-local/backups/
+*.log
+*.log.gz
+*.mca
+*.dat
+*.nbt
+*.schem
+
+# 3. Bases de datos SQLite / H2 y cachés binarios de plugins
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.mv.db
+*.cfbin.gz
+server-local/plugins/*/.cache/
+server-local/plugins/*/.libs/
+server-local/plugins/*/.libraries/
+server-local/plugins/*/cache/
+server-local/plugins/*/libs/
+server-local/plugins/*/generated/
+server-local/plugins/bStats/
+server-local/plugins/spark/
+server-local/plugins/BetterModel/players/
+server-local/plugins/BetterModel/armors/
+server-local/plugins/BetterModel/build/
+server-local/plugins/BetterHud/.users/
+server-local/plugins/BetterHud/build/
+server-local/plugins/BetterHud/shaders/
+server-local/plugins/CraftEngine/translations/
+server-local/plugins/CraftEngine/resources/default_*/
+server-local/plugins/CraftEngine/resources/internal/
+server-local/plugins/CraftEngine/resources/legacy_armor/
+server-local/plugins/CraftEngine/resources/remove_shulker_head/
+
+# 4. Assets multimedia pesados y generadores 3D ya ejecutados
+#    (se mantienen 100% visibles CraftEngine/.../configuration/*.yml y Java)
+assets-source/
+server-local/plugins/CraftEngine/resources/ctm/resourcepack/
+tools/sculpt_*.py
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.ogg
+*.wav
+*.mp3
+*.bbmodel
+
+# 5. IDE y sistema operativo
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.swp
+*~

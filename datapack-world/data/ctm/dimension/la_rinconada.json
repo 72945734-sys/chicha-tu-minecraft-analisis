@@ -1,0 +1,11 @@
+{
+  "type": "ctm:la_rinconada",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "ctm:la_rinconada",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "ctm:rinconada_glaciar"
+    }
+  }
+}

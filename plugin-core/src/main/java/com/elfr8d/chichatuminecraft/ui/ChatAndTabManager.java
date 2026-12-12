@@ -1,0 +1,136 @@
+package com.elfr8d.chichatuminecraft.ui;
+
+import com.elfr8d.chichatuminecraft.ChichaTuMinecraftCore;
+import com.elfr8d.chichatuminecraft.db.DatabaseManager;
+import com.elfr8d.chichatuminecraft.util.TextUtil;
+import io.papermc.paper.event.player.AsyncChatEvent;
+import net.kyori.adventure.text.Component;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.scheduler.BukkitTask;
+
+/**
+ * Phase 1 Visual Identity:
+ * - Renders pixel-art Rank Badges (<image:ctm:badge_*>) in Chat (AsyncChatEvent) and TabList.
+ * - Sets AAA TabList Header (logo_ctm) and Footer (footer_ctm + live online/soles/ping).
+ */
+public final class ChatAndTabManager implements Listener {
+
+    private final ChichaTuMinecraftCore plugin;
+    private BukkitTask tabTask;
+
+    public ChatAndTabManager(ChichaTuMinecraftCore plugin) {
+        this.plugin = plugin;
+    }
+
+    public void start() {
+        this.tabTask = Bukkit.getScheduler().runTaskTimer(plugin, this::refreshAllTabs, 20L, 40L);
+    }
+
+    public void stop() {
+        if (this.tabTask != null) {
+            this.tabTask.cancel();
+            this.tabTask = null;
+        }
+    }
+
+    public String getBadgeImageId(Player p, DatabaseManager.PlayerProfile prof) {
+        if (p != null && (p.isOp() || p.hasPermission("ctm.admin"))) {
+            return "ctm:badge_admin";
+        }
+        int lvl = prof != null ? prof.rankLevel() : 0;
+        boolean vir = prof != null && "VIRREINAL".equalsIgnoreCase(prof.rankBranch());
+        return switch (lvl) {
+            case 1 -> vir ? "ctm:badge_hidalgo" : "ctm:badge_chasqui";
+            case 2 -> vir ? "ctm:badge_conde" : "ctm:badge_sinchi";
+            case 3 -> vir ? "ctm:badge_conquistador" : "ctm:badge_curaca";
+            case 4 -> vir ? "ctm:badge_duque" : "ctm:badge_apu";
+            case 5 -> vir ? "ctm:badge_virrey" : "ctm:badge_inca";
+            default -> "ctm:badge_viajero";
+        };
+    }
+
+    public String getNameColorTag(Player p, DatabaseManager.PlayerProfile prof) {
+        if (p != null && (p.isOp() || p.hasPermission("ctm.admin"))) {
+            return "<#F87171>";
+        }
+        int lvl = prof != null ? prof.rankLevel() : 0;
+        return switch (lvl) {
+            case 1 -> "<#4ADE80>";
+            case 2 -> "<#38BDF8>";
+            case 3 -> "<#FB923C>";
+            case 4 -> "<#C084FC>";
+            case 5 -> "<#FACC15>";
+            default -> "<#E2E8F0>";
+        };
+    }
+
+    public void refreshAllTabs() {
+        int online = Bukkit.getOnlinePlayers().size();
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            refreshPlayerTab(p, online);
+        }
+    }
+
+    public void refreshPlayerTab(Player p, int online) {
+        var prof = plugin.db().getPlayerProfile(p.getUniqueId());
+        String badgeId = getBadgeImageId(p, prof);
+        String nameColor = getNameColorTag(p, prof);
+        double bal = plugin.eco().getBalance(p);
+        plugin.db().updatePlayerColumn(p.getUniqueId(), "cached_soles", bal);
+
+        String choroTag = (plugin.clandestine() != null && plugin.clandestine().isChoroActive(p.getUniqueId()))
+            ? " <#FACC15>[💰]" : "";
+        String assassinTag = (plugin.clandestine() != null && plugin.clandestine().isAssassinActive(p.getUniqueId()))
+            ? " <#F87171>[🗡]" : "";
+        p.playerListName(TextUtil.mm("<white><image:" + badgeId + "></white> " + nameColor + p.getName() + choroTag + assassinTag));
+
+        int activeChoros = plugin.clandestine() != null ? plugin.clandestine().getActiveChoroCount() : 0;
+        int activeAssassins = plugin.clandestine() != null ? plugin.clandestine().getActiveAssassinCount() : 0;
+        String choroFooter = activeChoros > 0
+            ? "  <#64748B>·  <#FACC15>💰 Choros: <#F8FAFC>" + activeChoros
+            : "";
+        String assassinFooter = activeAssassins > 0
+            ? "  <#64748B>·  <#F87171>🗡 Asesinos: <#FACC15>" + activeAssassins
+            : "";
+
+        Component header = TextUtil.mm(
+            "\n<white><image:ctm:logo_ctm></white>\n"
+        );
+        Component footer = TextUtil.mm(
+            "\n<white><image:ctm:mi_jugadores></white> <#CBD5E1>En línea: <#4ADE80>" + online
+            + "  <#64748B>·  <white><image:ctm:mi_sol></white> <#CBD5E1>Saldo: <#FACC15>" + TextUtil.formatSoles(bal)
+            + "  <#64748B>·  <#CBD5E1>Ping: <#38BDF8>" + p.getPing() + "ms"
+            + choroFooter + assassinFooter + "\n\n"
+            + "<white><image:ctm:footer_ctm></white>\n"
+        );
+        p.sendPlayerListHeaderAndFooter(header, footer);
+    }
+
+    @EventHandler
+    public void onJoin(PlayerJoinEvent event) {
+        Player p = event.getPlayer();
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (p.isOnline()) refreshPlayerTab(p, Bukkit.getOnlinePlayers().size());
+        }, 5L);
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onChat(AsyncChatEvent event) {
+        Player sender = event.getPlayer();
+        var prof = plugin.db().getPlayerProfile(sender.getUniqueId());
+        String badgeId = getBadgeImageId(sender, prof);
+        String nameColor = getNameColorTag(sender, prof);
+        String clan = plugin.teams().getTeamName(sender);
+        String clanPrefix = (clan != null && !clan.isBlank() && !clan.equalsIgnoreCase("Sin clan"))
+            ? "<#64748B>[<#38BDF8>" + clan + "<#64748B>] " : "";
+
+        event.renderer((source, sourceDisplayName, message, viewer) -> Component.empty()
+            .append(TextUtil.mm("<white><image:" + badgeId + "></white> " + clanPrefix + nameColor + source.getName() + " <#64748B>▸ "))
+            .append(message.colorIfAbsent(net.kyori.adventure.text.format.TextColor.color(0xF8FAFC))));
+    }
+}
