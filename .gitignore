@@ -1,0 +1,81 @@
+# ==========================================
+# Minecraft Server Runtime & World Data
+# ==========================================
+server-local/world/
+server-local/world_nether/
+server-local/world_the_end/
+server-local/world*/
+server-local/logs/
+server-local/cache/
+server-local/libraries/
+server-local/versions/
+server-local/.paper/
+server-local/crash-reports/
+server-local/usercache.json
+server-local/ops.json
+server-local/whitelist.json
+server-local/banned-ips.json
+server-local/banned-players.json
+
+# ==========================================
+# Compiled Binaries, Jars, Zips & Databases
+# ==========================================
+*.jar
+!plugin-core/gradle/wrapper/gradle-wrapper.jar
+!custom-frames/gradle/wrapper/gradle-wrapper.jar
+*.zip
+*.tar.gz
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.log
+*.log.gz
+*.spv
+server-local/backups/
+cache/
+dist/
+
+# ==========================================
+# Plugin Caches, Libraries & Generated Output
+# ==========================================
+server-local/plugins/*/.cache/
+server-local/plugins/*/.libs/
+server-local/plugins/*/.libraries/
+server-local/plugins/*/cache/
+server-local/plugins/*/libs/
+server-local/plugins/*/generated/
+server-local/plugins/bStats/
+server-local/plugins/spark/
+server-local/plugins/BetterModel/players/
+server-local/plugins/BetterModel/armors/
+server-local/plugins/BetterModel/build/
+server-local/plugins/BetterHud/.users/
+server-local/plugins/BetterHud/build/
+server-local/plugins/BetterHud/version.txt
+server-local/plugins/BetterHud/lang/
+server-local/plugins/BetterHud/shaders/
+server-local/plugins/CraftEngine/translations/
+server-local/plugins/CraftEngine/resources/default_assets/
+server-local/plugins/CraftEngine/resources/default_feature_populator/
+server-local/plugins/CraftEngine/resources/default_templates/
+server-local/plugins/CraftEngine/resources/internal/
+server-local/plugins/CraftEngine/resources/legacy_armor/
+server-local/plugins/CraftEngine/resources/remove_shulker_head/
+
+# ==========================================
+# Gradle / Java / Python / IDE / OS
+# ==========================================
+plugin-core/.gradle/
+plugin-core/build/
+custom-frames/.gradle/
+custom-frames/build/
+__pycache__/
+*.pyc
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*~

@@ -1,0 +1,536 @@
+# ==============================================================================
+# Chicha tu Minecraft (ChichaTuMinecraftCore) — Economía 100% Viva
+# Editable directamente en el VPS y recargable en caliente con /ctm reload
+# ==============================================================================
+
+shop:
+  confirm_threshold: 15000.0
+  sell_daily_cap: 5000.0
+  dynamic_step_items: 192
+  dynamic_drop_per_step: 0.05
+  dynamic_floor: 0.40
+  dynamic_ceiling: 1.00
+  dynamic_recovery_rate: 0.25
+  dynamic_recovery_hours: 24
+  dynamic_recovery_max_catchup_cycles: 30
+  decoratives:
+    - id: "ctm:miner_lantern"
+      name: "Farol Minero de Bronce"
+      amount: 1
+      price: 350.0
+    - id: "ctm:chicheria_table"
+      name: "Mesa de Chichería"
+      amount: 1
+      price: 500.0
+    - id: "ctm:algarrobo_bench"
+      name: "Banca de Algarrobo"
+      amount: 1
+      price: 420.0
+    - id: "ctm:cabeza_clava"
+      name: "Estela Chavín (Cabeza Clava)"
+      amount: 1
+      price: 1000.0
+    - id: "ctm:bandera_peru"
+      name: "Bandera del Perú (3D)"
+      amount: 1
+      price: 650.0
+    - id: "ctm:jaba_chicha"
+      name: "Cajón de Cerveza / Chicha"
+      amount: 1
+      price: 480.0
+    - id: "ctm:neon_sign_chicha"
+      name: "Cartel Neón Chicha tu Minecraft"
+      amount: 1
+      price: 1400.0
+    - id: "ctm:retablo_ayacuchano"
+      name: "Retablo Ayacuchano"
+      amount: 1
+      price: 1200.0
+    - id: "ctm:penicilina"
+      name: "Inyección de Penicilina (Cura Cucardas)"
+      amount: 1
+      price: 900.0
+    - id: "ctm:proteccion_cucardas"
+      name: "Protección Premium (0% Contagio)"
+      amount: 1
+      price: 300.0
+    - id: "ctm:amuleto_anti_boss"
+      name: "Amuleto Apu Anti-Boss"
+      amount: 1
+      price: 1800.0
+    - id: "ctm:ganzua_choro"
+      name: "Ganzúa de Choro"
+      amount: 1
+      price: 900.0
+  construction:
+    - id: "ctm:sacsayhuaman_stone"
+      name: "Piedra de Sacsayhuamán"
+      amount: 16
+      price: 145.0
+    - id: "ctm:sillar_block"
+      name: "Sillar Arequipeño"
+      amount: 16
+      price: 125.0
+    - id: "ctm:carved_sillar"
+      name: "Sillar Tallado Colonial"
+      amount: 16
+      price: 180.0
+    - id: "ctm:adobe_brick"
+      name: "Ladrillo de Adobe Andino"
+      amount: 16
+      price: 100.0
+    - id: "ctm:andean_roof_tile"
+      name: "Teja Andina de Arcilla"
+      amount: 16
+      price: 120.0
+    - id: "ctm:algarrobo_planks"
+      name: "Madera de Algarrobo"
+      amount: 16
+      price: 110.0
+    - id: "ctm:puno_slate"
+      name: "Losa de Pizarra de Puno"
+      amount: 16
+      price: 120.0
+    - id: "ctm:aguayo_block"
+      name: "Tapiz Textil Aguayo"
+      amount: 16
+      price: 170.0
+    # Concretos (solo compra)
+    - id: "minecraft:white_concrete"
+      name: "Concreto Blanco"
+      amount: 16
+      price: 60.0
+    - id: "minecraft:light_gray_concrete"
+      name: "Concreto Gris Claro"
+      amount: 16
+      price: 60.0
+    - id: "minecraft:gray_concrete"
+      name: "Concreto Gris"
+      amount: 16
+      price: 60.0
+    - id: "minecraft:black_concrete"
+      name: "Concreto Negro"
+      amount: 16
+      price: 65.0
+    - id: "minecraft:red_concrete"
+      name: "Concreto Rojo"
+      amount: 16
+      price: 65.0
+    - id: "minecraft:yellow_concrete"
+      name: "Concreto Amarillo"
+      amount: 16
+      price: 65.0
+    # Terracotas (solo compra)
+    - id: "minecraft:terracotta"
+      name: "Terracota"
+      amount: 16
+      price: 50.0
+    - id: "minecraft:white_terracotta"
+      name: "Terracota Blanca"
+      amount: 16
+      price: 55.0
+    - id: "minecraft:orange_terracotta"
+      name: "Terracota Naranja"
+      amount: 16
+      price: 55.0
+    - id: "minecraft:red_terracotta"
+      name: "Terracota Roja"
+      amount: 16
+      price: 55.0
+    # Ladrillos (piedra, deepslate, barro, nether, arcilla, toba, piedra negra)
+    - id: "minecraft:stone_bricks"
+      name: "Ladrillos de Piedra"
+      amount: 16
+      price: 55.0
+    - id: "minecraft:deepslate_bricks"
+      name: "Ladrillos de Pizarra Profunda"
+      amount: 16
+      price: 70.0
+    - id: "minecraft:mud_bricks"
+      name: "Ladrillos de Barro"
+      amount: 16
+      price: 60.0
+    - id: "minecraft:nether_bricks"
+      name: "Ladrillos del Nether"
+      amount: 16
+      price: 75.0
+    - id: "minecraft:bricks"
+      name: "Ladrillos de Arcilla"
+      amount: 16
+      price: 65.0
+    - id: "minecraft:tuff_bricks"
+      name: "Ladrillos de Toba"
+      amount: 16
+      price: 65.0
+    - id: "minecraft:polished_blackstone_bricks"
+      name: "Ladrillos de Piedra Negra"
+      amount: 16
+      price: 80.0
+    # Cuarzo, calcita y toba
+    - id: "minecraft:quartz_block"
+      name: "Bloque de Cuarzo"
+      amount: 16
+      price: 95.0
+    - id: "minecraft:smooth_quartz"
+      name: "Cuarzo Liso"
+      amount: 16
+      price: 100.0
+    - id: "minecraft:calcite"
+      name: "Calcita"
+      amount: 16
+      price: 70.0
+    - id: "minecraft:polished_tuff"
+      name: "Toba Pulida"
+      amount: 16
+      price: 60.0
+    # Vidrio / Cristal
+    - id: "minecraft:glass"
+      name: "Cristal"
+      amount: 16
+      price: 50.0
+    - id: "minecraft:white_stained_glass"
+      name: "Cristal Blanco"
+      amount: 16
+      price: 60.0
+    - id: "minecraft:tinted_glass"
+      name: "Vidrio Tintado"
+      amount: 16
+      price: 95.0
+    # Troncos y tablones base (no vendibles en /vender -> cero arbitraje)
+    - id: "minecraft:birch_log"
+      name: "Tronco de Abedul"
+      amount: 16
+      price: 60.0
+    - id: "minecraft:cherry_log"
+      name: "Tronco de Cerezo"
+      amount: 16
+      price: 70.0
+    - id: "minecraft:stripped_oak_log"
+      name: "Tronco de Roble Sin Corteza"
+      amount: 16
+      price: 65.0
+    - id: "minecraft:stripped_spruce_log"
+      name: "Tronco de Abeto Sin Corteza"
+      amount: 16
+      price: 65.0
+    - id: "minecraft:oak_planks"
+      name: "Tablones de Roble"
+      amount: 16
+      price: 40.0
+    - id: "minecraft:spruce_planks"
+      name: "Tablones de Abeto"
+      amount: 16
+      price: 40.0
+    - id: "minecraft:dark_oak_planks"
+      name: "Tablones de Roble Oscuro"
+      amount: 16
+      price: 45.0
+  sellables:
+    - material: "COAL"
+      name: "Carbón"
+      price: 2.5
+    - material: "COPPER_INGOT"
+      name: "Lingote de Cobre"
+      price: 1.5
+    - material: "IRON_INGOT"
+      name: "Lingote de Hierro"
+      price: 2.5
+    - material: "GOLD_INGOT"
+      name: "Lingote de Oro"
+      price: 4.0
+    - material: "REDSTONE"
+      name: "Redstone"
+      price: 1.2
+    - material: "LAPIS_LAZULI"
+      name: "Lapislázuli"
+      price: 2.0
+    - material: "QUARTZ"
+      name: "Cuarzo del Nether"
+      price: 2.5
+    - material: "AMETHYST_SHARD"
+      name: "Fragmento de Amatista"
+      price: 5.0
+    - material: "OAK_LOG"
+      name: "Tronco de Roble"
+      price: 1.5
+    - material: "SPRUCE_LOG"
+      name: "Tronco de Abeto"
+      price: 1.5
+    - material: "DARK_OAK_LOG"
+      name: "Tronco de Roble Oscuro"
+      price: 1.8
+    - material: "WHEAT"
+      name: "Trigo"
+      price: 1.2
+    - material: "POTATO"
+      name: "Papa"
+      price: 1.0
+    - material: "CARROT"
+      name: "Zanahoria"
+      price: 1.0
+    - material: "BEETROOT"
+      name: "Remolacha"
+      price: 1.2
+    - material: "SUGAR_CANE"
+      name: "Caña de Azúcar"
+      price: 0.35
+    - material: "PUMPKIN"
+      name: "Calabaza"
+      price: 0.6
+    - material: "MELON_SLICE"
+      name: "Sandía"
+      price: 0.25
+    - material: "COD"
+      name: "Bacalao Crudo"
+      price: 6.0
+    - material: "SALMON"
+      name: "Salmón Crudo"
+      price: 7.0
+
+jobs:
+  base_daily_cap: 6000.0
+  cap_per_level: 100.0
+  max_daily_cap: 12000.0
+  level_cost_multiplier: 250.0
+  spawner_pay_ratio: 0.15
+  unlock_costs:
+    miner: 500.0
+    woodcutter: 400.0
+    hunter: 600.0
+    farmer: 400.0
+    fisher: 300.0
+    blacksmith: 1000.0
+    choro: 2500.0
+    asesino: 4500.0
+  anti_exploit:
+    block_silk_touch_ores: true
+    block_bonemealed_crops: true
+    hunter_grinder_window_seconds: 60
+    hunter_grinder_radius: 14
+    hunter_grinder_max_kills: 12
+    fisher_anti_afk_max_static: 10
+    blacksmith_craft_cooldown_seconds: 4
+    blacksmith_max_crafts_per_minute: 12
+  payouts:
+    miner:
+      stone_common: 0.0
+      nether_quartz: 3.0
+      coal_copper: 4.0
+      nether_gold: 5.0
+      iron_redstone_lapis: 7.0
+      gold: 10.0
+      diamond_emerald: 20.0
+      ancient_debris: 35.0
+      cobalt: 18.0
+      titanium: 24.0
+      tungsten: 28.0
+      osmium: 36.0
+      iridium: 45.0
+    woodcutter:
+      log: 4.5
+    farmer:
+      crop: 4.0
+      nether_wart: 2.0
+    hunter:
+      common_mob: 8.0
+      grinder_mob: 2.0
+      elite_mob: 14.0
+      rinconada_mob: 28.0
+      mini_boss: 60.0
+      major_boss: 120.0
+    fisher:
+      catch: 24.0
+    blacksmith:
+      vanilla_craft_pay: 6.0
+      vanilla_craft_xp: 8.0
+
+clandestine:
+  level_cost_multiplier: 600.0
+  choro:
+    min_steal_pct: 0.01
+    max_steal_pct: 0.03
+    min_steal_soles: 10.0
+    max_steal_soles: 500.0
+    cooldown_min_seconds: 900
+    cooldown_max_seconds: 1200
+    alert_base_chance: 0.50
+    alert_min_chance: 0.20
+    alert_slowness_seconds: 20
+    alert_bounty_seconds: 60
+    repeat_victim_decay: 0.30
+    repeat_victim_min_multiplier: 0.05
+  asesino:
+    min_bounty_soles: 4000.0
+    bounty_expire_refund_ratio: 0.90
+    vulnerability_seconds: 1200
+
+ranks:
+  costs:
+    n1: 3000.0
+    n2: 8500.0
+    n3: 22000.0
+    n4: 50000.0
+    n5: 120000.0
+  mining_pass_discount_r2: 0.10
+
+claims:
+  claim_10: 2000.0
+  claim_25: 9000.0
+  claim_50: 35000.0
+  claim_50_osmium_cost: 4
+
+mounts:
+  llama:
+    price: 12000.0
+    min_rank: 3
+  condor:
+    price: 24000.0
+    min_rank: 3
+
+ender_drive:
+  cucardas_first_visit: 500.0
+  cucardas_repeat: 200.0
+  same_world_base: 10.0
+  same_world_per_block: 0.06
+  same_world_max: 100.0
+  cross_world: 120.0
+  ender_chest_fee: 150.0
+  ender_chest_free_rank: 4
+
+market:
+  base_tax_rate: 0.08
+  luxury_tax_rate: 0.12
+  luxury_threshold_soles: 25000.0
+  max_price_soles: 1500000.0
+  expire_hours: 72
+  allow_partial_fulfill: true
+  base_max_orders: 2
+  extra_orders_per_rank: 1
+  min_rank_for_rare_orders: 1
+  blacklist: []
+
+services:
+  rinconada_mining_pass: 800.0
+  mate_de_coca_price: 800.0
+  cucardas_service_cost: 1000.0
+  cucardas_heart_chance: 0.10
+  cucardas_venereal_chance: 0.10
+  grave_tp_cost: 5000.0
+  grave_tp_min_cost: 3500.0
+  grave_tp_cooldown_minutes: 30
+
+# App Ruleta / Pozo Acumulado diario (America/Lima: 12:00 abre, 21:30 cierra, 22:00 sorteo)
+roulette:
+  min_bet_soles: 200.0
+  house_fee_rate: 0.05
+  min_participants: 2
+  base_prizes:
+    - key: "ctm_iridium_ingots"
+      type: "ITEM"
+      item_id: "ctm:iridium_ingot"
+      amount: 3
+      weight: 16.0
+      label: "3x Lingote de Iridio"
+    - key: "ctm_osmium_ingots"
+      type: "ITEM"
+      item_id: "ctm:osmium_ingot"
+      amount: 4
+      weight: 18.0
+      label: "4x Lingote de Osmio"
+    - key: "ctm_tungsten_ingots"
+      type: "ITEM"
+      item_id: "ctm:tungsten_ingot"
+      amount: 6
+      weight: 18.0
+      label: "6x Lingote de Tungsteno"
+    - key: "ctm_smithing_template"
+      type: "ITEM"
+      item_id: "ctm:smithing_template_andino"
+      amount: 1
+      weight: 12.0
+      label: "Molde de Herrería Andino"
+    - key: "ctm_ceviche_pack"
+      type: "ITEM"
+      item_id: "ctm:ceviche"
+      amount: 8
+      weight: 14.0
+      label: "8x Ceviche Mixto"
+    - key: "netherite_ingot"
+      type: "ITEM"
+      item_id: "NETHERITE_INGOT"
+      amount: 2
+      weight: 12.0
+      label: "2x Lingote de Netherita"
+    - key: "soles_jackpot_bonus"
+      type: "SOLES"
+      soles_bonus: 5000.0
+      weight: 15.0
+      label: "Bono Extra S/ 5,000"
+    - key: "overcharged_book_plus1"
+      type: "OVERCHARGED_BOOK"
+      amount: 1
+      weight: 8.0
+      label: "Libro Encantado Sobrecargado (+1)"
+
+# Cosméticos Avanzados de Partículas (Fase 6: compra híbrida S/ + Rango Nobiliario)
+cosmetics:
+  particles:
+    aura_chicha:
+      price: 2500.0
+      min_rank: 1
+    aura_rinconada:
+      price: 3500.0
+      min_rank: 1
+    aura_supay:
+      price: 4500.0
+      min_rank: 2
+    aura_sol:
+      price: 7000.0
+      min_rank: 3
+    espiral_fuego:
+      price: 5000.0
+      min_rank: 2
+    espiral_andino:
+      price: 6000.0
+      min_rank: 2
+    espiral_arcano:
+      price: 7500.0
+      min_rank: 3
+    corona_angel:
+      price: 9000.0
+      min_rank: 3
+    alas_vampiro:
+      price: 11500.0
+      min_rank: 4
+    alas_fuego:
+      price: 12500.0
+      min_rank: 4
+    runico_cian:
+      price: 13000.0
+      min_rank: 4
+    runico_carmesi:
+      price: 14000.0
+      min_rank: 5
+    runico_dorado:
+      price: 15000.0
+      min_rank: 5
+
+tinka:
+  enabled: true
+  draw_day_of_week: "SATURDAY"
+  draw_hour: 21
+  draw_minute: 0
+  ticket_close_minutes_before: 5
+  min_pool_to_draw: 1500.0
+  min_eligible_online: 2
+  winners_count: 3
+  winner_share_ratio: 0.25
+  max_payout_per_winner: 5000.0
+  min_weekly_contribution: 100.0
+  extra_ticket_price: 400.0
+  extra_ticket_pool_ratio: 0.50
+  extra_ticket_weight: 0.12
+  max_extra_tickets: 3
+  ender_drive_pool_ratio: 1.00
+  market_tax_pool_ratio: 0.50
+  services_pool_ratio: 0.25

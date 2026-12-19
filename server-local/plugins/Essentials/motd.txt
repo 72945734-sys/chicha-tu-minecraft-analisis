@@ -1,0 +1,3 @@
+&6&lChicha tu Minecraft &8» &e¡Bienvenido, {PLAYER}&e!
+&7Abre tu &bCelular Chicha &7(clic derecho o &e/cel&7) · Cambia el fondo con &b/fondo <tema>&7.
+&7Crea cuadros con &e/cuadro &8· &7Conectados: &a{ONLINE} &8· &7Hora: &b{WORLDTIME12}

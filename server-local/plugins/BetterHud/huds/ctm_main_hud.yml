@@ -1,0 +1,26 @@
+ctm_main_hud:
+  layouts:
+    1:
+      name: ctm_mana_layout
+      gui:
+        x: 50
+        y: 100
+      pixel:
+        x: 126
+        y: -17
+    2:
+      name: ctm_soroche_layout
+      gui:
+        x: 50
+        y: 100
+      pixel:
+        x: 126
+        y: -33
+    3:
+      name: ctm_buffs_layout
+      gui:
+        x: 50
+        y: 100
+      pixel:
+        x: 126
+        y: -49

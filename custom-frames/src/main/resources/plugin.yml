@@ -1,0 +1,29 @@
+name: CustomFrames
+version: '1.0.0'
+main: com.elfr8d.customframes.CustomFramesPlugin
+api-version: '26.3'
+authors: [elfr8d]
+description: Cuadros de imágenes estáticas y GIFs animados en Item Frames con economía Vault, límite estricto, anti-SSRF y renderizado por paquetes (Paper 26.3).
+depend:
+  - Vault
+softdepend:
+  - WorldGuard
+  - packetevents
+
+commands:
+  cuadro:
+    description: Crea, lista y administra tus cuadros de imágenes y GIFs en Item Frames
+    usage: /cuadro <crear|lista|eliminar|reload>
+    aliases: [cuadros, frame, frames]
+    permission: customframes.use
+
+permissions:
+  customframes.use:
+    description: Permite crear, listar y eliminar cuadros propios
+    default: true
+  customframes.bypass.limit:
+    description: Ignora el límite máximo de cuadros simultáneos por jugador (VIP / Admin)
+    default: op
+  customframes.admin:
+    description: Permite recargar configuración y eliminar cuadros de cualquier jugador
+    default: op

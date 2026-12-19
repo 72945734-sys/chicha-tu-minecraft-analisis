@@ -1,0 +1,37 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:milk_bucket"
+    },
+    "title": "Macho Agradecido",
+    "description": "Ordeña una vaca por primera vez.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "milk_cow": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "minecraft:cow"
+          }
+        },
+        "item": {
+          "items": "minecraft:bucket"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "milk_cow"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
