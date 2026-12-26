@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Manual Operativo de Staff — Chicha tu Minecraft</title>
+  <link rel="stylesheet" href="/assets/guide.css?v=3">
+</head>
+<body>
+  <header class="topbar">
+    <button id="btnMenu" class="menu-toggle" aria-label="Menú">☰</button>
+    <div class="brand staff" data-view="reglas">
+      <span class="brand-badge">Staff / Admin</span>
+      <span class="brand-text">Chicha tu Minecraft · Manual Operativo</span>
+    </div>
+    <div class="search-wrap">
+      <input id="searchInput" class="search-input" type="search" placeholder="Buscar comandos, IDs, permisos, tags, animales...">
+      <span id="searchCount" class="search-count"></span>
+      <div id="searchDropdown" class="search-dropdown"></div>
+    </div>
+  </header>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="nav-group-label">Operación Diaria</div>
+    <a href="#/reglas" data-view="reglas"><img class="nav-icon" src="/assets/ui/icon_confirm.png" alt="">Reglas y Acceso Rápido</a>
+    <a href="#/mobs" data-view="mobs"><img class="nav-icon" src="/assets/ui/icon_boss.png" alt="">Jefes, Mobs y Animales</a>
+    <a href="#/items" data-view="items"><img class="nav-icon" src="/assets/items/iridium_ingot.png" alt="">Dar y Quitar Ítems</a>
+    <a href="#/whitelist" data-view="whitelist"><img class="nav-icon" src="/assets/ui/icon_lock.png" alt="">Whitelist, AuthMe y Skins</a>
+    <a href="#/tops" data-view="tops"><img class="nav-icon" src="/assets/ui/icon_rangos.png" alt="">Tops, NPCs y Cuadros</a>
+    <a href="#/mensajes" data-view="mensajes"><img class="nav-icon" src="/assets/ui/app_hablape.png" alt="">Mensajes y Anuncios</a>
+    <div class="nav-group-label">Seguridad y Administración</div>
+    <a href="#/moderacion" data-view="moderacion"><img class="nav-icon" src="/assets/items/solar_blade.png" alt="">Moderación y Rollback</a>
+    <a href="#/permisos" data-view="permisos"><img class="nav-icon" src="/assets/ui/icon_parcelas.png" alt="">Roles y Permisos (LP)</a>
+    <a href="#/mundo" data-view="mundo"><img class="nav-icon" src="/assets/ui/app_ubicatepe.png" alt="">Mundo y Mantenimiento</a>
+    <div class="nav-group-label">Referencia Exacta</div>
+    <a href="#/diccionario" data-view="diccionario"><img class="nav-icon" src="/assets/ui/icon_glosario.png" alt="">Diccionario de IDs</a>
+    <div class="sidebar-meta">
+      <strong>Acceso Privado</strong><br>
+      Solo mediante <code>/guiastaff</code> (no aparece en el celular ni menú ESC).<br><br>
+      Recarga obligatoria:<br>
+      <code>bettermodel</code> → <code>betterhud</code> → <code>ce</code>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- ==================== 1. REGLAS ==================== -->
+    <section id="view-reglas" class="view-panel active">
+      <div class="hero staff-hero">
+        <h1>Manual Operativo de Staff y Administración</h1>
+        <p>
+          Centro de mando interactivo para operar <strong>Chicha tu Minecraft (Paper 26.3 · Java 25)</strong>:
+          spawnear y despawnear cualquier jefe, mob, animal o modelo; dar/quitar ítems; whitelist por nick; paneles flotantes;
+          mensajes globales/privados; moderación; permisos LuckPerms; y <strong>Diccionario Maestro de IDs</strong>.
+        </p>
+        <div class="kpi-row">
+          <div class="kpi"><div class="kpi-val">ctm.admin</div><div class="kpi-lbl">Permiso maestro</div></div>
+          <div class="kpi"><div class="kpi-val">/guiastaff</div><div class="kpi-lbl">Único acceso (solo comando)</div></div>
+          <div class="kpi"><div class="kpi-val">stop</div><div class="kpi-lbl">Apagado seguro (no kill -9)</div></div>
+          <div class="kpi"><div class="kpi-val">/ctm wl</div><div class="kpi-lbl">Whitelist oficial por nick</div></div>
+        </div>
+      </div>
+
+      <div class="callout callout-danger">
+        <strong>REGLAS DE ORO (romperlas corrompe SQLite, texturas o el mundo):</strong>
+        <ul class="compact-list">
+          <li><strong>NUNCA</strong> uses <code>kill -9</code> — apaga siempre con <code>stop</code>.</li>
+          <li><strong>NUNCA</strong> uses <code>/whitelist</code> vanilla — usa siempre <code>/ctm wl</code>.</li>
+          <li><strong>NUNCA</strong> instales <strong>GrimAC</strong> ni <strong>ClearLagg</strong>.</li>
+          <li><strong>Orden estricto de recarga de assets:</strong> <code>bettermodel reload</code> → <code>betterhud reload</code> → <code>ce reload all</code>.</li>
+          <li><strong>Plugins retirados:</strong> <code>QuickShop-Hikari</code> y <code>zAuctionHouse</code> fueron reemplazados por <code>/mercado</code>.</li>
+        </ul>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>Comandos Rápidos</h4>
+          <div class="cmd-box"><code>/ctm info</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm reload</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/guiastaff</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/spark tps</code><button class="cmd-copy">Copiar</button></div>
+        </div>
+        <div class="card">
+          <h4>Recarga de Assets Visuales</h4>
+          <div class="cmd-box"><code>bettermodel reload</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>betterhud reload</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>ce reload all</code><button class="cmd-copy">Copiar</button></div>
+        </div>
+      </div>
+
+      <div class="view-footer-nav">
+        <button class="btn btn-primary" data-view="diccionario">📖 Abrir Diccionario de IDs</button>
+        <button class="btn btn-ghost" data-view="mobs">Jefes, Mobs y Animales →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. MOBS, FAUNA Y ANIMALES ==================== -->
+    <section id="view-mobs" class="view-panel">
+      <div class="view-header">
+        <div>
+          <h1>🐉 Spawnear y Despawnear Jefes, Mobs, Fauna y Animales</h1>
+          <p>Todos los comandos de spawn, modelos BetterModel y selectores seguros de limpieza.</p>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <button class="subtab-btn active" data-subtab-group="smob" data-subtab="boss">👑 Jefes (6)</button>
+        <button class="subtab-btn" data-subtab-group="smob" data-subtab="rinc">❄ Rinconada (4)</button>
+        <button class="subtab-btn" data-subtab-group="smob" data-subtab="fauna">🦙 Fauna Peruana (7)</button>
+        <button class="subtab-btn" data-subtab-group="smob" data-subtab="exp">🐹 Expansión y Monturas</button>
+        <button class="subtab-btn" data-subtab-group="smob" data-subtab="despawn">🧹 Despawn Seguro</button>
+      </div>
+
+      <div class="subtab-panel active" data-subtab-group="smob" data-subtab-panel="boss">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Jefe / Mini-Jefe</th><th>Spawn</th><th>Despawn exacto</th></tr></thead>
+            <tbody>
+              <tr><td><strong>El Muki</strong> (Mayor, 450 HP)</td><td><div class="cmd-box"><code>/ctm spawnboss el_muki</code><button class="cmd-copy">Copiar</button></div></td><td><div class="cmd-box"><code>/minecraft:kill @e[tag=ctm_boss_el_muki]</code><button class="cmd-copy">Copiar</button></div></td></tr>
+              <tr><td><strong>El Tunche</strong> (Mayor, 550 HP)</td><td><div class="cmd-box"><code>/ctm spawnboss el_tunche</code><button class="cmd-copy">Copiar</button></div></td><td><div class="cmd-box"><code>/minecraft:kill @e[tag=ctm_boss_el_tunche]</code><button class="cmd-copy">Copiar</button></div></td></tr>
+              <tr><td><strong>Amaru</strong> (Mayor, 750 HP)</td><td><div class="cmd-box"><code>/ctm spawnboss amaru</code><button class="cmd-copy">Copiar</button></div></td><td><div class="cmd-box"><code>/minecraft:kill @e[tag=ctm_boss_amaru]</code><button class="cmd-copy">Copiar</button></div></td></tr>
+              <tr><td><strong>Chullachaqui</strong> (Mini, 160 HP)</td><td><div class="cmd-box"><code>/ctm spawnboss chullachaqui</code><button class="cmd-copy">Copiar</button></div></td><td><div class="cmd-box"><code>/minecraft:kill @e[tag=ctm_boss_chullachaqui]</code><button class="cmd-copy">Copiar</button></div></td></tr>
+              <tr><td><strong>Supay de Azufre</strong> (Mini, 240 HP)</td><td><div class="cmd-box"><code>/ctm spawnboss supay_azufre</code><button class="cmd-copy">Copiar</button></div></td><td><div class="cmd-box"><code>/minecraft:kill @e[tag=ctm_boss_supay_azufre]</code><button class="cmd-copy">Copiar</button></div></td></tr>
+              <tr><td><strong>Centinela del Vacío</strong> (Mini, 320 HP)</td><td><div class="cmd-box"><code>/ctm spawnboss centinela_vacio</code><button class="cmd-copy">Copiar</button></div></td><td><div class="cmd-box"><code>/minecraft:kill @e[tag=ctm_boss_centinela_vacio]</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted)">Nota: <code>/ctm spawnboss</code> valida columna segura y registra el cooldown en SQLite (3h mayor / 1h mini).</p>
+      </div>
+
+      <div class="subtab-panel" data-subtab-group="smob" data-subtab-panel="rinc">
+        <div class="card">
+          <h4>Mobs de La Rinconada y Expansión (<code>/ctm spawnmob</code>)</h4>
+          <div class="cmd-box"><code>/ctm spawnmob minero_congelado</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm spawnmob golem_escarcha</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm spawnmob espectro_altura</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm spawnmob chamo_skeleton</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm spawnmob gallinazo</code><button class="cmd-copy">Copiar</button></div>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:0"><strong>Gran Recompensa</strong> (tag <code>ctm_gran_recompensa</code>) y <strong>Guardia de Botín</strong> (<code>ctm_gran_recompensa_refuerzo</code>) aparecen solo de forma natural (3%).</p>
+        </div>
+      </div>
+
+      <div class="subtab-panel" data-subtab-group="smob" data-subtab-panel="fauna">
+        <div class="callout callout-info"><code>/ctm spawnfauna</code> tiene tab-complete completo, está registrado en <code>plugin.yml</code> y soporta las <strong>7 especies peruanas</strong> y las <strong>6 variantes pacíficas de Cuy</strong>.</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Animal Peruano</th><th>Comando de spawn</th><th>Entidad base (despawn)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Puma Andino</strong></td><td><div class="cmd-box"><code>/ctm spawnfauna puma_andino</code><button class="cmd-copy">Copiar</button></div></td><td><code>wolf</code></td></tr>
+              <tr><td><strong>Gallito de las Rocas</strong></td><td><div class="cmd-box"><code>/ctm spawnfauna gallito_rocas</code><button class="cmd-copy">Copiar</button></div></td><td><code>parrot</code></td></tr>
+              <tr><td><strong>Otorongo</strong></td><td><div class="cmd-box"><code>/ctm spawnfauna otorongo</code><button class="cmd-copy">Copiar</button></div></td><td><code>wolf</code></td></tr>
+              <tr><td><strong>Delfín Rosado</strong></td><td><div class="cmd-box"><code>/ctm spawnfauna delfin_rosado</code><button class="cmd-copy">Copiar</button></div></td><td><code>dolphin</code></td></tr>
+              <tr><td><strong>Anaconda</strong></td><td><div class="cmd-box"><code>/ctm spawnfauna anaconda</code><button class="cmd-copy">Copiar</button></div></td><td><code>drowned</code></td></tr>
+              <tr><td><strong>Pingüino de Humboldt</strong></td><td><div class="cmd-box"><code>/ctm spawnfauna pinguino_humboldt</code><button class="cmd-copy">Copiar</button></div></td><td><code>turtle</code></td></tr>
+              <tr><td><strong>Lobo Marino</strong></td><td><div class="cmd-box"><code>/ctm spawnfauna lobo_marino</code><button class="cmd-copy">Copiar</button></div></td><td><code>polar_bear</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="subtab-panel" data-subtab-group="smob" data-subtab-panel="exp">
+        <div class="callout callout-warn">
+          <span class="badge badge-wip">⚠ NUNCA uses /bm spawn para animales ni monturas</span>
+          En BetterModel 3.8.0, <code>/bm spawn &lt;modelo&gt;</code> genera un <strong>Husk hostil</strong> (ataca y suena como zombi/husk) solo para previsualizar modelos 3D. Usa siempre <code>/ctm spawnfauna</code>, <code>/ctm spawnmob</code> o <code>/cel monturas</code>.
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Entidad / Montura</th><th>Base vanilla / Spawn natural</th><th>Comando real (comportamiento auténtico)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Cuy (Común)</strong></td><td><code>pig</code> pacífico (15% natural, peso 25%)</td><td><div class="cmd-box"><code>/ctm spawnfauna cuy</code><button class="cmd-copy">Copiar</button></div></td></tr>
+              <tr><td><strong>Cuy Tricolor</strong></td><td><code>pig</code> pacífico (peso 20%)</td><td><div class="cmd-box"><code>/ctm spawnfauna cuy_tricolor</code><button class="cmd-copy">Copiar</button></div></td></tr>
+              <tr><td><strong>Cuy Blanco</strong></td><td><code>pig</code> pacífico (peso 17%)</td><td><div class="cmd-box"><code>/ctm spawnfauna cuy_blanco</code><button class="cmd-copy">Copiar</button></div></td></tr>
+              <tr><td><strong>Cuy Negro</strong></td><td><code>pig</code> pacífico (peso 14%)</td><td><div class="cmd-box"><code>/ctm spawnfauna cuy_negro</code><button class="cmd-copy">Copiar</button></div></td></tr>
+              <tr><td><strong>Cuy Crema</strong></td><td><code>pig</code> pacífico (peso 13%)</td><td><div class="cmd-box"><code>/ctm spawnfauna cuy_crema</code><button class="cmd-copy">Copiar</button></div></td></tr>
+              <tr><td><strong>Cuy Manchado</strong></td><td><code>pig</code> pacífico (peso 11%)</td><td><div class="cmd-box"><code>/ctm spawnfauna cuy_manchado</code><button class="cmd-copy">Copiar</button></div></td></tr>
+              <tr><td><strong>Esqueleto Chamo</strong></td><td><code>skeleton</code> (5% natural)</td><td><div class="cmd-box"><code>/ctm spawnmob chamo_skeleton</code><button class="cmd-copy">Copiar</button></div></td></tr>
+              <tr><td><strong>Gallinazo</strong></td><td><code>phantom</code> (100% reemplazo)</td><td><div class="cmd-box"><code>/ctm spawnmob gallinazo</code><button class="cmd-copy">Copiar</button></div></td></tr>
+              <tr><td><strong>Montura Llama</strong></td><td><code>llama</code> silenciosa, pacífica e invulnerable</td><td><div class="cmd-box"><code>/cel monturas</code><button class="cmd-copy">Copiar</button></div></td></tr>
+              <tr><td><strong>Montura Cóndor</strong></td><td><code>llama</code> voladora silenciosa e invulnerable</td><td><div class="cmd-box"><code>/cel monturas</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted)">Los <strong>Cuyes</strong> son 100% pacíficos (base <code>pig</code>, se crían con zanahoria/patata/remolacha y se congelan bebés con Diente de León Dorado). Las <strong>Monturas</strong> se invocan y guardan desde el Celular (<code>/cel monturas</code>).</p>
+      </div>
+
+      <div class="subtab-panel" data-subtab-group="smob" data-subtab-panel="despawn">
+        <div class="callout callout-warn"><span class="badge badge-wip">⚠ Sin /ctm despawnboss nativo</span> Usa estos selectores exactos para nunca borrar jugadores, cuadros (<code>item_frame</code>), tops (<code>text_display</code>) ni NPCs.</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Objetivo</th><th>Comando seguro</th></tr></thead>
+            <tbody>
+              <tr><td>Todos los Jefes Mayores</td><td><div class="cmd-box"><code>/minecraft:kill @e[tag=ctm_major_boss]</code><button class="cmd-copy">Copiar</button></div></td></tr>
+              <tr><td>Todos los Mini-Jefes</td><td><div class="cmd-box"><code>/minecraft:kill @e[tag=ctm_mini_boss]</code><button class="cmd-copy">Copiar</button></div></td></tr>
+              <tr><td>Esbirros / clones de jefes</td><td><div class="cmd-box"><code>/minecraft:kill @e[tag=ctm_boss_minion]</code><button class="cmd-copy">Copiar</button></div><div class="cmd-box"><code>/minecraft:kill @e[tag=ctm_tunche_clone]</code><button class="cmd-copy">Copiar</button></div></td></tr>
+              <tr><td>Mobs de La Rinconada (30m)</td><td><div class="cmd-box"><code>/minecraft:kill @e[tag=ctm_rinconada_mob,distance=..30]</code><button class="cmd-copy">Copiar</button></div></td></tr>
+              <tr><td>Gran Recompensa / Refuerzos</td><td><div class="cmd-box"><code>/minecraft:kill @e[tag=ctm_gran_recompensa]</code><button class="cmd-copy">Copiar</button></div><div class="cmd-box"><code>/minecraft:kill @e[tag=ctm_gran_recompensa_refuerzo]</code><button class="cmd-copy">Copiar</button></div></td></tr>
+              <tr><td>Fauna / Expansión cerca (10m)</td><td><div class="cmd-box"><code>/minecraft:kill @e[type=pig,distance=..10]</code><button class="cmd-copy">Copiar</button></div><div class="cmd-box"><code>/minecraft:kill @e[type=wolf,distance=..10]</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="view-footer-nav">
+        <button class="btn btn-ghost" data-view="reglas">← Reglas</button>
+        <button class="btn btn-primary" data-view="items">Dar y Quitar Ítems →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ÍTEMS ==================== -->
+    <section id="view-items" class="view-panel">
+      <div class="view-header">
+        <div>
+          <h1>🎁 Dar y Quitar Ítems (Custom y Vanilla)</h1>
+          <p>Para buscar el ID exacto de cualquier objeto ve al <a href="#/diccionario" data-view="diccionario">Diccionario de IDs</a>.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Dar ítems</h4>
+          <div class="cmd-box"><code>/ctm give &lt;item_id&gt; [cantidad]</code><button class="cmd-copy">Copiar</button></div>
+          <p style="font-size:12px;color:var(--muted)">Solo jugador (entrega al admin que ejecuta).</p>
+          <div class="cmd-box"><code>/ce item give &lt;jugador&gt; &lt;ctm:id&gt; [cantidad]</code><button class="cmd-copy">Copiar</button></div>
+          <p style="font-size:12px;color:var(--muted)">Desde consola o hacia otro jugador.</p>
+          <div class="cmd-box"><code>/give &lt;jugador&gt; minecraft:&lt;item&gt; [cantidad]</code><button class="cmd-copy">Copiar</button></div>
+        </div>
+        <div class="card">
+          <h4>Quitar ítems e inspeccionar</h4>
+          <div class="cmd-box"><code>/clear &lt;jugador&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/clear &lt;jugador&gt; minecraft:&lt;item&gt; [cantidad]</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/invsee &lt;jugador&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/enderchest &lt;jugador&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:0">Para quitar un ítem <code>ctm:*</code> puntual, usa <code>/invsee</code>.</p>
+        </div>
+      </div>
+      <div class="view-footer-nav">
+        <button class="btn btn-ghost" data-view="mobs">← Jefes y Mobs</button>
+        <button class="btn btn-primary" data-view="whitelist">Whitelist, AuthMe y Skins →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 4. WHITELIST ==================== -->
+    <section id="view-whitelist" class="view-panel">
+      <div class="view-header"><div><h1>🔑 Whitelist por Nick, AuthMe y Skins</h1></div></div>
+      <div class="grid-3">
+        <div class="card">
+          <h4>Whitelist Oficial (<code>/ctm wl</code>)</h4>
+          <div class="cmd-box"><code>/ctm wl add &lt;nick&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm wl remove &lt;nick&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm wl list</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm wl on</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm wl off</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm wl reload</code><button class="cmd-copy">Copiar</button></div>
+        </div>
+        <div class="card">
+          <h4>AuthMeReloaded</h4>
+          <div class="cmd-box"><code>/authme register &lt;nick&gt; &lt;clave&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/authme changepassword &lt;nick&gt; &lt;clave&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/authme unregister &lt;nick&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/authme forcelogin &lt;nick&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/authme accounts &lt;nick&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/authme reload</code><button class="cmd-copy">Copiar</button></div>
+        </div>
+        <div class="card">
+          <h4>SkinsRestorer</h4>
+          <div class="cmd-box"><code>/skin set &lt;skin&gt; &lt;jugador&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/skin clear &lt;jugador&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/skin update &lt;jugador&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/sr applyskin &lt;jugador&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/sr reload</code><button class="cmd-copy">Copiar</button></div>
+        </div>
+      </div>
+      <div class="view-footer-nav">
+        <button class="btn btn-ghost" data-view="items">← Ítems</button>
+        <button class="btn btn-primary" data-view="tops">Tops, NPCs y Cuadros →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 5. TOPS, NPCS Y CUADROS ==================== -->
+    <section id="view-tops" class="view-panel">
+      <div class="view-header"><div><h1>🏆 Paneles Flotantes (Tops), NPCs y Cuadros</h1></div></div>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Paneles Flotantes de Tops (<code>TextDisplay</code>)</h4>
+          <div class="cmd-box"><code>/ctm settop soles</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm settop jefes</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm settop jobs</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm removetop soles</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm removetop jefes</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm removetop jobs</code><button class="cmd-copy">Copiar</button></div>
+        </div>
+        <div class="card">
+          <h4>NPCs y CustomFrames Admin</h4>
+          <div class="cmd-box"><code>/ctm setupnpcs</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm movepedro</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm movejacinta</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm setupcucardas [here]</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm setcucardas</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm cucardanpc &lt;1..15&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/npc list</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/npc movehere &lt;nombre&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/npc skin &lt;nombre&gt; &lt;skin&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/cuadro eliminar &lt;nombre&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/cuadro reload</code><button class="cmd-copy">Copiar</button></div>
+        </div>
+      </div>
+      <div class="view-footer-nav">
+        <button class="btn btn-ghost" data-view="whitelist">← Whitelist</button>
+        <button class="btn btn-primary" data-view="mensajes">Mensajes y Anuncios →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 6. MENSAJES ==================== -->
+    <section id="view-mensajes" class="view-panel">
+      <div class="view-header"><div><h1>📢 Mensajes Globales, Privados y Anuncios</h1></div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Alcance</th><th>Comando listo</th><th>Uso</th></tr></thead>
+          <tbody>
+            <tr><td>Global (chat)</td><td><div class="cmd-box"><code>/broadcast Atención: mantenimiento en 10 minutos.</code><button class="cmd-copy">Copiar</button></div></td><td>EssentialsX con prefijo.</td></tr>
+            <tr><td>Global (simple)</td><td><div class="cmd-box"><code>/say Aviso del staff</code><button class="cmd-copy">Copiar</button></div></td><td>Rápido desde consola.</td></tr>
+            <tr><td>Global (título)</td><td><div class="cmd-box"><code>/title @a title {"text":"EVENTO","color":"gold","bold":true}</code><button class="cmd-copy">Copiar</button></div></td><td>Pantalla completa.</td></tr>
+            <tr><td>Global (ActionBar)</td><td><div class="cmd-box"><code>/title @a actionbar {"text":"Sorteo de La Tinka en 5 min","color":"yellow"}</code><button class="cmd-copy">Copiar</button></div></td><td>Discreto sobre hotbar.</td></tr>
+            <tr><td>Global (JSON)</td><td><div class="cmd-box"><code>/tellraw @a {"text":"[Aviso] Usa /guia para ver la guía web.","color":"aqua"}</code><button class="cmd-copy">Copiar</button></div></td><td>Sin prefijo vanilla.</td></tr>
+            <tr><td>Jugador (privado)</td><td><div class="cmd-box"><code>/msg &lt;jugador&gt; &lt;mensaje&gt;</code><button class="cmd-copy">Copiar</button></div></td><td>Directo online.</td></tr>
+            <tr><td>Jugador (título)</td><td><div class="cmd-box"><code>/title &lt;jugador&gt; title {"text":"AVISO","color":"red","bold":true}</code><button class="cmd-copy">Copiar</button></div></td><td>Advertencia directa.</td></tr>
+            <tr><td>Jugador (JSON)</td><td><div class="cmd-box"><code>/tellraw &lt;jugador&gt; {"text":"Tu reporte fue atendido.","color":"green"}</code><button class="cmd-copy">Copiar</button></div></td><td>Confirmación limpia.</td></tr>
+            <tr><td>Jugador offline</td><td><div class="cmd-box"><code>/mail send &lt;jugador&gt; &lt;mensaje&gt;</code><button class="cmd-copy">Copiar</button></div></td><td>Se lee al conectar.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="view-footer-nav">
+        <button class="btn btn-ghost" data-view="tops">← Tops y NPCs</button>
+        <button class="btn btn-primary" data-view="moderacion">Moderación y Rollback →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 7. MODERACIÓN ==================== -->
+    <section id="view-moderacion" class="view-panel">
+      <div class="view-header"><div><h1>🛡 Moderación, Economía Admin, Clanes y Rollback</h1></div></div>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Sanciones y Vigilancia (EssentialsX)</h4>
+          <div class="cmd-box"><code>/kick &lt;jugador&gt; &lt;motivo&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ban &lt;jugador&gt; &lt;motivo&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/tempban &lt;jugador&gt; &lt;1d|12h|30m&gt; &lt;motivo&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/unban &lt;jugador&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/mute &lt;jugador&gt; &lt;tiempo&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/vanish</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/tp &lt;jugador&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/tphere &lt;jugador&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/whois &lt;jugador&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/gm &lt;0|1|2|3&gt; [jugador]</code><button class="cmd-copy">Copiar</button></div>
+        </div>
+        <div class="card">
+          <h4>CoreProtect (Anti-Grief)</h4>
+          <div class="cmd-box"><code>/co inspect</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/co lookup u:&lt;nick&gt; t:24h r:20</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/co rollback u:&lt;nick&gt; t:2h r:15</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/co restore u:&lt;nick&gt; t:2h r:15</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/co near 10</code><button class="cmd-copy">Copiar</button></div>
+        </div>
+        <div class="card">
+          <h4>Economía y Eventos del Core</h4>
+          <div class="cmd-box"><code>/bal &lt;jugador&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/eco give &lt;jugador&gt; &lt;monto&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/eco take &lt;jugador&gt; &lt;monto&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/eco set &lt;jugador&gt; &lt;monto&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm tinka info</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm tinka bono &lt;monto&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm tinka sortear</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm testreset</code><button class="cmd-copy">Copiar</button></div>
+        </div>
+        <div class="card">
+          <h4>Clanes (BetterTeams Admin)</h4>
+          <div class="cmd-box"><code>/teama info &lt;clan&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/teama kick &lt;clan&gt; &lt;jugador&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/teama setowner &lt;clan&gt; &lt;jugador&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/teama home &lt;clan&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/teama disband &lt;clan&gt;</code><button class="cmd-copy">Copiar</button></div>
+        </div>
+      </div>
+      <div class="view-footer-nav">
+        <button class="btn btn-ghost" data-view="mensajes">← Mensajes</button>
+        <button class="btn btn-primary" data-view="permisos">Roles y Permisos (LP) →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 8. PERMISOS ==================== -->
+    <section id="view-permisos" class="view-panel">
+      <div class="view-header"><div><h1>👑 Roles y Permisos (LuckPerms) — Manual para Owner</h1></div></div>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Asignar / Quitar Roles y Permisos</h4>
+          <div class="cmd-box"><code>/lp editor</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/lp user &lt;nick&gt; info</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/lp user &lt;nick&gt; parent set &lt;grupo&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/lp user &lt;nick&gt; parent add &lt;grupo&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/lp user &lt;nick&gt; parent remove &lt;grupo&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/lp user &lt;nick&gt; permission set &lt;nodo&gt; true</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/lp user &lt;nick&gt; permission unset &lt;nodo&gt;</code><button class="cmd-copy">Copiar</button></div>
+        </div>
+        <div class="card">
+          <h4>Crear Grupo Moderador (plantilla)</h4>
+          <div class="cmd-box"><code>/lp creategroup mod</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/lp group mod parent add default</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/lp group mod meta setprefix 50 "&amp;9[Mod] "</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/lp group mod setweight 50</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/lp group mod permission set essentials.kick true</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/lp group mod permission set essentials.mute true</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/lp group mod permission set essentials.tempban true</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/lp group mod permission set coreprotect.inspect true</code><button class="cmd-copy">Copiar</button></div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nodo</th><th>Default / Uso</th><th>Comando</th></tr></thead>
+          <tbody>
+            <tr><td><code>ctm.player</code></td><td><code>true</code> (grupo default + <code>/guia</code>)</td><td><div class="cmd-box"><code>/lp group default permission set ctm.player true</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr><td><code>ctm.admin</code></td><td><code>op</code> (todo <code>/ctm</code> y <code>/guiastaff</code>)</td><td><div class="cmd-box"><code>/lp group admin permission set ctm.admin true</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr><td><code>customframes.use</code></td><td><code>true</code> (cuadros propios)</td><td><div class="cmd-box"><code>/lp group default permission set customframes.use true</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr><td><code>customframes.admin</code></td><td><code>op</code> (borrar ajenos / reload)</td><td><div class="cmd-box"><code>/lp group admin permission set customframes.admin true</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr><td><code>customframes.bypass.limit</code></td><td><code>op</code> (cuadros infinitos)</td><td><div class="cmd-box"><code>/lp user &lt;nick&gt; permission set customframes.bypass.limit true</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr><td><code>betterTeams.admin</code></td><td><code>op</code> (<code>/teama</code>)</td><td><div class="cmd-box"><code>/lp group admin permission set betterTeams.admin true</code><button class="cmd-copy">Copiar</button></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="view-footer-nav">
+        <button class="btn btn-ghost" data-view="moderacion">← Moderación</button>
+        <button class="btn btn-primary" data-view="mundo">Mundo y Mantenimiento →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 9. MUNDO Y MANTENIMIENTO ==================== -->
+    <section id="view-mundo" class="view-panel">
+      <div class="view-header"><div><h1>🌍 Mundo, Regiones, Rendimiento y Mantenimiento</h1></div></div>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Spawn y Estructuras</h4>
+          <div class="cmd-box"><code>/ctm setspawn</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm pastespawn [here]</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/ctm pastecamp</code><button class="cmd-copy">Copiar</button></div>
+        </div>
+        <div class="card">
+          <h4>WorldGuard / WorldEdit</h4>
+          <div class="cmd-box"><code>/rg info</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/rg list</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/rg flag &lt;id&gt; pvp deny</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>//wand</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>//schem list</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>//undo</code><button class="cmd-copy">Copiar</button></div>
+        </div>
+        <div class="card">
+          <h4>Spark y Chunky</h4>
+          <div class="cmd-box"><code>/spark tps</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/spark health</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/spark profiler start</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/spark profiler stop</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/chunky world world</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/chunky radius 3000</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/chunky start</code><button class="cmd-copy">Copiar</button></div>
+        </div>
+        <div class="card">
+          <h4>Guía Web, FakePlayerPlus y Apagado</h4>
+          <p style="font-size:12.5px;color:var(--muted)"><code>web_guide</code> en <code>config.yml</code>: puerto <code>8164</code>, <code>public_host</code> y <code>staff_token</code> fijo.</p>
+          <div class="cmd-box"><code>/fp spawn [nombre]</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/fp removeAll</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>stop</code><button class="cmd-copy">Copiar</button></div>
+        </div>
+      </div>
+      <div class="view-footer-nav">
+        <button class="btn btn-ghost" data-view="permisos">← Permisos</button>
+        <button class="btn btn-primary" data-view="diccionario">📖 Diccionario de IDs →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 10. DICCIONARIO MAESTRO DE IDS ==================== -->
+    <section id="view-diccionario" class="view-panel">
+      <div class="view-header">
+        <div>
+          <h1>📖 Diccionario Maestro de IDs para Comandos</h1>
+          <p>Todos los nombres exactos para usar en <code>/ctm</code>, <code>/ce item give</code>, <code>/bm spawn</code>, <code>/minecraft:kill</code> y <code>/rg</code>. Copia el ID o el comando completo con 1 clic.</p>
+        </div>
+      </div>
+
+      <input class="inline-filter" data-filter-target="dict" type="search" placeholder="Filtrar por nombre, ID o comando (ej. cuy, iridium, flag, muki)...">
+      <span data-filter-count="dict" style="font-size:12.5px;color:var(--muted);margin-left:8px"></span>
+
+      <div class="filter-pills">
+        <button class="pill-btn active" data-filter-group="dict" data-filter="all">Todos</button>
+        <button class="pill-btn" data-filter-group="dict" data-filter="jefes">Jefes</button>
+        <button class="pill-btn" data-filter-group="dict" data-filter="mobs">Mobs</button>
+        <button class="pill-btn" data-filter-group="dict" data-filter="fauna">Fauna y Animales</button>
+        <button class="pill-btn" data-filter-group="dict" data-filter="modelos">Modelos 3D (BM)</button>
+        <button class="pill-btn" data-filter-group="dict" data-filter="armas">Armas</button>
+        <button class="pill-btn" data-filter-group="dict" data-filter="armaduras">Armaduras</button>
+        <button class="pill-btn" data-filter-group="dict" data-filter="minerales">Minerales</button>
+        <button class="pill-btn" data-filter-group="dict" data-filter="consumibles">Consumibles / Esp.</button>
+        <button class="pill-btn" data-filter-group="dict" data-filter="botanica">Botánica</button>
+        <button class="pill-btn" data-filter-group="dict" data-filter="cosmeticos">Cosméticos 3D</button>
+        <button class="pill-btn" data-filter-group="dict" data-filter="muebles">Muebles 3D</button>
+        <button class="pill-btn" data-filter-group="dict" data-filter="construccion">Construcción</button>
+        <button class="pill-btn" data-filter-group="dict" data-filter="parcelas">Parcelas</button>
+        <button class="pill-btn" data-filter-group="dict" data-filter="ui">Íconos UI</button>
+        <button class="pill-btn" data-filter-group="dict" data-filter="sistema">Tags / Tops / Regiones</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nombre en juego</th><th>Categoría</th><th>ID exacto</th><th>Comando listo</th></tr></thead>
+          <tbody>
+            <!-- JEFES -->
+            <tr data-filter-item="dict" data-cat="jefes"><td>El Muki (Mayor)</td><td>Jefes</td><td><div class="cmd-box"><code>el_muki</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnboss el_muki</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="jefes"><td>El Tunche (Mayor)</td><td>Jefes</td><td><div class="cmd-box"><code>el_tunche</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnboss el_tunche</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="jefes"><td>Amaru (Mayor)</td><td>Jefes</td><td><div class="cmd-box"><code>amaru</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnboss amaru</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="jefes"><td>Chullachaqui (Mini)</td><td>Jefes</td><td><div class="cmd-box"><code>chullachaqui</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnboss chullachaqui</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="jefes"><td>Supay de Azufre (Mini)</td><td>Jefes</td><td><div class="cmd-box"><code>supay_azufre</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnboss supay_azufre</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="jefes"><td>Centinela del Vacío (Mini)</td><td>Jefes</td><td><div class="cmd-box"><code>centinela_vacio</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnboss centinela_vacio</code><button class="cmd-copy">Copiar</button></div></td></tr>
+
+            <!-- MOBS -->
+            <tr data-filter-item="dict" data-cat="mobs"><td>Minero Congelado</td><td>Mobs</td><td><div class="cmd-box"><code>minero_congelado</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnmob minero_congelado</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="mobs"><td>Gólem de Escarcha</td><td>Mobs</td><td><div class="cmd-box"><code>golem_escarcha</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnmob golem_escarcha</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="mobs"><td>Espectro de Altura</td><td>Mobs</td><td><div class="cmd-box"><code>espectro_altura</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnmob espectro_altura</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="mobs modelos"><td>Esqueleto Chamo</td><td>Mobs</td><td><div class="cmd-box"><code>chamo_skeleton</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnmob chamo_skeleton</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="mobs modelos"><td>Gallinazo</td><td>Mobs</td><td><div class="cmd-box"><code>gallinazo</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnmob gallinazo</code><button class="cmd-copy">Copiar</button></div></td></tr>
+
+            <!-- FAUNA Y ANIMALES -->
+            <tr data-filter-item="dict" data-cat="fauna modelos"><td>Puma Andino</td><td>Fauna</td><td><div class="cmd-box"><code>puma_andino</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnfauna puma_andino</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="fauna modelos"><td>Gallito de las Rocas</td><td>Fauna</td><td><div class="cmd-box"><code>gallito_rocas</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnfauna gallito_rocas</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="fauna modelos"><td>Otorongo</td><td>Fauna</td><td><div class="cmd-box"><code>otorongo</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnfauna otorongo</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="fauna modelos"><td>Delfín Rosado</td><td>Fauna</td><td><div class="cmd-box"><code>delfin_rosado</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnfauna delfin_rosado</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="fauna modelos"><td>Anaconda</td><td>Fauna</td><td><div class="cmd-box"><code>anaconda</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnfauna anaconda</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="fauna modelos"><td>Pingüino de Humboldt</td><td>Fauna</td><td><div class="cmd-box"><code>pinguino_humboldt</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnfauna pinguino_humboldt</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="fauna modelos"><td>Lobo Marino</td><td>Fauna</td><td><div class="cmd-box"><code>lobo_marino</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnfauna lobo_marino</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="fauna modelos"><td>Cuy Común</td><td>Animales</td><td><div class="cmd-box"><code>cuy</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnfauna cuy</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="fauna modelos"><td>Cuy Blanco</td><td>Animales</td><td><div class="cmd-box"><code>cuy_blanco</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnfauna cuy_blanco</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="fauna modelos"><td>Cuy Crema</td><td>Animales</td><td><div class="cmd-box"><code>cuy_crema</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnfauna cuy_crema</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="fauna modelos"><td>Cuy Manchado</td><td>Animales</td><td><div class="cmd-box"><code>cuy_manchado</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnfauna cuy_manchado</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="fauna modelos"><td>Cuy Negro</td><td>Animales</td><td><div class="cmd-box"><code>cuy_negro</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnfauna cuy_negro</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="fauna modelos"><td>Cuy Tricolor</td><td>Animales</td><td><div class="cmd-box"><code>cuy_tricolor</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnfauna cuy_tricolor</code><button class="cmd-copy">Copiar</button></div></td></tr>
+
+            <!-- MODELOS 3D / JEFES / MONTURAS -->
+            <tr data-filter-item="dict" data-cat="modelos jefes"><td>Modelo Amaru</td><td>Jefe / BM</td><td><div class="cmd-box"><code>amaru_boss</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnboss amaru</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="modelos jefes"><td>Modelo Supay</td><td>Jefe / BM</td><td><div class="cmd-box"><code>supay_nether</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnboss supay_azufre</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="modelos jefes"><td>Modelo Centinela Vacío</td><td>Jefe / BM</td><td><div class="cmd-box"><code>void_sentinel</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm spawnboss centinela_vacio</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="modelos fauna"><td>Montura Llama</td><td>Montura</td><td><div class="cmd-box"><code>montura_llama</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/cel monturas</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="modelos fauna"><td>Montura Cóndor</td><td>Montura</td><td><div class="cmd-box"><code>montura_condor</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/cel monturas</code><button class="cmd-copy">Copiar</button></div></td></tr>
+
+            <!-- ARMAS Y HERRAMIENTAS -->
+            <tr data-filter-item="dict" data-cat="armas"><td>Espada de Escarcha</td><td>Armas</td><td><div class="cmd-box"><code>ctm:frost_blade</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:frost_blade 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="armas"><td>Guadaña de Titanio</td><td>Armas</td><td><div class="cmd-box"><code>ctm:titanium_scythe</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:titanium_scythe 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="armas"><td>Bastón de Cobalto</td><td>Armas</td><td><div class="cmd-box"><code>ctm:cobalt_staff</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:cobalt_staff 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="armas"><td>Espada Fuego Andino</td><td>Armas</td><td><div class="cmd-box"><code>ctm:solar_blade</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:solar_blade 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="armas"><td>Pico del Muki</td><td>Armas</td><td><div class="cmd-box"><code>ctm:muki_pickaxe</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:muki_pickaxe 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="armas"><td>Guadaña del Tunche</td><td>Armas</td><td><div class="cmd-box"><code>ctm:tunche_scythe</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:tunche_scythe 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="armas"><td>Hoja Reliquia de Inti</td><td>Armas</td><td><div class="cmd-box"><code>ctm:inti_relic_sword</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:inti_relic_sword 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="armas"><td>Báculo de Amaru</td><td>Armas</td><td><div class="cmd-box"><code>ctm:amaru_staff</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:amaru_staff 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="armas"><td>Fierro (arco Chamo)</td><td>Armas</td><td><div class="cmd-box"><code>ctm:fierro</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:fierro 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+
+            <!-- ARMADURAS -->
+            <tr data-filter-item="dict" data-cat="armaduras"><td>Titanio (4 piezas)</td><td>Armaduras</td><td><div class="cmd-box"><code>ctm:titanium_{helmet,chestplate,leggings,boots}</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:titanium_chestplate 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="armaduras"><td>Cobalto (4 piezas)</td><td>Armaduras</td><td><div class="cmd-box"><code>ctm:cobalt_{helmet,chestplate,leggings,boots}</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:cobalt_chestplate 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="armaduras"><td>Tungsteno (4 piezas)</td><td>Armaduras</td><td><div class="cmd-box"><code>ctm:tungsten_{helmet,chestplate,leggings,boots}</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:tungsten_chestplate 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="armaduras"><td>Iridio (4 piezas)</td><td>Armaduras</td><td><div class="cmd-box"><code>ctm:iridium_{helmet,chestplate,leggings,boots}</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:iridium_chestplate 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+
+            <!-- MINERALES Y BLOQUES -->
+            <tr data-filter-item="dict" data-cat="minerales"><td>Cobalto (ore/raw/ingot/block)</td><td>Minerales</td><td><div class="cmd-box"><code>ctm:cobalt_ingot</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:cobalt_ingot 16</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="minerales"><td>Titanio (ore/raw/ingot/block)</td><td>Minerales</td><td><div class="cmd-box"><code>ctm:titanium_ingot</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:titanium_ingot 16</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="minerales"><td>Tungsteno (ore/raw/ingot/block)</td><td>Minerales</td><td><div class="cmd-box"><code>ctm:tungsten_ingot</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:tungsten_ingot 16</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="minerales"><td>Osmio (ore/raw/ingot/block)</td><td>Minerales</td><td><div class="cmd-box"><code>ctm:osmium_ingot</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:osmium_ingot 16</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="minerales"><td>Iridio (ore/raw/ingot/block)</td><td>Minerales</td><td><div class="cmd-box"><code>ctm:iridium_ingot</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:iridium_ingot 16</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="minerales"><td>Menas crudas</td><td>Minerales</td><td><div class="cmd-box"><code>ctm:raw_{cobalt,titanium,tungsten,osmium,iridium}</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:raw_iridium 8</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="minerales"><td>Bloques de mena</td><td>Minerales</td><td><div class="cmd-box"><code>ctm:{cobalt,titanium,tungsten,osmium,iridium}_ore</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:osmium_ore 8</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="minerales"><td>Bloques de metal</td><td>Minerales</td><td><div class="cmd-box"><code>ctm:{cobalt,titanium,tungsten,osmium,iridium}_block</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:iridium_block 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="minerales consumibles"><td>Corazón Osmio del Muki</td><td>Drop Jefe</td><td><div class="cmd-box"><code>ctm:muki_osmium_heart</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:muki_osmium_heart 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="minerales consumibles"><td>Alma Silbante del Tunche</td><td>Drop Jefe</td><td><div class="cmd-box"><code>ctm:tunche_whistling_soul</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:tunche_whistling_soul 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="minerales consumibles"><td>Escama Solar de Amaru</td><td>Drop Jefe</td><td><div class="cmd-box"><code>ctm:amaru_scale</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:amaru_scale 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="minerales consumibles"><td>Catalizador de Azufre</td><td>Drop Mini</td><td><div class="cmd-box"><code>ctm:sulfur_catalyst</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:sulfur_catalyst 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+
+            <!-- CONSUMIBLES Y ESPECIALES -->
+            <tr data-filter-item="dict" data-cat="consumibles"><td>Mate de Coca</td><td>Consumible</td><td><div class="cmd-box"><code>ctm:mate_de_coca</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:mate_de_coca 4</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="consumibles"><td>Inca Kola</td><td>Consumible</td><td><div class="cmd-box"><code>ctm:inca_kola</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:inca_kola 4</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="consumibles"><td>Ceviche</td><td>Consumible</td><td><div class="cmd-box"><code>ctm:ceviche</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:ceviche 4</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="consumibles"><td>Causa Limeña</td><td>Consumible</td><td><div class="cmd-box"><code>ctm:causa_limena</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:causa_limena 4</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="consumibles"><td>Cuy Crudo / Chactado</td><td>Consumible</td><td><div class="cmd-box"><code>ctm:cuy_crudo</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:cuy_chactado 4</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="consumibles"><td>Celular Chicha</td><td>Especial</td><td><div class="cmd-box"><code>ctm:celular</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:celular 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="consumibles"><td>Guía del Servidor (ítem)</td><td>Especial</td><td><div class="cmd-box"><code>ctm:guia_del_servidor</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:guia_del_servidor 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="consumibles"><td>Pase Minero</td><td>Especial</td><td><div class="cmd-box"><code>ctm:pase_minero</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:pase_minero 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="consumibles"><td>Plantilla Andina</td><td>Especial</td><td><div class="cmd-box"><code>ctm:smithing_template_andino</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:smithing_template_andino 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="consumibles"><td>Amuleto Apu Anti-Boss</td><td>Especial</td><td><div class="cmd-box"><code>ctm:amuleto_anti_boss</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm give ctm:amuleto_anti_boss 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="consumibles"><td>Ganzúa de Choro</td><td>Especial</td><td><div class="cmd-box"><code>ctm:ganzua_choro</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm give ctm:ganzua_choro 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="consumibles"><td>Penicilina</td><td>Especial</td><td><div class="cmd-box"><code>ctm:penicilina</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:penicilina 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="consumibles"><td>Protección Cucardas</td><td>Especial</td><td><div class="cmd-box"><code>ctm:proteccion_cucardas</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:proteccion_cucardas 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+
+            <!-- BOTÁNICA -->
+            <tr data-filter-item="dict" data-cat="botanica"><td>Semilla Botánica</td><td>Botánica</td><td><div class="cmd-box"><code>ctm:weed_seed</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:weed_seed 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="botanica"><td>Cogollo Botánico</td><td>Botánica</td><td><div class="cmd-box"><code>ctm:weed_bud</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:weed_bud 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="botanica"><td>Bloques de cultivo (3)</td><td>Botánica</td><td><div class="cmd-box"><code>ctm:weed_crop_{common,premium,withered}</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:weed_crop_common 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+
+            <!-- COSMÉTICOS 3D -->
+            <tr data-filter-item="dict" data-cat="cosmeticos"><td>Chullo Andino 3D</td><td>Cosmético</td><td><div class="cmd-box"><code>ctm:hat_chullo</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:hat_chullo 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="cosmeticos"><td>Sombrero Cajamarquino</td><td>Cosmético</td><td><div class="cmd-box"><code>ctm:hat_pedro</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:hat_pedro 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="cosmeticos"><td>Lentes Neón Chicha</td><td>Cosmético</td><td><div class="cmd-box"><code>ctm:hat_lentes_chicha</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:hat_lentes_chicha 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="cosmeticos"><td>Máscara Dorada Muki</td><td>Cosmético</td><td><div class="cmd-box"><code>ctm:hat_mascara_muki</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:hat_mascara_muki 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="cosmeticos"><td>Corona Imperial Inti</td><td>Cosmético</td><td><div class="cmd-box"><code>ctm:hat_corona_inti</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:hat_corona_inti 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+
+            <!-- MUEBLES 3D (19) -->
+            <tr data-filter-item="dict" data-cat="muebles"><td>Farol Minero / Colonial</td><td>Muebles</td><td><div class="cmd-box"><code>ctm:miner_lantern</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:poste_colonial 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="muebles"><td>Mesa Chichería</td><td>Muebles</td><td><div class="cmd-box"><code>ctm:chicheria_table</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:chicheria_table 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="muebles"><td>Banca / Silla Algarrobo</td><td>Muebles</td><td><div class="cmd-box"><code>ctm:algarrobo_bench</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:silla_algarrobo 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="muebles"><td>Cabeza Clava</td><td>Muebles</td><td><div class="cmd-box"><code>ctm:cabeza_clava</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:cabeza_clava 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="muebles"><td>Bandera Perú / XL</td><td>Muebles</td><td><div class="cmd-box"><code>ctm:bandera_peru</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:bandera_peru_xl 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="muebles"><td>Jaba / Barril de Chicha</td><td>Muebles</td><td><div class="cmd-box"><code>ctm:jaba_chicha</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:barril_chicha 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="muebles"><td>Cartel Neón Chicha</td><td>Muebles</td><td><div class="cmd-box"><code>ctm:neon_sign_chicha</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:neon_sign_chicha 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="muebles"><td>Retablo Ayacuchano</td><td>Muebles</td><td><div class="cmd-box"><code>ctm:retablo_ayacuchano</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:retablo_ayacuchano 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="muebles"><td>Torito de Pucará</td><td>Muebles</td><td><div class="cmd-box"><code>ctm:torito_pucara</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:torito_pucara 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="muebles"><td>Ekeko de la Abundancia</td><td>Muebles</td><td><div class="cmd-box"><code>ctm:ekeko_abundancia</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:ekeko_abundancia 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="muebles"><td>Tumi Dorado</td><td>Muebles</td><td><div class="cmd-box"><code>ctm:tumi_dorado</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:tumi_dorado 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="muebles"><td>Cajón Peruano</td><td>Muebles</td><td><div class="cmd-box"><code>ctm:cajon_peruano</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:cajon_peruano 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="muebles"><td>Parrilla Anticuchos</td><td>Muebles</td><td><div class="cmd-box"><code>ctm:parrilla_anticuchos</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:parrilla_anticuchos 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="muebles"><td>Vasija Nazca</td><td>Muebles</td><td><div class="cmd-box"><code>ctm:vasija_nazca</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:vasija_nazca 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="muebles"><td>Tapete Aguayo</td><td>Muebles</td><td><div class="cmd-box"><code>ctm:alfombra_aguayo</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:alfombra_aguayo 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+
+            <!-- CONSTRUCCIÓN -->
+            <tr data-filter-item="dict" data-cat="construccion"><td>Piedra Sacsayhuamán</td><td>Construcción</td><td><div class="cmd-box"><code>ctm:sacsayhuaman_stone</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:sacsayhuaman_stone 16</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="construccion"><td>Sillar / Sillar Tallado</td><td>Construcción</td><td><div class="cmd-box"><code>ctm:sillar_block</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:carved_sillar 16</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="construccion"><td>Adobe / Teja Andina</td><td>Construcción</td><td><div class="cmd-box"><code>ctm:adobe_brick</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:andean_roof_tile 16</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="construccion"><td>Madera Algarrobo</td><td>Construcción</td><td><div class="cmd-box"><code>ctm:algarrobo_planks</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:algarrobo_planks 16</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="construccion"><td>Pizarra Puno / Tapiz Aguayo</td><td>Construcción</td><td><div class="cmd-box"><code>ctm:puno_slate</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:aguayo_block 16</code><button class="cmd-copy">Copiar</button></div></td></tr>
+
+            <!-- PARCELAS -->
+            <tr data-filter-item="dict" data-cat="parcelas"><td>Hito de Piedra (10×10 / 11×11 real)</td><td>Parcelas</td><td><div class="cmd-box"><code>ctm:claim_10</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:claim_10 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="parcelas"><td>Apacheta de Cobalto (25×25)</td><td>Parcelas</td><td><div class="cmd-box"><code>ctm:claim_25</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:claim_25 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="parcelas"><td>Monolito de Osmio (50×50 / 51×51 real)</td><td>Parcelas</td><td><div class="cmd-box"><code>ctm:claim_50</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ce item give &lt;nick&gt; ctm:claim_50 1</code><button class="cmd-copy">Copiar</button></div></td></tr>
+
+            <!-- ÍCONOS UI -->
+            <tr data-filter-item="dict" data-cat="ui"><td>Íconos de menús (13)</td><td>UI</td><td><div class="cmd-box"><code>ctm:icon_{boss,close,confirm,cucardas,glosario,jobs,lock,next,parcelas,prev,rangos,subastas,tienda}</code><button class="cmd-copy">ID</button></div></td><td><span style="font-size:12px;color:var(--muted)">Uso interno de GUIs</span></td></tr>
+            <tr data-filter-item="dict" data-cat="ui"><td>Íconos de apps (9)</td><td>UI</td><td><div class="cmd-box"><code>ctm:app_{whasacarft,crepybank,hablape,ubicatepe,cofreender,enderdrive,cuadros,ajustes,botany}</code><button class="cmd-copy">ID</button></div></td><td><span style="font-size:12px;color:var(--muted)">Uso interno del Celular</span></td></tr>
+
+            <!-- TAGS, TOPS Y REGIONES -->
+            <tr data-filter-item="dict" data-cat="sistema"><td>Tops flotantes (3)</td><td>Tops</td><td><div class="cmd-box"><code>soles | jefes | jobs</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/ctm settop soles</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="sistema"><td>Regiones críticas WG (3)</td><td>WorldGuard</td><td><div class="cmd-box"><code>ctm_spawn_overworld | ctm_rinconada_camp | ctm_las_cucardas</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/rg info ctm_rinconada_camp</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="sistema"><td>Tags de Jefes</td><td>Entidad</td><td><div class="cmd-box"><code>ctm_major_boss | ctm_mini_boss | ctm_boss_&lt;id&gt;</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/minecraft:kill @e[tag=ctm_major_boss]</code><button class="cmd-copy">Copiar</button></div></td></tr>
+            <tr data-filter-item="dict" data-cat="sistema"><td>Tags de Mobs Rinconada</td><td>Entidad</td><td><div class="cmd-box"><code>ctm_rinconada_mob | ctm_mob_{minero,golem,espectro} | ctm_gran_recompensa | ctm_gran_recompensa_refuerzo</code><button class="cmd-copy">ID</button></div></td><td><div class="cmd-box"><code>/minecraft:kill @e[tag=ctm_rinconada_mob,distance=..30]</code><button class="cmd-copy">Copiar</button></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="view-footer-nav">
+        <button class="btn btn-ghost" data-view="mundo">← Mundo y Mantenimiento</button>
+        <button class="btn btn-primary" data-view="reglas">Volver al Inicio ↺</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-modal">
+      <div class="lightbox-head">
+        <div id="lightboxCap" class="lb-caption"></div>
+        <button id="lightboxClose" class="lb-close">Cerrar ✕</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" src="" alt="Vista ampliada">
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/guide.js?v=3"></script>
+</body>
+</html>

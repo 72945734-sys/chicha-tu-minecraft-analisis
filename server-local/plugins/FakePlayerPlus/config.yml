@@ -1,0 +1,178 @@
+# 插件限制设置
+# Plugin limit settings
+limit:
+  # 全服创建数量上限
+  # Maximum number of spawns allowed across the entire server
+  server-spawn: 999
+  # 玩家创建数量上限 (需要权限: fakeplayer.spawn)
+  # Maximum number of spawns per player (Requires permission: fakeplayer.spawn)
+  player-spawn: 3
+  # 自定义创建数量权限 (需要手动设置玩家/权限组权限: fakeplayer.spawn.limit.<权限名>)
+  # Custom spawn limit permissions (Requires manual setup of player/group permission: fakeplayer.spawn.limit.<permission_name>)
+  custom-spawn:
+    vip: 10
+  # 玩家IP创建数量上限
+  # Maximum number of spawns per player IP
+  ip-spawn: 3
+  # 根据服务器TPS动态调整玩家创建数量上限
+  # Dynamically adjust player spawn limits based on server TPS
+  tps-adaptive:
+    # 是否启用此功能
+    # Whether to enable this feature
+    enabled: true
+    # 检测间隔 (单位:秒)
+    # Detection interval (in seconds)
+    interval: 120
+    # 检测阈值 (检测TPS低于此值时，将逐步降低假人上限，高于此值则恢复)
+    # Detection threshold (When TPS drops below this value, the fake player limit will be gradually reduced; when above, it will recover)
+    threshold: 17.0
+    # 最低假人上限
+    # Minimum allowed fake player limit
+    min-count: 1
+# 假人名称功能
+# FakePlayer naming settings
+name:
+  # 假人名称允许的字符(正则表达式)
+  # Allowed characters for fake player names (Regular Expression)
+  spawn-pattern: ^[a-zA-Z0-9_]+$
+  # 按序号生成假人名称时的前缀
+  # Prefix used when generating fake player names sequentially
+  sequence-name-prefix: ''
+# 假人皮肤功能
+# FakePlayer skin settings
+skin:
+  # 如果假人未被/fp skin设置过皮肤则使用此皮肤
+  # NONE: 不设置皮肤 SPAWNER：跟随生成者 player1:固定为一个皮肤  player1,player2:从数组中随机设置
+  # Default skin if not set via '/fp skin'.
+  # NONE: None. SPAWNER: Follow spawner's skin. player1: Fixed skin. player1,player2: Random selection from array.
+  default: SPAWNER
+# 假人默认设置
+# FakePlayer default settings
+default-settings:
+  # 是否开启实体碰撞
+  # 提示：本插件不会覆盖其他插件的碰撞行为。如果你安装了其他基于计分板的插件，需要你在对应插件手动关闭碰撞。比如 TAB 插件就需要设置：scoreboard-teams.enable-collision: false
+  # Whether to enable entity collision
+  # Tips: This plugin does not override collision behaviors from other plugins. If you have other scoreboard-based plugins installed, you need to manually disable collision in those plugins. For example, in the TAB plugin, you need to set: scoreboard-teams.enable-collision: false
+  # 是否开启实体碰撞
+  # Whether to enable entity collision
+  collidable: true
+  # 是否开启拾取物品
+  # Whether to enable picking up items
+  pickupItems: false
+  # 是否开启无敌状态
+  # Whether to enable invulnerability status
+  invulnerable: true
+  # 是否开启无限饱食度
+  # Whether to enable infinite food level
+  infiniteFoodLevel: true
+  # 是否开启自动补货
+  # Whether to enable auto-replenish
+  autoReplenish: true
+  # 是否开启自动钓鱼
+  # Whether to enable auto-fishing
+  autoFish: false
+  # 假人渲染距离
+  # Simulation Distance
+  simulationDistance: 5
+  # 是否开启经验吸收无冷却
+  # Whether to disable the XP pickup cooldown
+  xpNoCooldown: true
+  # 是否开启自动切换工具
+  # Whether to automatically equip the best tool
+  autoEquipTool: false
+  # 死亡不掉落
+  # Keep inventory
+  keepInventory: true
+  # =======================================================
+  # 下列设置默认不包含在[fakeplayer.basic]权限中, 允许玩家修改需给予权限[fakeplayer.settings.变量名]
+  # These settings are not included in the [fakeplayer.basic] permission by default. Players must be granted the fakeplayer.settings.<settingName> permission to modify them.
+  # =======================================================
+  # 交互时动作
+  # Action to perform when interacted with
+  # NONE, OPEN_INVENTORY, OPEN_ENDER_CHEST, OPEN_SETTINGS_UI
+  interactedAction: OPEN_INVENTORY
+  # 蹲下交互时动作
+  # Action to perform when interacted with while sneaking
+  # NONE, OPEN_INVENTORY, OPEN_ENDER_CHEST, OPEN_SETTINGS_UI
+  shiftInteractedAction: OPEN_ENDER_CHEST
+  # 死亡时动作
+  # Action on fake player death
+  # NONE, QUIT, RESPAWN, RESPAWN_BACK
+  deathAction: RESPAWN_BACK
+  # 驻留模式
+  # How the fake player remains present
+  # ALWAYS, FOLLOW_SPAWNER, FOLLOW_SPAWNER_QUIT
+  keepingMode: ALWAYS
+# 强制覆盖假人的设置，如果你希望服务器假人统一应用某个选项并不可修改，可以在这里设置
+# Force override fake player settings. If you want all fake players on the server to use a specific setting and prevent it from being modified, configure it here.
+override-settings:
+  deathAction: QUIT
+# 假人生命周期指令绑定
+# (无前缀)假人自身执行 变量 {uuid} {name} {spawner_uuid} {spawner_name}
+# [CONSOLE]控制台执行 变量同上
+# [SPAWNER]创建者执行 变量同上
+# [OWNERS]全部所有者都会执行 额外变量 {owner_uuid} {owner_name}
+# FakePlayer lifecycle command binding
+# (No prefix) Executed by FakePlayer itself, placeholders: {uuid} {name} {spawner_uuid} {spawner_name}
+# [CONSOLE] Executed by console, placeholders same as above
+# [SPAWNER] Executed by spawner, placeholders same as above
+# [OWNERS] Executed by all owners, extra placeholders: {owner_uuid} {owner_name}
+lifecycle-commands:
+  # 假人刚被初始化 (尚未建立网络连接) 
+  # 此时无法通过假人自身执行(必须带前缀)
+  # FakePlayer just initialized (network connection not established yet)
+  # Cannot be executed by FakePlayer itself at this stage (prefix required)
+  preparing:
+  - '[CONSOLE] /lp user {uuid} parent set bot'
+  # 假人已建立网络连接并注册到了假人列表 (尚未进入世界) 此阶段可以添加/register和/login方法进行认证
+  # FakePlayer connected and registered to the player list (not in world yet), At this stage, /register and /login commands can be added for authentication.
+  # e.g: /register sjkJFln1il sjkJFln1il , /login sjkJFln1il
+  connected:
+  - ''
+  # 假人已进入世界
+  # FakePlayer spawned into the world
+  spawned:
+  - /tell {spawner_name} Hello, I am here !
+  # 假人触发退出事件 (仍在世界中)
+  # FakePlayer triggered quit event (still in world)
+  quit:
+  - /tell {spawner_name} Goodbye, I am leaving now!
+  # 假人完全退出
+  # 此时无法通过假人自身执行(必须带前缀)
+  # FakePlayer completely disconnected
+  # Cannot be executed by FakePlayer itself at this stage (prefix required)
+  post-quit:
+  - '[CONSOLE] /tell {spawner_name} The FakePlayer {name} you created has been removed'
+# 其他杂项设置
+# Misc settings
+msic:
+  # 假人背包查看器
+  # ADVANCED:高级(装备栏+副手+快捷栏切换)
+  # VANILLA:原版(不支持查看装备栏)
+  # OPENINV:需单独安装(装备栏+副手+合成) https://github.com/Jikoo/OpenInv/releases
+  # Fake player inventory viewer
+  # VANILLA: Vanilla (Does not support viewing equipment/armor slots)
+  # ADVANCED: Advanced 6x9 layout (Equipment slots + hotbar selector)
+  # OPENINV: Requires separate installation: https://github.com/Jikoo/OpenInv/releases
+  invsee-type: ADVANCED
+  # 防止假人被其他插件踢掉, 这个选项用来兼容一些插件因为某些问题而踢掉假人
+  # NEVER:不进行任何处理 SPAWNING:创建时防止被踢出
+  # Prevent some plugins kick our fake players, enabling this option may resolve some compatibility issues with login plugins.
+  # NEVER / SPAWNING
+  prevent-kicking: SPAWNING
+  # 假人ping初始值
+  # 可以设置固定值 或者用20,50表示在20-50范围内的随机值
+  # Initial ping value for fake players
+  # Can be a fixed value or '20,50' for a random value between 20-50
+  ping-init: 20,50
+  # 模拟真实ping抖动
+  # Simulate realistic ping jitter
+  ping-jitter: true
+  # ping值抖动间隔 (单位:秒)
+  # Ping jitter interval (in seconds)
+  ping-jitter-interval: 3
+  # 自动注册与登录(使用随机密码) 目前只支持AuthMe系列插件，其他系列登录插件请使用lifecycle-commands.connected添加/login和/register的方式进行验证
+  # Automatically register and login (using a random password). Currently only supports AuthMe-based plugins. For other login plugins, use lifecycle-commands.connected to add /register and /login commands for authentication.
+  auto-auth: true
+bstats: true
+update-checker: true

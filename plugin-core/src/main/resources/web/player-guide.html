@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía Interactiva — Chicha tu Minecraft</title>
+  <link rel="stylesheet" href="/assets/guide.css?v=3">
+</head>
+<body>
+  <header class="topbar">
+    <button id="btnMenu" class="menu-toggle" aria-label="Menú">☰</button>
+    <div class="brand" data-view="inicio">
+      <span class="brand-badge">Jugadores</span>
+      <span class="brand-text">Chicha tu Minecraft · Guía Interactiva</span>
+    </div>
+    <div class="search-wrap">
+      <input id="searchInput" class="search-input" type="search" placeholder="Buscar en toda la guía: muki, cuy, forja, iridium, cel...">
+      <span id="searchCount" class="search-count"></span>
+      <div id="searchDropdown" class="search-dropdown"></div>
+    </div>
+  </header>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="nav-group-label">Explorar por Mecánica</div>
+    <a href="#/inicio" data-view="inicio"><img class="nav-icon" src="/assets/items/guia_del_servidor.png" alt="">Inicio y Ruta Novato</a>
+    <a href="#/celular" data-view="celular"><img class="nav-icon" src="/assets/ui/app_ajustes.png" alt="">Celular Chicha (/cel)</a>
+    <a href="#/menus" data-view="menus"><img class="nav-icon" src="/assets/ui/icon_glosario.png" alt="">Galería de Menús (16)</a>
+    <div class="nav-group-label">Aventura y Combate</div>
+    <a href="#/bestiario" data-view="bestiario"><img class="nav-icon" src="/assets/ui/icon_boss.png" alt="">Jefes y Mobs Custom</a>
+    <a href="#/fauna" data-view="fauna"><img class="nav-icon" src="/assets/items/cuy_chactado.png" alt="">Fauna Peruana y Monturas</a>
+    <a href="#/rinconada" data-view="rinconada"><img class="nav-icon" src="/assets/items/pase_minero.png" alt="">La Rinconada y Minerales</a>
+    <a href="#/equipamiento" data-view="equipamiento"><img class="nav-icon" src="/assets/items/solar_blade.png" alt="">Armas, Armaduras y Comida</a>
+    <a href="#/forja" data-view="forja"><img class="nav-icon" src="/assets/items/smithing_template_andino.png" alt="">Forja RPG y Reforja</a>
+    <a href="#/botanica" data-view="botanica"><img class="nav-icon" src="/assets/ui/app_botany.png" alt="">Botánica y Genética</a>
+    <div class="nav-group-label">Economía y Progreso</div>
+    <a href="#/economia" data-view="economia"><img class="nav-icon" src="/assets/ui/icon_tienda.png" alt="">Economía, Jobs y Mercado</a>
+    <a href="#/progresion" data-view="progresion"><img class="nav-icon" src="/assets/ui/icon_rangos.png" alt="">Rangos, Parcelas y Extras</a>
+    <a href="#/comandos" data-view="comandos"><img class="nav-icon" src="/assets/ui/icon_jobs.png" alt="">Comandos de Jugador</a>
+    <div class="sidebar-meta">
+      <strong>Paper 26.3 · Vanilla+</strong><br>
+      Hora oficial: <code>America/Lima</code> (PET)<br>
+      Acceso rápido in-game: <code>/guia</code> o desde tu Celular (<code>/cel</code>).<br><br>
+      <span class="badge badge-wip">⚠ En progreso</span> marca funciones pendientes o diferencias reales en el código.
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- ==================== 1. INICIO ==================== -->
+    <section id="view-inicio" class="view-panel active">
+      <div class="hero">
+        <h1>Bienvenido a Chicha tu Minecraft</h1>
+        <p>
+          Guía interactiva separada por <strong>aplicación y mecánica</strong> para que encuentres todo al instante:
+          usa el <strong>buscador global</strong> arriba, navega con el menú izquierdo o haz clic en cualquier etapa de tu progresión.
+        </p>
+        <div class="kpi-row">
+          <div class="kpi"><div class="kpi-val">S/ Soles</div><div class="kpi-lbl">Moneda oficial (Vault)</div></div>
+          <div class="kpi"><div class="kpi-val">06:00 AM</div><div class="kpi-lbl">Reset diario PET (Rinconada)</div></div>
+          <div class="kpi"><div class="kpi-val">6 + 2</div><div class="kpi-lbl">Trabajos legales + clandestinos</div></div>
+          <div class="kpi"><div class="kpi-val">30.0 HP</div><div class="kpi-lbl">Techo global de vida (15♥)</div></div>
+        </div>
+      </div>
+
+      <h3 class="section-sub">🧭 Ruta recomendada si recién entras (5 pasos)</h3>
+      <div class="roadmap-grid">
+        <div class="roadmap-step" data-view="inicio">
+          <div class="step-num">1</div>
+          <h4>Regístrate y protege tu cuenta</h4>
+          <p>Al entrar usa <code>/register &lt;clave&gt; &lt;clave&gt;</code> (o <code>/login</code>). Tienes <strong>4h de protección</strong> contra spawn natural de jefes.</p>
+        </div>
+        <div class="roadmap-step" data-view="celular">
+          <div class="step-num">2</div>
+          <h4>Abre tu Celular Chicha</h4>
+          <p>Recibes <code>ctm:celular</code> gratis. Clic derecho o <code>/cel</code> para abrir las 17 apps, Crepy Bank, GPS y esta misma guía.</p>
+        </div>
+        <div class="roadmap-step" data-view="economia">
+          <div class="step-num">3</div>
+          <h4>Elige tu 1.er trabajo gratis</h4>
+          <p>Abre <code>/jobs</code>: tu primer trabajo base (Minero, Leñador, Cazador, Agricultor o Pescador) cuesta <strong>0 S/</strong>.</p>
+        </div>
+        <div class="roadmap-step" data-view="rinconada">
+          <div class="step-num">4</div>
+          <h4>Explora La Rinconada</h4>
+          <p>Con tu <strong>Pase Minero (800 S/)</strong> entra a minar Titanio, Tungsteno, Osmio e Iridio. Lleva <strong>Mate de Coca</strong>.</p>
+        </div>
+        <div class="roadmap-step" data-view="forja">
+          <div class="step-num">5</div>
+          <h4>Forja equipo y caza Jefes</h4>
+          <p>Sube 2 oficios a Nv.3, desbloquea <strong>Herrero</strong>, forja armas 3D en <code>/forja</code> y derrota a Muki, Tunche y Amaru.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px">
+        <div class="card">
+          <h4>Primer ingreso y AuthMe</h4>
+          <div class="cmd-box"><code>/register &lt;clave&gt; &lt;clave&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/login &lt;clave&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:0">Servidor No-Premium con whitelist por nick. Al completar tu primer login te aparece el enlace a esta guía.</p>
+        </div>
+        <div class="card">
+          <h4>Reglas clave que debes conocer</h4>
+          <ul class="compact-list" style="font-size:13px">
+            <li><strong>Reclamos seguros:</strong> loot de jefes, ventas expiradas e ítems sin espacio llegan a <code>/recompensas</code>.</li>
+            <li><strong>Acceso permanente:</strong> escribe <code>/guia</code>, entra desde <code>/cel</code> (slot Guía) o menú <strong>ESC → Enlaces del servidor</strong>.</li>
+            <li><strong>Protección 4h:</strong> bloquea spawns naturales de jefes cerca de ti (64–128m). <span class="badge badge-wip">⚠ Nota</span> No bloquea robos de Choro actualmente.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="section-sub">Explorar por aplicación o mecánica</h3>
+      <div class="hub-grid">
+        <button class="hub-card" data-view="celular"><div class="hub-card-top"><img class="hub-icon" src="/assets/ui/app_ajustes.png" alt=""><h4>Celular Chicha (/cel)</h4></div><p>Simulador clicable con los 23 botones y temas en vivo.</p></button>
+        <button class="hub-card" data-view="menus"><div class="hub-card-top"><img class="hub-icon" src="/assets/ui/icon_glosario.png" alt=""><h4>Galería de Menús</h4></div><p>Las 16 interfaces reales completas con todos sus íconos.</p></button>
+        <button class="hub-card" data-view="bestiario"><div class="hub-card-top"><img class="hub-icon" src="/assets/ui/icon_boss.png" alt=""><h4>Jefes y Mobs Custom</h4></div><p>HP, daño, fases, loot y calculadora por jugadores.</p></button>
+        <button class="hub-card" data-view="fauna"><div class="hub-card-top"><img class="hub-icon" src="/assets/items/cuy_chactado.png" alt=""><h4>Fauna y Monturas</h4></div><p>7 animales peruanos, biomas, drops, Llama y Cóndor.</p></button>
+        <button class="hub-card" data-view="rinconada"><div class="hub-card-top"><img class="hub-icon" src="/assets/items/pase_minero.png" alt=""><h4>La Rinconada y Menas</h4></div><p>Pase Minero, Soroche y diagrama de alturas Y.</p></button>
+        <button class="hub-card" data-view="equipamiento"><div class="hub-card-top"><img class="hub-icon" src="/assets/items/solar_blade.png" alt=""><h4>Armas y Armaduras</h4></div><p>8 armas 3D, 4 sets, maná y consumibles peruanos.</p></button>
+        <button class="hub-card" data-view="forja"><div class="hub-card-top"><img class="hub-icon" src="/assets/items/smithing_template_andino.png" alt=""><h4>Forja RPG y Reforja</h4></div><p>Calculadora de rarezas Nv.1–10 y 14 efectos.</p></button>
+        <button class="hub-card" data-view="botanica"><div class="hub-card-top"><img class="hub-icon" src="/assets/ui/app_botany.png" alt=""><h4>Botánica y Genética</h4></div><p>Cultivo, cirugía, cruce y 18 efectos de viaje/bajón.</p></button>
+        <button class="hub-card" data-view="economia"><div class="hub-card-top"><img class="hub-icon" src="/assets/ui/icon_tienda.png" alt=""><h4>Economía y Jobs</h4></div><p>Tope diario, 6 oficios, Choro/Asesino y Mercado P2P.</p></button>
+        <button class="hub-card" data-view="progresion"><div class="hub-card-top"><img class="hub-icon" src="/assets/ui/icon_rangos.png" alt=""><h4>Rangos, Parcelas y Azar</h4></div><p>Andina/Virreinal, Tumbas, Tinka, Ruleta, Cucardas y Cuadros.</p></button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. CELULAR CHICHA INTERACTIVO ==================== -->
+    <section id="view-celular" class="view-panel">
+      <div class="view-header">
+        <div>
+          <h1>📱 Celular Chicha Interactivo (<code>/cel</code>)</h1>
+          <p>Haz clic en cualquier botón dentro de la pantalla del celular para ver exactamente qué hace, sus tarifas y controles.</p>
+        </div>
+      </div>
+
+      <div class="phone-sim-layout">
+        <div class="phone-sim-col">
+          <div class="theme-switcher">
+            <button class="pill-btn active" data-phone-theme="/assets/gui/gui_cel_preview_full.png">Andino</button>
+            <button class="pill-btn" data-phone-theme="/assets/gui/gui_cel_home_chicha.png">Chicha Neón</button>
+            <button class="pill-btn" data-phone-theme="/assets/gui/gui_cel_home_oscuro.png">Oscuro</button>
+            <button class="pill-btn" data-phone-theme="/assets/gui/gui_cel_narrow_oscuro.png" data-narrow="1">Angosto (5 cols)</button>
+          </div>
+          <div id="phoneSimStage" class="phone-sim-stage">
+            <img id="phoneSimImg" src="/assets/gui/gui_cel_preview_full.png" alt="Simulador Celular Chicha">
+          </div>
+          <div style="font-size:12px;color:var(--muted)">Pasa el mouse sobre cualquier ícono para ver su tooltip y haz clic para inspeccionarlo.</div>
+        </div>
+
+        <div class="phone-detail-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <h3 id="phoneAppTitle">Perfil &amp; Rango</h3>
+            <span id="phoneAppSlot" class="badge badge-note">Slot 2</span>
+          </div>
+          <p id="phoneAppDesc" style="color:#cbd5e1;margin:8px 0 12px">Selecciona un botón en la pantalla del celular.</p>
+          <div class="stat-pills" style="flex-direction:column;align-items:stretch;gap:6px">
+            <div class="stat-pill"><b>Clic Izquierdo:</b> <span id="phoneAppLeft">—</span></div>
+            <div class="stat-pill"><b>Clic Derecho:</b> <span id="phoneAppRight">—</span></div>
+          </div>
+          <div id="phoneLinkedPreview" class="phone-linked-preview" style="display:none">
+            <img id="phoneLinkedImg" src="/assets/gui/gui_rangos.png" alt="Vista previa del menú">
+            <small id="phoneLinkedLabel">Vista previa · clic para ampliar</small>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+            <button id="phoneAppJump" class="btn btn-primary" data-view="inicio">Ir a la guía de esta app →</button>
+          </div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:14px 0">
+          <div class="cmd-box"><code>/fondo &lt;oscuro|jenny|andino|chicha|nether&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <div class="cmd-box"><code>/cel modo &lt;angosto|ancho&gt;</code><button class="cmd-copy">Copiar</button></div>
+          <p style="font-size:12px;color:var(--muted);margin:8px 0 0">Por defecto abre en modo <strong>angosto</strong> (5 columnas) y tema <strong>oscuro</strong>. La guía de staff <strong>no</strong> aparece en el celular.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-warn" style="margin-top:18px">
+        <span class="badge badge-wip">⚠ Textos in-game antiguos</span>
+        La Wiki interna del celular aún dice "8 capítulos", "15 apps + Ajustes", menciona un job inexistente ("Excavador"), mínimo de Ruleta S/ 500 y protección de 4h contra Choro. Esta web contiene los datos <strong>reales</strong> del código vivo.
+      </div>
+
+      <div class="view-footer-nav">
+        <button class="btn btn-ghost" data-view="inicio">← Inicio</button>
+        <button class="btn btn-primary" data-view="menus">Galería de Menús →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. GALERÍA DE MENÚS ==================== -->
+    <section id="view-menus" class="view-panel">
+      <div class="view-header">
+        <div>
+          <h1>🖼 Galería Completa de Menús e Interfaces (16)</h1>
+          <p>Todos los menús reales poblados con sus íconos y posiciones exactas. Haz clic en cualquiera para ampliar.</p>
+        </div>
+      </div>
+
+      <div class="filter-pills">
+        <button class="pill-btn active" data-filter-group="menus" data-filter="all">Todos (16)</button>
+        <button class="pill-btn" data-filter-group="menus" data-filter="cel">Celular (5)</button>
+        <button class="pill-btn" data-filter-group="menus" data-filter="eco">Economía y Progreso (5)</button>
+        <button class="pill-btn" data-filter-group="menus" data-filter="world">Mundo, Jefes y NPCs (6)</button>
+      </div>
+
+      <div class="gui-gallery">
+        <div class="gui-card" data-filter-item="menus" data-cat="cel"><img src="/assets/gui/gui_cel_home_andino.png" data-lightbox="Celular Chicha · Tema Andino (23 botones reales)" alt="Celular Andino"><div class="gui-cap"><strong>Celular · Andino</strong>Vista ancha con las 17 apps + topbar + dock.</div></div>
+        <div class="gui-card" data-filter-item="menus" data-cat="cel"><img src="/assets/gui/gui_cel_home_chicha.png" data-lightbox="Celular Chicha · Tema Chicha Neón Lima" alt="Celular Chicha"><div class="gui-cap"><strong>Celular · Chicha Neón</strong>Actívalo con <code>/fondo chicha</code>.</div></div>
+        <div class="gui-card" data-filter-item="menus" data-cat="cel"><img src="/assets/gui/gui_cel_home_oscuro.png" data-lightbox="Celular Chicha · Tema Oscuro Pixel-Art (por defecto)" alt="Celular Oscuro"><div class="gui-cap"><strong>Celular · Oscuro</strong>Tema por defecto del servidor.</div></div>
+        <div class="gui-card" data-filter-item="menus" data-cat="cel"><img src="/assets/gui/gui_cel_narrow_oscuro.png" data-lightbox="Celular Chicha · Modo Angosto (5 columnas enmascaradas)" alt="Celular Angosto"><div class="gui-cap"><strong>Celular · Angosto</strong>5 columnas limpias (<code>/cel modo angosto</code>).</div></div>
+        <div class="gui-card" data-filter-item="menus" data-cat="cel"><img src="/assets/gui/gui_cel_app.png" data-lightbox="Sub-App del Celular (Mercado, Botánica, Contactos, Bank)" alt="Sub-Apps"><div class="gui-cap"><strong>Sub-Apps</strong>Base de Mercado, Botánica, Bank y Wiki.</div></div>
+        <div class="gui-card" data-filter-item="menus" data-cat="eco"><img src="/assets/gui/gui_jobs.png" data-lightbox="Trabajos y Chamba (/jobs) — 6 oficios en 3 columnas exactas" alt="Menú Jobs"><div class="gui-cap"><strong>/jobs · Trabajos</strong>6 oficios legales + acceso clandestinos (slot 8).</div></div>
+        <div class="gui-card" data-filter-item="menus" data-cat="eco"><img src="/assets/gui/gui_tienda.png" data-lightbox="Tienda Oficial (/tienda y /vender)" alt="Menú Tienda"><div class="gui-cap"><strong>/tienda · /vender</strong>Pestañas Decorativos, Construcción y Venta.</div></div>
+        <div class="gui-card" data-filter-item="menus" data-cat="eco"><img src="/assets/gui/gui_rangos.png" data-lightbox="Rangos Nobiliarios (/rangos) — Flechas N1 a N5 exactas" alt="Menú Rangos"><div class="gui-cap"><strong>/rangos · Nobiliarios</strong>Progresión N1–N5 y cambio Andina/Virreinal.</div></div>
+        <div class="gui-card" data-filter-item="menus" data-cat="eco"><img src="/assets/gui/gui_parcelas.png" data-lightbox="Parcelas y Clanes (/parcelas)" alt="Menú Parcelas"><div class="gui-cap"><strong>/parcelas · Clanes</strong>Bloques 10×10, 25×25 y 50×50.</div></div>
+        <div class="gui-card" data-filter-item="menus" data-cat="eco"><img src="/assets/gui/gui_confirm.png" data-lightbox="Modal de Confirmación (compras ≥ 15,000 S/)" alt="Confirmación"><div class="gui-cap"><strong>Confirmación</strong>Evita compras accidentales grandes.</div></div>
+        <div class="gui-card" data-filter-item="menus" data-cat="world"><img src="/assets/gui/gui_bosses.png" data-lightbox="Radar de Jefes y La Rinconada (/boss)" alt="Menú Bosses"><div class="gui-cap"><strong>/boss · Radar Jefes</strong>Muki, Tunche, Amaru, reset 6 AM y Pase.</div></div>
+        <div class="gui-card" data-filter-item="menus" data-cat="world"><img src="/assets/gui/gui_recompensas.png" data-lightbox="Cofre Virtual de Recompensas (/recompensas)" alt="Menú Recompensas"><div class="gui-cap"><strong>/recompensas</strong>Botín instanciado seguro de jefes y mercado.</div></div>
+        <div class="gui-card" data-filter-item="menus" data-cat="world"><img src="/assets/gui/gui_jacinta.png" data-lightbox="La Paisana Jacinta (Cúpula Blanca, La Rinconada)" alt="Menú Jacinta"><div class="gui-cap"><strong>Paisana Jacinta</strong>Consumibles peruanos y salida al Spawn.</div></div>
+        <div class="gui-card" data-filter-item="menus" data-cat="world"><img src="/assets/gui/gui_cucardas.png" data-lightbox="Las Cucardas (NPCs ctm_cucarda_*)" alt="Menú Cucardas"><div class="gui-cap"><strong>Las Cucardas</strong>Servicio 1,000 S/ con info y riesgos.</div></div>
+        <div class="gui-card" data-filter-item="menus" data-cat="world"><img src="/assets/gui/gui_glosario.png" data-lightbox="Glosario Interactivo (/glosario — Pedro Castillo)" alt="Menú Glosario"><div class="gui-cap"><strong>/glosario</strong>Guía clásica por pestañas temáticas.</div></div>
+        <div class="gui-card" data-filter-item="menus" data-cat="world"><img src="/assets/gui/gui_menu_central.png" data-lightbox="Menú Central clásico (respaldo 27 slots)" alt="Menú Central"><div class="gui-cap"><strong>Menú Central</strong>Respaldo clásico de 27 slots.</div></div>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:12px"><span class="badge badge-note">ℹ Nota</span> <code>/forja</code> y <code>/ruleta</code> utilizan inventarios vanilla con paneles oscuros sin fondo PNG custom.</p>
+
+      <div class="view-footer-nav">
+        <button class="btn btn-ghost" data-view="celular">← Celular Chicha</button>
+        <button class="btn btn-primary" data-view="bestiario">Jefes y Mobs →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 4. BESTIARIO ==================== -->
+    <section id="view-bestiario" class="view-panel">
+      <div class="view-header">
+        <div>
+          <h1>⚔ Jefes Mayores, Mini-Jefes y Mobs Custom</h1>
+          <p>Vida, daño, ubicación exacta, habilidades, cooldowns y botín real verificado en el código.</p>
+        </div>
+      </div>
+
+      <div class="calc-box">
+        <h4>🧮 Calculadora de Escalado de Vida de Jefes</h4>
+        <div class="calc-controls">
+          <label>Jefe:
+            <select id="calcBossType">
+              <option value="450">El Muki (450 HP base)</option>
+              <option value="550">El Tunche (550 HP base)</option>
+              <option value="750">Amaru (750 HP base)</option>
+              <option value="160">Chullachaqui (160 HP base)</option>
+              <option value="240">Supay de Azufre (240 HP base)</option>
+              <option value="320">Centinela del Vacío (320 HP base)</option>
+            </select>
+          </label>
+          <label>Jugadores en 64m:
+            <input id="calcBossPlayers" type="range" min="1" max="10" value="3">
+            <strong id="calcBossPlayersOut" style="color:var(--gold)">3 jugadores</strong>
+          </label>
+        </div>
+        <div class="calc-results">
+          <div class="calc-stat"><div class="val" id="calcBossMult">×1.25</div><div class="lbl">Multiplicador (+25% desde el 3.º)</div></div>
+          <div class="calc-stat"><div class="val" id="calcBossHp">563 HP</div><div class="lbl">Vida final del jefe</div></div>
+          <div class="calc-stat"><div class="val" id="calcBossLootMin">46 daño</div><div class="lbl">Mínimo para botín (8%)</div></div>
+          <div class="calc-stat"><div class="val" id="calcBossCoreMin">57 daño</div><div class="lbl">Mínimo para núcleo (+Top 2)</div></div>
+        </div>
+      </div>
+
+      <div class="filter-pills">
+        <button class="pill-btn active" data-filter-group="mobs" data-filter="all">Todos</button>
+        <button class="pill-btn" data-filter-group="mobs" data-filter="major">Jefes Mayores (3)</button>
+        <button class="pill-btn" data-filter-group="mobs" data-filter="mini">Mini-Jefes (3)</button>
+        <button class="pill-btn" data-filter-group="mobs" data-filter="rinc">La Rinconada (4)</button>
+        <button class="pill-btn" data-filter-group="mobs" data-filter="exp">Expansión (3)</button>
+      </div>
+
+      <div class="grid-3">
+        <div class="card" data-filter-item="mobs" data-cat="major">
+          <div class="boss-title-row"><h4>El Muki, Señor de las Vetas</h4><span class="badge badge-gold">Mayor · 3h</span></div>
+          <div class="boss-bars">
+            <div class="boss-bar-row"><span>HP</span><div class="boss-bar-track"><div class="boss-bar-fill boss-bar-hp" style="width:60%"></div></div><b>450</b></div>
+            <div class="boss-bar-row"><span>Daño</span><div class="boss-bar-track"><div class="boss-bar-fill boss-bar-dmg" style="width:75%"></div></div><b>9.0</b></div>
+          </div>
+          <div class="stat-pills"><span class="stat-pill"><b>Vel:</b> 0.28</span><span class="stat-pill"><b>KB Res:</b> 80%</span></div>
+          <p><strong>Spawn:</strong> <code>La Rinconada</code> fuera de Cúpula, <strong>Y &lt; 30</strong> (0.3%).</p>
+          <ul class="compact-list" style="font-size:12.6px">
+            <li><strong>Fase 2 (≤50% HP):</strong> invoca 3× Minero Corrupto (24 HP).</li>
+            <li><strong>Estalactitas (≤50%, CD 12s):</strong> 5 marcas, 10.0 dmg.</li>
+            <li><strong>Slam (CD 7s):</strong> anillo 6.5m, 9.0 dmg (-20% Pesada 4p).</li>
+            <li><strong>Linterna (CD 14s):</strong> Ceguera I + Lentitud I (8m).</li>
+          </ul>
+          <p style="font-size:12.3px;margin-bottom:0"><strong>Loot:</strong> 2,000–3,000 S/ · 1–2 Osmio (100%) · Corazón Muki (100% núcleo) · Iridio (35%) · Plantilla (15% núcleo).</p>
+        </div>
+
+        <div class="card" data-filter-item="mobs" data-cat="major">
+          <div class="boss-title-row"><h4>El Tunche</h4><span class="badge badge-gold">Mayor · 3h</span></div>
+          <div class="boss-bars">
+            <div class="boss-bar-row"><span>HP</span><div class="boss-bar-track"><div class="boss-bar-fill boss-bar-hp" style="width:73%"></div></div><b>550</b></div>
+            <div class="boss-bar-row"><span>Daño</span><div class="boss-bar-track"><div class="boss-bar-fill boss-bar-dmg" style="width:83%"></div></div><b>10.0</b></div>
+          </div>
+          <div class="stat-pills"><span class="stat-pill"><b>Vel:</b> 0.34</span><span class="stat-pill"><b>KB Res:</b> 65%</span></div>
+          <p><strong>Spawn:</strong> Overworld de <strong>noche</strong>, <code>dark_forest</code>, <code>jungle</code>, <code>swamp</code>, <code>taiga</code>, <code>forest</code> (0.25%).</p>
+          <ul class="compact-list" style="font-size:12.6px">
+            <li><strong>Espejismo (≤50%, CD 20s):</strong> 2 clones (1 HP, explotan por 4.0 dmg).</li>
+            <li><strong>Silbido Embiste (CD 9s):</strong> dash 11.0 dmg + Lentitud II (3s).</li>
+            <li><strong>Niebla Helada (CD 13s):</strong> radio 5m, 2.0 dmg/s ×5 + hielo.</li>
+          </ul>
+          <p style="font-size:12.3px;margin-bottom:0"><strong>Loot:</strong> 2,800–4,000 S/ · Alma Tunche (100% núcleo) · 2–3 Titanio (80%) · Iridio (45%) · Plantilla (20% núcleo).</p>
+        </div>
+
+        <div class="card" data-filter-item="mobs" data-cat="major">
+          <div class="boss-title-row"><h4>Amaru</h4><span class="badge badge-gold">Mayor · 3h</span></div>
+          <div class="boss-bars">
+            <div class="boss-bar-row"><span>HP</span><div class="boss-bar-track"><div class="boss-bar-fill boss-bar-hp" style="width:100%"></div></div><b>750</b></div>
+            <div class="boss-bar-row"><span>Daño</span><div class="boss-bar-track"><div class="boss-bar-fill boss-bar-dmg" style="width:100%"></div></div><b>12.0</b></div>
+          </div>
+          <div class="stat-pills"><span class="stat-pill"><b>Vel:</b> 0.30</span><span class="stat-pill"><b>KB Res:</b> 90%</span></div>
+          <p><strong>Spawn:</strong> <code>The End</code>, islas exteriores (&gt;150m), plataforma 12×12 y cielo abierto (0.4%). Inmune a rayos.</p>
+          <ul class="compact-list" style="font-size:12.6px">
+            <li><strong>Pulso Dual (≤25%, CD 14s):</strong> 9m, 13.0 dmg.</li>
+            <li><strong>Tormenta (≤60%, CD 11s):</strong> 6 rayos (2.5r), 12.0 dmg c/u.</li>
+            <li><strong>Rugido Solar (CD 8s):</strong> 10m, 11.0 dmg + 4s fuego.</li>
+            <li><strong>Barrido Cola (CD 10s):</strong> 5m, 10.0 dmg.</li>
+          </ul>
+          <p style="font-size:12.3px;margin-bottom:0"><strong>Loot:</strong> 4,000–5,500 S/ · 1–2 Escama Amaru (100% núcleo) · Iridio (65%) · Plantilla (35% núcleo) · 2 Inca Kola (50%).</p>
+        </div>
+
+        <div class="card" data-filter-item="mobs" data-cat="mini">
+          <h4>Chullachaqui <span class="badge badge-note">Mini · CD 1h</span></h4>
+          <div class="stat-pills"><span class="stat-pill"><b>HP:</b> 160</span><span class="stat-pill"><b>Daño:</b> 7.0</span><span class="stat-pill"><b>Vel:</b> 0.31</span></div>
+          <p><strong>Spawn:</strong> Overworld, noche o <strong>Y &lt; 50</strong> (1.5%). Base Husk.</p>
+          <p style="font-size:12.6px"><strong>Habilidad (CD 10s):</strong> TP 2.5m detrás de ti + Náusea I (3s).</p>
+          <p style="font-size:12.3px;margin-bottom:0"><strong>Loot:</strong> 400–700 S/ · 2–3 Cobalto (85%) · Mate de Coca (40%).</p>
+        </div>
+
+        <div class="card" data-filter-item="mobs" data-cat="mini">
+          <h4>Supay de Azufre <span class="badge badge-note">Mini · CD 1h</span></h4>
+          <div class="stat-pills"><span class="stat-pill"><b>HP:</b> 240</span><span class="stat-pill"><b>Daño:</b> 8.5</span><span class="stat-pill"><b>Vel:</b> 0.29</span></div>
+          <p><strong>Spawn:</strong> <code>Nether</code>, cualquier bioma (2.0%). Base Wither Skeleton.</p>
+          <p style="font-size:12.6px"><strong>Habilidad (CD 9s):</strong> anillo fuego 3m → 8.5 dmg.</p>
+          <p style="font-size:12.3px;margin-bottom:0"><strong>Loot:</strong> 700–1,100 S/ · Catalizador Azufre (70%) · 1–2 Tungsteno (50%).</p>
+        </div>
+
+        <div class="card" data-filter-item="mobs" data-cat="mini">
+          <h4>Centinela del Vacío <span class="badge badge-note">Mini · CD 1h</span></h4>
+          <div class="stat-pills"><span class="stat-pill"><b>HP:</b> 320</span><span class="stat-pill"><b>Daño:</b> 9.5</span><span class="stat-pill"><b>Vel:</b> 0.32</span></div>
+          <p><strong>Spawn:</strong> <code>The End</code> &gt;150m, reemplaza Endermen (2.5%).</p>
+          <p style="font-size:12.6px"><strong>Habilidad (CD 9s):</strong> anillo portal 2.5m → 9.5 dmg.</p>
+          <p style="font-size:12.3px;margin-bottom:0"><strong>Loot:</strong> 1,000–1,500 S/ · 1–2 Osmio (75%) · Iridio (20%).</p>
+        </div>
+
+        <div class="card" data-filter-item="mobs" data-cat="rinc">
+          <h4>Minero Congelado <span class="badge badge-ok">Rinconada</span></h4>
+          <div class="stat-pills"><span class="stat-pill"><b>HP:</b> 32</span><span class="stat-pill"><b>Daño:</b> 5.0</span><span class="stat-pill"><b>Vel:</b> 0.25</span></div>
+          <p style="font-size:12.6px">Mob base de La Rinconada. Aplica +60 ticks de congelación al golpear.</p>
+          <p style="font-size:12.3px;margin-bottom:0"><strong>Drops:</strong> 10–20 S/ · 1–2 Carbón · Titanio crudo (10%).</p>
+        </div>
+
+        <div class="card" data-filter-item="mobs" data-cat="rinc">
+          <h4>Gólem de Escarcha <span class="badge badge-ok">Rinconada Y&lt;10</span></h4>
+          <div class="stat-pills"><span class="stat-pill"><b>HP:</b> 70</span><span class="stat-pill"><b>Daño:</b> 8.0</span><span class="stat-pill"><b>Vel:</b> 0.23</span></div>
+          <p style="font-size:12.6px">35% de spawns en Y&lt;10. Fuerte empuje horizontal (0.8).</p>
+          <p style="font-size:12.3px;margin-bottom:0"><strong>Drops:</strong> 35–55 S/ · Tungsteno crudo (20%) · Osmio crudo (6%).</p>
+        </div>
+
+        <div class="card" data-filter-item="mobs" data-cat="rinc">
+          <h4>Espectro de Altura <span class="badge badge-ok">Rinconada Y≥60</span></h4>
+          <div class="stat-pills"><span class="stat-pill"><b>HP:</b> 24</span><span class="stat-pill"><b>Daño:</b> 5.5</span><span class="stat-pill"><b>Vel:</b> 0.32</span></div>
+          <p style="font-size:12.6px">Vex volador (35% en Y≥60). Inflige <strong>×1.25 dmg</strong> sin Mate de Coca.</p>
+          <p style="font-size:12.3px;margin-bottom:0"><strong>Drops:</strong> 18–30 S/ · Glowstone o Amatista (15%).</p>
+        </div>
+
+        <div class="card" data-filter-item="mobs" data-cat="rinc">
+          <h4>Gran Recompensa <span class="badge badge-gold">Variante 3%</span></h4>
+          <div class="stat-pills"><span class="stat-pill"><b>HP:</b> ×5 (mín. 120)</span><span class="stat-pill"><b>Daño:</b> 0 (huye)</span></div>
+          <p style="font-size:12.6px">Brillo dorado. Al golpearlo 10% (CD 7s, máx 3) invoca 1–2 <strong>Guardias de Botín</strong> (24 HP, sin drops).</p>
+          <p style="font-size:12.3px;margin-bottom:0"><strong>Pago:</strong> <strong>150–900 S/ sin tope diario</strong> + drops del mob base.</p>
+        </div>
+
+        <div class="card" data-filter-item="mobs" data-cat="exp">
+          <h4>Esqueleto Chamo <span class="badge badge-purple">Expansión</span></h4>
+          <p style="font-size:12.6px">5% de esqueletos naturales. Stats vanilla. Equipa <img src="/assets/items/fierro.png" class="item-icon" alt=""><code>ctm:fierro</code> (<strong>5% drop</strong>).</p>
+        </div>
+
+        <div class="card" data-filter-item="mobs" data-cat="exp">
+          <h4>Cuy (6 variantes) <span class="badge badge-purple">Expansión</span></h4>
+          <p style="font-size:12.6px">15% de cerdos naturales (sin filtro de bioma). Variantes: <code>cuy</code> 25%, <code>tricolor</code> 20%, <code>blanco</code> 17%, <code>negro</code> 14%, <code>crema</code> 13%, <code>manchado</code> 11%. Herencia 40/40/20%. <strong>Diente de León Dorado</strong> en cría bloquea edad. Drops: <code>cuy_crudo</code> / <code>cuy_chactado</code>.</p>
+        </div>
+
+        <div class="card" data-filter-item="mobs" data-cat="exp">
+          <h4>Gallinazo <span class="badge badge-purple">Expansión</span></h4>
+          <p style="font-size:12.6px">Reemplaza el <strong>100% de Phantoms</strong>. Stats y drops vanilla.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-warn">
+        <span class="badge badge-wip">⚠ Amuleto Apu Anti-Boss (1,800 S/)</span>
+        Clic derecho activa/desactiva. El anuncio del servidor dice que protege del "agro", pero en el código actual <strong>solo bloquea spawns naturales</strong> en 64–128m (no detiene ataques de jefes ya vivos). Los jefes se despawnean tras <strong>20 min</strong> sin combate.
+      </div>
+
+      <div class="view-footer-nav">
+        <button class="btn btn-ghost" data-view="menus">← Galería de Menús</button>
+        <button class="btn btn-primary" data-view="fauna">Fauna y Monturas →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 5. FAUNA Y MONTURAS ==================== -->
+    <section id="view-fauna" class="view-panel">
+      <div class="view-header">
+        <div>
+          <h1>🦙 Fauna Peruana y Monturas Especiales</h1>
+          <p>Biomas exactos, vida, daño, alimentación, domesticación y drops de los 7 animales custom + Llama y Cóndor.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-warn">
+        <span class="badge badge-wip">⚠ Alimentación y cría custom por completar</span>
+        <code>PeruvianFaunaManager</code> no añade comidas ni cría custom todavía. Solo el <strong>Gallito de las Rocas</strong> usa semillas/hombro de loro vanilla; <strong>Puma</strong> y <strong>Otorongo</strong> bloquean explícitamente la domesticación con Hueso.
+      </div>
+
+      <div class="filter-pills">
+        <button class="pill-btn active" data-filter-group="fauna" data-filter="all">Todas (7)</button>
+        <button class="pill-btn" data-filter-group="fauna" data-filter="sierra">Sierra / Bosques</button>
+        <button class="pill-btn" data-filter-group="fauna" data-filter="selva">Selva / Ríos</button>
+        <button class="pill-btn" data-filter-group="fauna" data-filter="costa">Costa / Océano</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Especie</th><th>HP / Daño / Base</th><th>Biomas y %</th><th>Comida / Domesticar</th><th>IA Especial y Drops</th></tr></thead>
+          <tbody>
+            <tr data-filter-item="fauna" data-cat="sierra"><td><strong>Puma Andino</strong></td><td><strong>32 HP</strong> / 6.5 (Wolf 1.28)</td><td><code>windswept_hills</code>, <code>taiga</code>, <code>grove</code> (10%)</td><td>No domesticable (bloquea Hueso)</td><td>Día: huye y caza ovejas/conejos. Noche o provocado (45s): hostil con salto. Drops: 1–2 Cuero + 1 Hueso.</td></tr>
+            <tr data-filter-item="fauna" data-cat="selva"><td><strong>Gallito de las Rocas</strong></td><td><strong>8 HP</strong> (Parrot rojo 1.15)</td><td><code>jungle</code> 5% · <code>bamboo_jungle</code> 7% · <code>lush_caves</code> 8%</td><td><strong>Semillas vanilla</strong> (va al hombro)</td><td>Comportamiento nativo de loro. Drops: 1–2 Plumas.</td></tr>
+            <tr data-filter-item="fauna" data-cat="selva"><td><strong>Otorongo</strong></td><td><strong>48 HP</strong> / 9.5 (Wolf 1.45)</td><td><code>jungle</code> 6% · <code>sparse_jungle</code> 8%</td><td>No domesticable (bloquea Hueso)</td><td>Siempre hostil (15m). <strong>Emboscada (CD 12s):</strong> salto +4.5 dmg bonus. Drops: 1–2 Cuero + 1 Hueso.</td></tr>
+            <tr data-filter-item="fauna" data-cat="selva"><td><strong>Delfín Rosado</strong></td><td><strong>16 HP</strong> (Dolphin 1.08)</td><td><code>river</code> 14% (cerca jungla/pantano) o 4% · <code>mangrove_swamp</code> 14%</td><td><span class="badge badge-wip">Vanilla</span> Bacalao vanilla</td><td>Cada 1s da en 10m de agua: <strong>Gracia del Delfín I (8s)</strong> + <strong>Suerte I (15s)</strong>. Drops: 1–2 Bacalaos.</td></tr>
+            <tr data-filter-item="fauna" data-cat="selva"><td><strong>Anaconda</strong></td><td><strong>40 HP</strong> / 7.0 (Drowned 1.05)</td><td><code>jungle</code> 8% · <code>mangrove_swamp</code> 10–12% · <code>swamp</code> 12%</td><td>Hostil</td><td>No se quema al sol. <strong>Constricción:</strong> Lentitud III (4s). Drops: 1–2 Cuero + 0–1 Slime.</td></tr>
+            <tr data-filter-item="fauna" data-cat="costa"><td><strong>Pingüino de Humboldt</strong></td><td><strong>14 HP</strong> (Turtle 0.90)</td><td><code>stony_shore</code>, <code>beach</code> (10%)</td><td><span class="badge badge-wip">Vanilla</span> Sin cría custom</td><td><strong>Nado Torpedo:</strong> vel. agua ×1.45. Drops: 1 Pluma + 1 Bacalao.</td></tr>
+            <tr data-filter-item="fauna" data-cat="costa"><td><strong>Lobo Marino</strong></td><td><strong>36 HP</strong> / 6.5 (Polar Bear 1.15)</td><td><code>stony_shore</code>, <code>beach</code> 9% · <code>ocean</code> 6%</td><td>Hostil si lo atacas</td><td>Respiración acuática permanente. <strong>Manada:</strong> todos en 18m atacan. Drops: 1–2 Cuero + 1–2 Bacalao/Salmón.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="section-sub">Monturas Comprables (<code>/cel</code> → Ajustes → Monturas · Rango N3+)</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Llama de Guerra <span class="badge badge-gold">12,000 S/</span></h4>
+          <p style="font-size:13px">Sin silla. Vel. tierra <code>0.42</code> · salto <code>0.68</code> (Espacio) · sube bloques de 1.25. Invulnerable, bloqueo de combate 10s.</p>
+        </div>
+        <div class="card">
+          <h4>Cóndor Andino <span class="badge badge-gold">24,000 S/</span></h4>
+          <p style="font-size:13px"><strong>Vuelo completo:</strong> vel. aire <code>0.60</code> · aleteo <code>0.44</code> (Espacio) · inclina con <code>W</code> + mirada · planeo suave y Caída Lenta.</p>
+        </div>
+      </div>
+
+      <div class="view-footer-nav">
+        <button class="btn btn-ghost" data-view="bestiario">← Jefes y Mobs</button>
+        <button class="btn btn-primary" data-view="rinconada">La Rinconada y Minerales →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 6. LA RINCONADA Y MINERALES ==================== -->
+    <section id="view-rinconada" class="view-panel">
+      <div class="view-header">
+        <div>
+          <h1>⛏ La Rinconada, Soroche y Minerales Custom</h1>
+          <p>Alturas exactas de generación, reglas de acceso y protección contra el mal de altura.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>Acceso y Purga Diaria (06:00 AM PET)</h4>
+          <ul class="compact-list" style="font-size:13px">
+            <li><strong>Pase Minero diario:</strong> <strong>800 S/</strong> (<code>720 S/</code> N2–N4 · <strong>Gratis N5</strong>) o ítem <code>ctm:pase_minero</code>.</li>
+            <li><strong>Cúpula Blanca segura:</strong> radio 20m (Soroche) / 22m (WG). Allí vive <strong>La Paisana Jacinta</strong>.</li>
+            <li><strong>Bloqueos:</strong> no puedes usar <code>/sethome</code> dentro ni escapar con <code>/home</code>, <code>/spawn</code> o <code>/tpa</code> fuera de la Cúpula.</li>
+            <li><strong>Reinicio 05:59:50 AM PET:</strong> evacua a todos y purga el mundo, pases y <strong>tumbas</strong> dentro de Rinconada.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Mal de Altura (Soroche)</h4>
+          <ul class="compact-list" style="font-size:13px">
+            <li><strong>Subida:</strong> <strong>+10% cada 15s</strong> sin protección. <strong>Bajada:</strong> -5%/s protegido.</li>
+            <li><strong>≥ 50%:</strong> Lentitud I + escarcha visual.</li>
+            <li><strong>100%:</strong> Fatiga Minera I + <strong>1.0 HP cada 5s</strong>.</li>
+            <li><strong>Inmunidad / cura:</strong> Cúpula Blanca, <strong>Mate de Coca</strong> (10 min), <strong>Iridio 4p</strong> (total) o forja <strong>Aliento Andino</strong> (hasta -70%).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📊 Diagrama de Profundidad (Y) de los 5 Minerales Custom</h3>
+        <div class="ore-axis"><span>Mineral</span><div class="ore-axis-ticks"><span>Y -64</span><span>Y -32</span><span>Y 0</span><span>Y +32</span><span>Y +64</span><span>Y +96</span></div><span>Dimensión</span></div>
+        <div class="ore-chart">
+          <div class="ore-row"><span class="item-cell"><img src="/assets/items/cobalt_ingot.png" class="item-icon" alt=""><strong>Cobalto</strong></span><div class="ore-track"><div class="ore-bar" style="left:10%;width:35%;background:#38bdf8">-48 a +8</div></div><span>Overworld</span></div>
+          <div class="ore-row"><span class="item-cell"><img src="/assets/items/titanium_ingot.png" class="item-icon" alt=""><strong>Titanio</strong></span><div class="ore-track"><div class="ore-bar" style="left:46.25%;width:46.875%;background:#e2e8f0">+10 a +85</div></div><span>Rinconada</span></div>
+          <div class="ore-row"><span class="item-cell"><img src="/assets/items/tungsten_ingot.png" class="item-icon" alt=""><strong>Tungsteno</strong></span><div class="ore-track"><div class="ore-bar" style="left:18.125%;width:37.5%;background:#94a3b8">-35 a +25</div></div><span>Rinconada</span></div>
+          <div class="ore-row"><span class="item-cell"><img src="/assets/items/osmium_ingot.png" class="item-icon" alt=""><strong>Osmio</strong></span><div class="ore-track"><div class="ore-bar" style="left:5%;width:30%;background:#22d3ee">-56 a -8</div></div><span>Rinconada</span></div>
+          <div class="ore-row"><span class="item-cell"><img src="/assets/items/iridium_ingot.png" class="item-icon" alt=""><strong>Iridio</strong></span><div class="ore-track"><div class="ore-bar" style="left:2.5%;width:22.5%;background:#facc15">-60 a -24</div></div><span>Rinconada</span></div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mineral</th><th>Veta / Frecuencia</th><th>Pico Mín.</th><th>Fortuna / Seda</th><th>Fundición exacta</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Cobalto</strong> (<code>ctm:cobalt_ore</code>)</td><td>6 · 5/chunk</td><td>Hierro+ (Nv.2)</td><td>Sí / Sí</td><td>Horno (200t) o Alto Horno (100t)</td></tr>
+            <tr><td><strong>Titanio</strong> (<code>ctm:titanium_ore</code>)</td><td>5 · 6/chunk</td><td>Diamante+ (Nv.3)</td><td>Sí / Sí</td><td><strong>Solo Alto Horno</strong> (160t)</td></tr>
+            <tr><td><strong>Tungsteno</strong> (<code>ctm:tungsten_ore</code>)</td><td>4 · 5/chunk</td><td>Diamante+ (Nv.3)</td><td>Sí / Sí</td><td><strong>Solo Alto Horno</strong> (200t)</td></tr>
+            <tr><td><strong>Osmio</strong> (<code>ctm:osmium_ore</code>)</td><td>3 · 3/chunk</td><td>Netherita / Muki (Nv.4)</td><td>Sí / Sí</td><td><strong>Solo Alto Horno</strong> (240t)</td></tr>
+            <tr><td><strong>Iridio</strong> (<code>ctm:iridium_ore</code>)</td><td>2 · 1 cada 3 chunks</td><td>Netherita / Muki (Nv.4)</td><td><strong>NO Fortuna</strong> / Sí Seda</td><td><strong>Solo Alto Horno</strong> (300t)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="view-footer-nav">
+        <button class="btn btn-ghost" data-view="fauna">← Fauna y Monturas</button>
+        <button class="btn btn-primary" data-view="equipamiento">Armas y Armaduras →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 7. EQUIPAMIENTO ==================== -->
+    <section id="view-equipamiento" class="view-panel">
+      <div class="view-header">
+        <div>
+          <h1>🛡 Armas 3D, Armaduras, Maná y Consumibles</h1>
+          <p>Todas las armas y sets son exclusivos de <code>/forja</code> (bloqueados en mesa vanilla).</p>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <button class="subtab-btn active" data-subtab-group="eq" data-subtab="armas">⚔ Armas 3D y Maná (8)</button>
+        <button class="subtab-btn" data-subtab-group="eq" data-subtab="armaduras">🛡 Armaduras (4 Sets)</button>
+        <button class="subtab-btn" data-subtab-group="eq" data-subtab="consumibles">🍽 Consumibles y Especiales</button>
+      </div>
+
+      <div class="subtab-panel active" data-subtab-group="eq" data-subtab-panel="armas">
+        <div class="callout callout-info">
+          <strong>Maná:</strong> <code>100</code> base · regen <strong>+4.0/s</strong>. Armadura Cobalto: +10 máx / +0.5/s por pieza. Rango N4+: +10 máx. Reducción costo/CD tope <strong>50%</strong>. Habilidades escalan al <strong>65% en PvP</strong>. Ceviche da <strong>+10% dmg</strong> vs jefes.
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Ítem</th><th>Daño / Vel / Dur.</th><th>Pasiva / Activa (Maná / CD)</th><th>Receta Forja</th></tr></thead>
+            <tbody>
+              <tr><td class="item-cell"><img src="/assets/items/frost_blade.png" class="item-icon" alt=""><strong>Espada de Escarcha</strong></td><td>6.7 / 1.65 / 1050</td><td>25% Lentitud II. <strong>Shift+RC Estaca:</strong> 10m, 6.5 PvE (<code>25/8s</code>)</td><td>Herrero Nv.2 · Hierro + 4 Titanio + 4 Hielo Azul + 900 S/</td></tr>
+              <tr><td class="item-cell"><img src="/assets/items/titanium_scythe.png" class="item-icon" alt=""><strong>Guadaña Titanio</strong></td><td>6.5 / 1.75 / 950 (+0.5 alc.)</td><td>20% sangrado 3s. <strong>Shift+RC Ciclón:</strong> 3.5m AoE, 6.0 PvE (<code>25/8s</code>)</td><td>Herrero Nv.2 · Hierro + 4 Titanio + 2 Palo + 750 S/</td></tr>
+              <tr><td class="item-cell"><img src="/assets/items/cobalt_staff.png" class="item-icon" alt=""><strong>Bastón Cobalto</strong></td><td>4.5 / 1.60 / 1850</td><td><strong>RC Orbe:</strong> 14m, 5.5 PvE (<code>10/1.2s</code>) · <strong>Shift+RC Pulso:</strong> 8m, 7.0 PvE (<code>30/8s</code>)</td><td>Herrero Nv.5 · Diam. + 4 Cobalto + 3 Amat. + 2 Blaze + 2,300 S/</td></tr>
+              <tr><td class="item-cell"><img src="/assets/items/solar_blade.png" class="item-icon" alt=""><strong>Fuego Andino</strong></td><td>7.8 / 1.60 / 1950</td><td>25% fuego +2 dmg en Rinconada. <strong>Shift+RC Arco:</strong> 7m, 6.0 PvE (<code>25/7s</code>)</td><td>Herrero Nv.6 · Diam. + 4 Tungst. + 4 Polvo Blaze + Azufre + 2,600 S/</td></tr>
+              <tr><td class="item-cell"><img src="/assets/items/muki_pickaxe.png" class="item-icon" alt=""><strong>Pico del Muki</strong></td><td>Pico Nv.5 / 2800</td><td>Mina Osmio/Iridio. <strong>Shift+RC Ojo del Socavón:</strong> escanea 13×13×13 (<code>20/15s</code>)</td><td>Herrero Nv.7 · Nether. + 4 Osmio + 3 Tungst. + Corazón Muki + 4,500 S/</td></tr>
+              <tr><td class="item-cell"><img src="/assets/items/tunche_scythe.png" class="item-icon" alt=""><strong>Guadaña Tunche</strong></td><td>8.8 / 1.85 / 2800 (+0.5 alc.)</td><td>Crít./espalda Lentitud II. <strong>Shift+RC Dash:</strong> 6m, 8.0 PvE (<code>35/10s</code>)</td><td>Herrero Nv.9 · Nether. + 5 Iridio + 3 Osmio + Alma Tunche + Plant. + 7,200 S/</td></tr>
+              <tr><td class="item-cell"><img src="/assets/items/inti_relic_sword.png" class="item-icon" alt=""><strong>Hoja de Inti</strong></td><td>9.2 / 1.65 / 2800</td><td>30% +3.0 PvE solar. <strong>Shift+RC Juicio:</strong> 12m, 9.5 PvE (<code>35/9s</code>)</td><td>Herrero Nv.10 · Nether. + 5 Iridio + 3 Osmio + Escama Amaru + Plant. + 7,500 S/</td></tr>
+              <tr><td class="item-cell"><img src="/assets/items/amaru_staff.png" class="item-icon" alt=""><strong>Báculo de Amaru</strong></td><td>5.0 / 1.60 / 2800</td><td><strong>RC Rayo:</strong> 16m, 6.8 PvE (<code>12/1.1s</code>) · <strong>Shift+RC Cólera:</strong> 3 pilares, 9.5 PvE c/u (<code>45/12s</code>)</td><td>Herrero Nv.10 · Nether. + 5 Iridio + 3 Osmio + Escama Amaru + Plant. + 7,500 S/</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="subtab-panel" data-subtab-group="eq" data-subtab-panel="armaduras">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Set (4p Totales)</th><th>Bonus 2p</th><th>Bonus 4p</th><th>Forja (Herrero)</th></tr></thead>
+            <tbody>
+              <tr><td class="item-cell"><img src="/assets/items/titanium_chestplate.png" class="item-icon" alt=""><strong>Titanio (Ligera)</strong><br>Def 17 · Tough 4 · KB 0.04</td><td>+5% crit (×1.25)</td><td>12% reduce proyectil -40% (CD 6s) + Speed I</td><td>Early Nv.1–2 · Hierro + Titanio (400–650 S/)</td></tr>
+              <tr><td class="item-cell"><img src="/assets/items/cobalt_chestplate.png" class="item-icon" alt=""><strong>Cobalto (Mágica)</strong><br>Def 20 · Tough 10 · KB 0.20</td><td>-15% costo Maná</td><td>-15% CD + 20% recupera +10 Maná (CD 5s)</td><td>Mid Nv.4–5 · Diam. + Cobalto + Amat. (1,350–2,100 S/)</td></tr>
+              <tr><td class="item-cell"><img src="/assets/items/tungsten_chestplate.png" class="item-icon" alt=""><strong>Tungsteno (Pesada)</strong><br>Def 22 · Tough 12 · KB 0.48</td><td>-15% fuego/lava</td><td><strong>+4.0 HP</strong> + Absorción I si &lt;40% HP (CD 25s)</td><td>Mid Nv.4–5 · Diam. + Tungst. + Corazón en pecho (1,500–2,400 S/)</td></tr>
+              <tr><td class="item-cell"><img src="/assets/items/iridium_chestplate.png" class="item-icon" alt=""><strong>Iridio (Reliquia)</strong><br>Def 23 · Tough 16 · KB 0.60</td><td>—</td><td><strong>Inmune Soroche</strong> · -8% dmg Jefes Mayores · +25% bonus clase</td><td>Late Nv.8–9 · Nether. + Iridio + Osmio + Plant. + Escama (5,200–7,000 S/)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout-warn">
+          <span class="badge badge-wip">⚠ En progreso</span>
+          La herencia de clase <code>Light</code> / <code>Magic</code> para Iridio dependía de la Mesa de Herrería (ahora bloqueada). Actualmente <strong>toda pieza forjada de Iridio funciona como clase <code>Heavy</code></strong>.
+        </div>
+      </div>
+
+      <div class="subtab-panel" data-subtab-group="eq" data-subtab-panel="consumibles">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Ítem</th><th>Efecto exacto</th><th>CD</th><th>Obtención</th></tr></thead>
+            <tbody>
+              <tr><td class="item-cell"><img src="/assets/items/mate_de_coca.png" class="item-icon" alt=""><strong>Mate de Coca</strong></td><td><strong>Inmune Soroche 10 min</strong> + 15 Maná + Speed I (30s)</td><td>30s</td><td>Craft · Jacinta (<strong>800 S/</strong>) · Drops</td></tr>
+              <tr><td class="item-cell"><img src="/assets/items/inca_kola.png" class="item-icon" alt=""><strong>Inca Kola</strong></td><td><strong>+45 Maná</strong> + Prisa I (45s) + Speed I (20s)</td><td>45s</td><td>Craft · Jacinta (<strong>550 S/</strong>) · Amaru</td></tr>
+              <tr><td class="item-cell"><img src="/assets/items/ceviche.png" class="item-icon" alt=""><strong>Ceviche</strong></td><td>Fuerza I (90s) + <strong>+10% dmg vs Jefes (90s)</strong></td><td>120s</td><td>Craft · Jacinta (<strong>800 S/</strong>) · Ruleta</td></tr>
+              <tr><td class="item-cell"><img src="/assets/items/causa_limena.png" class="item-icon" alt=""><strong>Causa Limeña</strong></td><td>Resistencia I (60s) + Absorción I / +4 HP (45s)</td><td>120s</td><td>Craft · Jacinta (<strong>750 S/</strong>)</td></tr>
+              <tr><td class="item-cell"><img src="/assets/items/ganzua_choro.png" class="item-icon" alt=""><strong>Ganzúa Choro</strong></td><td>Requerida para robar en modo <code>/choro</code></td><td>—</td><td><code>/tienda</code> (<strong>900 S/</strong>)</td></tr>
+              <tr><td class="item-cell"><img src="/assets/items/penicilina.png" class="item-icon" alt=""><strong>Penicilina</strong></td><td>Cura enfermedad de Las Cucardas</td><td>—</td><td><code>/tienda</code> (<strong>900 S/</strong>)</td></tr>
+              <tr><td class="item-cell"><img src="/assets/items/proteccion_cucardas.png" class="item-icon" alt=""><strong>Protección Cucardas</strong></td><td>0% contagio (se consume automáticamente)</td><td>—</td><td><code>/tienda</code> (<strong>300 S/</strong>)</td></tr>
+              <tr><td class="item-cell"><img src="/assets/items/smithing_template_andino.png" class="item-icon" alt=""><strong>Plantilla Andina</strong></td><td>Duplicable: 7 Diam. + 1 Obsidiana + 1 Plant. → 2</td><td>—</td><td>Jefes Mayores (15–35%) · Ruleta</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="view-footer-nav">
+        <button class="btn btn-ghost" data-view="rinconada">← La Rinconada</button>
+        <button class="btn btn-primary" data-view="forja">Forja RPG →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 8. FORJA RPG ==================== -->
+    <section id="view-forja" class="view-panel">
+      <div class="view-header">
+        <div>
+          <h1>🔨 Forja RPG y Reforja (<code>/forja</code> · <code>/recetas</code>)</h1>
+          <p>Exclusivo para <strong>Herrero Nv.1+</strong> (Shift+RC en cualquier Yunque). Todos pueden ver <code>/recetas</code>.</p>
+        </div>
+      </div>
+
+      <div class="calc-box">
+        <h4>🎲 Calculadora Exacta de Probabilidades de Forja</h4>
+        <div class="calc-controls">
+          <label>Nivel:
+            <input id="calcForgeLvl" type="range" min="1" max="10" value="5">
+            <strong id="calcForgeLvlOut" style="color:var(--gold)">Herrero Nv.5</strong>
+          </label>
+          <label>Catalizador:
+            <select id="calcForgeCat">
+              <option value="0">Sin catalizador (+0%)</option>
+              <option value="10">Early (+10%)</option>
+              <option value="12" selected>Mid / Late (+12%)</option>
+              <option value="15">Late Especial (+15%)</option>
+            </select>
+          </label>
+        </div>
+        <div class="prob-bars">
+          <div class="prob-row"><span>Común</span><div class="prob-track"><div id="barCommon" class="prob-fill prob-common"></div></div><strong id="valCommon">0%</strong></div>
+          <div class="prob-row"><span>Raro (T1)</span><div class="prob-track"><div id="barRare" class="prob-fill prob-rare"></div></div><strong id="valRare">0%</strong></div>
+          <div class="prob-row"><span>Épico (T2)</span><div class="prob-track"><div id="barEpic" class="prob-fill prob-epic"></div></div><strong id="valEpic">0%</strong></div>
+          <div class="prob-row"><span>Único (T3)</span><div class="prob-track"><div id="barUnique" class="prob-fill prob-unique"></div></div><strong id="valUnique">0%</strong></div>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin:10px 0 0"><strong>Reforja (<code>/forja reforja</code>):</strong> 40% del costo en Soles (mín. 50 S/), sin metales, conserva durabilidad y encantamientos <code>+1</code>.</p>
+      </div>
+
+      <div class="calc-box">
+        <h4>🔨 Calculadora de Costo de Forja y Reforja por Ítem</h4>
+        <div class="calc-controls">
+          <label>Ítem:
+            <select id="calcReforgeItem">
+              <option value="frost_blade">Espada de Escarcha</option>
+              <option value="titanium_scythe">Guadaña de Titanio</option>
+              <option value="cobalt_staff">Bastón de Cobalto</option>
+              <option value="solar_blade">Espada Fuego Andino</option>
+              <option value="muki_pickaxe">Pico del Muki</option>
+              <option value="tunche_scythe">Guadaña del Tunche</option>
+              <option value="inti_relic_sword">Hoja Reliquia de Inti</option>
+              <option value="amaru_staff">Báculo de Amaru</option>
+              <option value="iridium_chest">Pechera de Iridio</option>
+            </select>
+          </label>
+        </div>
+        <div class="calc-results">
+          <div class="calc-stat"><div class="val" id="calcReforgeLvl">Herrero Nv.2</div><div class="lbl">Nivel requerido</div></div>
+          <div class="calc-stat"><div class="val" id="calcReforgeBase">S/ 900</div><div class="lbl">Costo Forja nueva</div></div>
+          <div class="calc-stat"><div class="val" id="calcReforgeCost">S/ 360</div><div class="lbl">Costo Reforja (40%)</div></div>
+          <div class="calc-stat"><div class="val" id="calcReforgeMats" style="font-size:12.5px;color:#e2e8f0">—</div><div class="lbl">Materiales (solo Forja nueva)</div></div>
+        </div>
+      </div>
+
+      <div class="filter-pills">
+        <button class="pill-btn active" data-filter-group="fx" data-filter="all">Los 14 Efectos</button>
+        <button class="pill-btn" data-filter-group="fx" data-filter="arma">Armas (6)</button>
+        <button class="pill-btn" data-filter-group="fx" data-filter="armadura">Armaduras (5)</button>
+        <button class="pill-btn" data-filter-group="fx" data-filter="herr">Herramientas (3)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Efecto</th><th>Tipo</th><th>Tier I / II / III</th><th>Tope / Notas</th></tr></thead>
+          <tbody>
+            <tr data-filter-item="fx" data-cat="arma"><td><strong>Sanguinario</strong><span class="muted-code">SANGUINARIO</span></td><td>Arma</td><td>Robo de vida 4% / 7% / 10%</td><td>CD 500ms, máx 4.0 HP/golpe</td></tr>
+            <tr data-filter-item="fx" data-cat="arma"><td><strong>Verdugo</strong><span class="muted-code">VERDUGO</span></td><td>Arma</td><td>+8% / +15% / +22% dmg</td><td>Solo objetivo &lt; 30% HP</td></tr>
+            <tr data-filter-item="fx" data-cat="arma"><td><strong>Matagigantes</strong><span class="muted-code">MATAGIGANTES</span></td><td>Arma</td><td>+6% / +12% / +18% dmg</td><td>Contra Jefes y Mini-Jefes</td></tr>
+            <tr data-filter-item="fx" data-cat="arma"><td><strong>Filo Crítico</strong><span class="muted-code">FILO_CRITICO</span></td><td>Arma</td><td>8% / 14% / 20% chance</td><td>Golpe crítico ×1.25</td></tr>
+            <tr data-filter-item="fx" data-cat="arma"><td><strong>Pulso Arcano</strong><span class="muted-code">PULSO_ARCANO</span></td><td>Arma</td><td>-8% / -15% / -22% CD skill</td><td>Tope combinado 50%</td></tr>
+            <tr data-filter-item="fx" data-cat="arma"><td><strong>Inquebrantable</strong><span class="muted-code">INQUEBRANTABLE</span></td><td>Arma</td><td>15% / 25% / 35%</td><td>Anula gasto de durabilidad</td></tr>
+            <tr data-filter-item="fx" data-cat="armadura"><td><strong>Aliento Andino</strong><span class="muted-code">ALIENTO_ANDINO</span></td><td>Armadura</td><td>-10% / -16% / -22% Soroche</td><td>Tope global 70%</td></tr>
+            <tr data-filter-item="fx" data-cat="armadura"><td><strong>Baluarte</strong><span class="muted-code">BALUARTE</span></td><td>Armadura</td><td>-3% / -5% / -7% daño</td><td>Tope global 20%</td></tr>
+            <tr data-filter-item="fx" data-cat="armadura"><td><strong>Espinas del Apu</strong><span class="muted-code">ESPINAS_APU</span></td><td>Armadura</td><td>4% / 7% / 10% reflejo</td><td>Tope 25% y máx 6.0 dmg</td></tr>
+            <tr data-filter-item="fx" data-cat="armadura"><td><strong>Paso Ligero</strong><span class="muted-code">PASO_LIGERO</span></td><td>Armadura</td><td>+3% / +5% / +8% vel.</td><td>Tope global +20%</td></tr>
+            <tr data-filter-item="fx" data-cat="armadura"><td><strong>Vigor</strong><span class="muted-code">VIGOR</span></td><td>Armadura</td><td>+1 / +2 / +3 HP</td><td>Tope +10 y techo 30 HP</td></tr>
+            <tr data-filter-item="fx" data-cat="herr"><td><strong>Veta Fértil</strong><span class="muted-code">VETA_FERTIL</span></td><td>Herramienta</td><td>10% / 18% / 25% +1 drop</td><td>Incluye Iridio; bloquea Seda</td></tr>
+            <tr data-filter-item="fx" data-cat="herr"><td><strong>Templado</strong><span class="muted-code">TEMPLADO</span></td><td>Herramienta</td><td>15% / 25% / 35%</td><td>Anula gasto de durabilidad</td></tr>
+            <tr data-filter-item="fx" data-cat="herr"><td><strong>Impulso</strong><span class="muted-code">IMPULSO</span></td><td>Herramienta</td><td>Prisa I (3s/4s) o II (5s)</td><td>3 bloques en 2.5s · CD 12s</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="view-footer-nav">
+        <button class="btn btn-ghost" data-view="equipamiento">← Armas y Armaduras</button>
+        <button class="btn btn-primary" data-view="botanica">Botánica y Genética →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 9. BOTÁNICA ==================== -->
+    <section id="view-botanica" class="view-panel">
+      <div class="view-header">
+        <div>
+          <h1>🌿 Botánica y Genética (<code>/cel</code> → Laboratorio)</h1>
+          <p>Cultivo, edición genética, cruces y los 18 efectos de "El Viaje" y "El Bajón".</p>
+        </div>
+      </div>
+
+      <div class="flow-steps">
+        <div class="flow-node">1. Semilla silvestre (Vendedor: 12–16 esm.)</div><span class="flow-arrow">→</span>
+        <div class="flow-node">2. Cirugía / Cruce (Agricultor Nv.1+)</div><span class="flow-arrow">→</span>
+        <div class="flow-node">3. Cultivo (12/25/45 min, sin bonemeal)</div><span class="flow-arrow">→</span>
+        <div class="flow-node">4. El Viaje (positivos) → El Bajón (negativos)</div>
+      </div>
+
+      <div class="subtabs">
+        <button class="subtab-btn active" data-subtab-group="bot" data-subtab="cultivo">🌱 Cultivo y Lab</button>
+        <button class="subtab-btn" data-subtab-group="bot" data-subtab="pos">✨ Positivos ("El Viaje", 10)</button>
+        <button class="subtab-btn" data-subtab-group="bot" data-subtab="neg">☠ Negativos ("El Bajón", 8)</button>
+      </div>
+
+      <div class="subtab-panel active" data-subtab-group="bot" data-subtab-panel="cultivo">
+        <div class="calc-box">
+          <h4>🧪 Simulador de Cruce Genético por Catalizador</h4>
+          <div class="calc-controls">
+            <label>Catalizador:
+              <select id="calcBotCross">
+                <option value="none">Sin catalizador (200 S/)</option>
+                <option value="diamond">2× Diamante (300 S/)</option>
+                <option value="cobalt">2× Cobalto / Titanio (500 S/)</option>
+                <option value="netherite">1× Netherita (800 S/)</option>
+                <option value="osmium">1× Osmio (1,500 S/)</option>
+                <option value="iridium" selected>1× Iridio (3,000 S/)</option>
+              </select>
+            </label>
+            <strong id="botCrossCost" style="color:var(--gold);font-size:13px">3,000 S/ · 1× Iridio</strong>
+          </div>
+          <div class="prob-bars">
+            <div class="prob-row"><span>Pura</span><div class="prob-track"><div id="barBotPure" class="prob-fill prob-green"></div></div><strong id="valBotPure">50%</strong></div>
+            <div class="prob-row"><span>Híbrida</span><div class="prob-track"><div id="barBotHyb" class="prob-fill prob-rare"></div></div><strong id="valBotHyb">38%</strong></div>
+            <div class="prob-row"><span>Dominante</span><div class="prob-track"><div id="barBotDom" class="prob-fill prob-unique"></div></div><strong id="valBotDom">9%</strong></div>
+            <div class="prob-row"><span>Maldita</span><div class="prob-track"><div id="barBotCur" class="prob-fill prob-red"></div></div><strong id="valBotCur">3%</strong></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h4>Reglas de Cultivo y Tiers</h4>
+            <ul class="compact-list" style="font-size:13px">
+              <li><strong>Semillas firmadas:</strong> solo <strong>Agricultor Nv.1+</strong> (slots = nivel, máx 10). Si otro la planta/cosecha, <strong>se marchita</strong>.</li>
+              <li><strong>Tiempos (chunk cargado):</strong> T1 12m · T2 25m · T3 45m. Polvo de hueso bloqueado.</li>
+              <li><strong>Perks Agricultor:</strong> Nv.2 -5% tiempo · Nv.3 -5% costo lab · Nv.4 -10% tiempo · Nv.5 +5% doble semilla (T1/T2).</li>
+              <li><strong>Tiers:</strong> <img src="/assets/items/botany/weed_bud_withered.png" class="item-icon" alt="">Marchita · <img src="/assets/items/botany/weed_bud_common_layer0.png" class="item-icon" alt="">Común · Selecta · <img src="/assets/items/botany/weed_bud_premium_layer0.png" class="item-icon" alt="">Premium · <img src="/assets/items/botany/weed_bud_pure_relic_layer0.png" class="item-icon" alt="">Reliquia Pura.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Cirugía (máx 3) y Tolerancia</h4>
+            <ul class="compact-list" style="font-size:13px">
+              <li><strong>Cirugía:</strong> Diam. 150 S/ (55% debilita neg) · Cob./Tit. 300 S/ (55% sube pos) · Nether. 600 S/ (65% quita neg) · Tung./Osm. 1,000 S/ (80%) · Iridio 2,500 S/ (92%).</li>
+              <li><strong>Mutación silvestre en cruce:</strong> <strong>5%</strong> de probabilidad (Iridio permite 3.er positivo).</li>
+              <li><strong>Tolerancia:</strong> <strong>240s</strong> (re-consumir causa Sobredosis: Viaje ×0.5, Bajón ×2.0). La leche NO cura El Bajón.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="subtab-panel" data-subtab-group="bot" data-subtab-panel="pos">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Efecto</th><th>Tier / Duración (I/II/III)</th><th>Beneficio</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Suerte de Pescador</strong><span class="muted-code">FISHER_LUCK</span></td><td>T1 · 25/30/35s</td><td>Suerte II/III/IV, espera ×0.65/0.50/0.35, +25/45/65% tesoro</td></tr>
+              <tr><td><strong>Flotante</strong><span class="muted-code">FLOATY</span></td><td>T1 · 20/25/30s</td><td>Salto II/III, Caída Lenta I, Velocidad II</td></tr>
+              <tr><td><strong>Manos Calientes</strong><span class="muted-code">HOT_HANDS</span></td><td>T1 · 18/22/25s</td><td>Prisa III / IV / V</td></tr>
+              <tr><td><strong>Oleada de XP</strong><span class="muted-code">XP_SURGE</span></td><td>T2 · 15/18/22s</td><td>XP ×2.0 / ×3.5 / ×5.0</td></tr>
+              <tr><td><strong>Megafortuna</strong><span class="muted-code">MEGA_FORTUNE</span></td><td>T2 · 15/18/20s</td><td>+1/+2/+3 drops (excluye Iridio y Seda)</td></tr>
+              <tr><td><strong>Megabotin</strong><span class="muted-code">MEGA_LOOTING</span></td><td>T2 · 15/18/20s</td><td>+1/+2/+3 tiradas drops (no jefes/jugadores)</td></tr>
+              <tr><td><strong>Sed de Sangre</strong><span class="muted-code">BLOOD_THIRST</span></td><td>T2 · 12/15/18s</td><td>Robo de vida 15% / 25% / 35%</td></tr>
+              <tr><td><strong>Sobrecarga de Maná</strong><span class="muted-code">MANA_OVERFLOW</span></td><td>T3 · 10/12/15s</td><td>+12/+20/+30 Maná/s y -50% CD skills</td></tr>
+              <tr><td><strong>Furia Crítica</strong><span class="muted-code">CRIT_FURY</span></td><td>T3 · 8/10/12s</td><td>+25/40/60% PvE (+12.5/20/30% PvP)</td></tr>
+              <tr><td><strong>Intocable</strong><span class="muted-code">UNTOUCHABLE</span></td><td>T3 · 4/6/8s</td><td>Inmune a daño PvE (off en PvP)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="subtab-panel" data-subtab-group="bot" data-subtab-panel="neg">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Efecto</th><th>Tier / Duración (I/II/III)</th><th>Penalización</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Bajón Clásico</strong><span class="muted-code">CLASSIC_MUNCHIES</span></td><td>T1 · 25/30/35s</td><td>Hambre II/III + Lentitud I</td></tr>
+              <tr><td><strong>Paranoia</strong><span class="muted-code">PARANOIA</span></td><td>T1 · 20/25/30s</td><td>Oscuridad (3s) + sonidos falsos</td></tr>
+              <tr><td><strong>Estómago Vacío</strong><span class="muted-code">EMPTY_STOMACH</span></td><td>T2 · 20/20/20s</td><td>Saturación 0, comida a 4/3/2, Hambre II</td></tr>
+              <tr><td><strong>Cuerpo de Plomo</strong><span class="muted-code">LEAD_BODY</span></td><td>T2 · 20/25/30s</td><td>Lentitud III, Fatiga III, sin sprint</td></tr>
+              <tr><td><strong>Apagón de Maná</strong><span class="muted-code">MANA_BLACKOUT</span></td><td>T2 · 25/30/35s</td><td>Maná bloqueado en 0</td></tr>
+              <tr><td><strong>Veneno Rápido</strong><span class="muted-code">FAST_POISON</span></td><td>T3 · 12/15/18s</td><td>Veneno + 1.5/2.5/3.5 HP/s (piso 2 HP)</td></tr>
+              <tr><td><strong>Huesos de Cristal</strong><span class="muted-code">GLASS_BONES</span></td><td>T3 · 15/20/25s</td><td>Daño recibido ×1.60 / ×1.80 / ×2.00</td></tr>
+              <tr><td><strong>Soroche Agudo</strong><span class="muted-code">ACUTE_SOROCHE</span></td><td>T3 · 15/18/20s</td><td>Escarcha, Debilidad III, Náusea I, 1/1.5/2 dmg c/2s (ignora Coca/Iridio)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="view-footer-nav">
+        <button class="btn btn-ghost" data-view="forja">← Forja RPG</button>
+        <button class="btn btn-primary" data-view="economia">Economía y Jobs →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 10. ECONOMÍA ==================== -->
+    <section id="view-economia" class="view-panel">
+      <div class="view-header">
+        <div>
+          <h1>💰 Economía, Trabajos, Tienda y Mercado P2P</h1>
+          <p>Cómo ganar Soles (S/), subir oficios, arriesgar en clandestinos y comerciar con otros jugadores.</p>
+        </div>
+      </div>
+
+      <div class="calc-box">
+        <h4>📈 Calculadora de Tope Diario de Jobs</h4>
+        <div class="calc-controls">
+          <label>Niveles acumulados en todos tus Jobs:
+            <input id="calcJobLvls" type="range" min="0" max="60" value="12">
+            <strong id="calcJobLvlsOut" style="color:var(--gold)">12 niveles</strong>
+          </label>
+        </div>
+        <div class="calc-results">
+          <div class="calc-stat"><div class="val" id="calcJobCap">S/ 7,200</div><div class="lbl">Tu tope diario (máx. S/ 12,000)</div></div>
+          <div class="calc-stat"><div class="val" id="calcJobBonus">+S/ 1,200</div><div class="lbl">Bono sobre base de S/ 6,000</div></div>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <button class="subtab-btn active" data-subtab-group="eco" data-subtab="legales">🛠 Jobs Legales (6)</button>
+        <button class="subtab-btn" data-subtab-group="eco" data-subtab="cland">🗡 Clandestinos (2)</button>
+        <button class="subtab-btn" data-subtab-group="eco" data-subtab="tienda">🏪 Tienda y /vender</button>
+        <button class="subtab-btn" data-subtab-group="eco" data-subtab="mercado">⚖ Mercado P2P</button>
+      </div>
+
+      <div class="subtab-panel active" data-subtab-group="eco" data-subtab-panel="legales">
+        <p style="font-size:13px;color:var(--muted)">1.er job base <strong>GRATIS</strong>. Subir nivel: <code>250 × sig_nivel S/</code> (+30% en Herrero). Spawners/granjas pagan 15%.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Oficio</th><th>Desbloqueo</th><th>Pagos base</th><th>Perk por nivel</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Minero</strong></td><td>500 S/</td><td>Cuarzo 3 · Carbón/Cobre 4 · Hierro/Red/Lapis 7 · Oro 10 · Diam./Esmer. 20 · Debris 35 · Cobalto 18 · Titanio 24 · Tungst. 28 · Osmio 36 · Iridio 45 S/</td><td>+1.5% vel. minado</td></tr>
+              <tr><td><strong>Leñador</strong></td><td>400 S/</td><td>Tronco natural sin pelar: 4.5 S/</td><td>+1.5% vel. tala</td></tr>
+              <tr><td><strong>Cazador</strong></td><td>600 S/</td><td>Común 8 · Grinder 2 · Élite 14 · Rinconada 28 · Mini-Jefe 60 · Jefe Mayor 120 S/</td><td>+1% daño PvE</td></tr>
+              <tr><td><strong>Agricultor</strong></td><td>400 S/</td><td>Cultivo maduro 4 · Verruga Nether 2 S/</td><td>+2% doble drop + Lab Genético</td></tr>
+              <tr><td><strong>Pescador</strong></td><td>300 S/</td><td>24 S/ por captura (anti-AFK tras 10 iguales)</td><td>Suerte pasiva (+1 Nv4, +2 Nv7, +3 Nv10)</td></tr>
+              <tr><td><strong>Herrero</strong></td><td>1,000 S/ + 2 base Nv.3</td><td>Craft vanilla 6 S/ base (CD 4s) · Sube solo con Soles</td><td>Mejora rarezas de <code>/forja</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="subtab-panel" data-subtab-group="eco" data-subtab-panel="cland">
+        <div class="grid-2">
+          <div class="card">
+            <h4>Choro (<code>/choro</code>) <span class="badge badge-danger">Sin tumba</span></h4>
+            <p style="font-size:13px">Unlock <strong>2,500 S/</strong> + 3 no-clandestinos Nv.3. Toggle CD 1h online. Agáchate detrás de la víctima con <code>ctm:ganzua_choro</code>: roba <strong>1–3%</strong> (10–500 S/, CD 15–20m). Riesgo alerta: <strong>50% (Nv.1) → 20% (Nv.10)</strong>.</p>
+          </div>
+          <div class="card">
+            <h4>Asesino (<code>/asesino</code> · <code>/bounty</code>) <span class="badge badge-danger">Sin tumba</span></h4>
+            <p style="font-size:13px">Unlock <strong>4,500 S/</strong> + Choro Nv.2. Speed I en sigilo/noche + <strong>+5% a +20%</strong> espalda. Contratos mín. <strong>4,000 S/</strong> (expiran 5h online, reembolso 90%). Tras matar: <strong>20m Vulnerabilidad</strong> (brillo rojo, sin tumba).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="subtab-panel" data-subtab-group="eco" data-subtab-panel="tienda">
+        <div class="card">
+          <ul class="compact-list" style="font-size:13px">
+            <li><strong>/tienda:</strong> 23 decorativos/utilidades + 39 packs ×16 de construcción (precios fijos). Confirmación ≥ 15,000 S/.</li>
+            <li><strong>/vender:</strong> 20 materiales vanilla. Tope personal <strong>5,000 S/día</strong>. Cae <strong>-5% cada 192 ítems</strong> vendidos globalmente (piso 40%) y recupera <strong>25% del déficit cada 24h</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="subtab-panel" data-subtab-group="eco" data-subtab-panel="mercado">
+        <div class="card">
+          <ul class="compact-list" style="font-size:13px">
+            <li>Límite de órdenes activas: <code>2 + rango</code> (2..7). Máximo <strong>1,500,000 S/</strong>. Expiran en <strong>72h</strong>.</li>
+            <li>Comisión: <strong>8%</strong> (&lt;25,000 S/) o <strong>12%</strong> (≥25,000 S/). 50% va a La Tinka.</li>
+            <li>Incluye <strong>ofertas privadas</strong> (<code>/mercado vender &lt;precio&gt; &lt;jugador&gt;</code>) y <strong>encargos con escrow</strong> (1–1,728 ítems prístinos; raros desde N1).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="view-footer-nav">
+        <button class="btn btn-ghost" data-view="botanica">← Botánica y Genética</button>
+        <button class="btn btn-primary" data-view="progresion">Rangos, Parcelas y Extras →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 11. PROGRESIÓN Y EXTRAS ==================== -->
+    <section id="view-progresion" class="view-panel">
+      <div class="view-header">
+        <div>
+          <h1>👑 Rangos, Parcelas, Azar, Cosméticos, Muebles y Cuadros</h1>
+          <p>Todo lo demás del servidor organizado en pestañas limpias.</p>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <button class="subtab-btn active" data-subtab-group="prog" data-subtab="rangos">👑 Rangos</button>
+        <button class="subtab-btn" data-subtab-group="prog" data-subtab="parcelas">🏡 Parcelas y Tumbas</button>
+        <button class="subtab-btn" data-subtab-group="prog" data-subtab="azar">🎰 Tinka y Ruleta</button>
+        <button class="subtab-btn" data-subtab-group="prog" data-subtab="cucardas">💋 Cucardas y NPCs</button>
+        <button class="subtab-btn" data-subtab-group="prog" data-subtab="decor">✨ Cosméticos y Muebles</button>
+        <button class="subtab-btn" data-subtab-group="prog" data-subtab="cuadros">🖼 Cuadros GIF</button>
+      </div>
+
+      <div class="subtab-panel active" data-subtab-group="prog" data-subtab-panel="rangos">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Nivel</th><th>Andina / Virreinal</th><th>Costo vivo</th><th>Requisito</th><th>Desbloqueos</th></tr></thead>
+            <tbody>
+              <tr><td><strong>N0</strong></td><td>Viajero</td><td>—</td><td>—</td><td>1 parcela · 2 órdenes mercado · 1 cuadro</td></tr>
+              <tr><td><strong>N1</strong></td><td>Chasqui / Hidalgo</td><td><strong>3,000 S/</strong></td><td>Ninguno</td><td>2 homes · 3 órdenes · 2 parcelas · 2 cuadros · <code>/hat</code> · encargos raros</td></tr>
+              <tr><td><strong>N2</strong></td><td>Sinchi / Conde</td><td><strong>8,500 S/</strong></td><td>16 Cobalto o Titanio</td><td>3 homes · 4 órdenes · 3 parcelas · 3 cuadros · -10% Pase Minero · Mesa Portátil</td></tr>
+              <tr><td><strong>N3</strong></td><td>Curaca / Conquistador</td><td><strong>22,000 S/</strong></td><td>1 Jefe o Mini-Jefe</td><td>5 homes · 5 órdenes · 4 parcelas · 4 cuadros · <strong>Monturas</strong> · <code>/workbench</code> · Monolito 50×50</td></tr>
+              <tr><td><strong>N4</strong></td><td>Apu / Duque</td><td><strong>50,000 S/</strong></td><td>Muki y Tunche</td><td>7 homes · 6 órdenes · 5 parcelas · 5 cuadros · <strong>EnderChest gratis</strong> · +10 Maná</td></tr>
+              <tr><td><strong>N5</strong></td><td>Inca / Virrey</td><td><strong>120,000 S/</strong></td><td>Muki, Tunche y Amaru</td><td>10 homes · 7 órdenes · 6 parcelas · 6 cuadros · <strong><code>/tumba tp</code></strong> · <strong>Pase Minero gratis</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="subtab-panel" data-subtab-group="prog" data-subtab-panel="parcelas">
+        <div class="grid-2">
+          <div class="card"><h4>Parcelas (<code>/parcelas</code>)</h4><ul class="compact-list" style="font-size:13px"><li><code>ctm:claim_10</code> (<strong>11×11 real</strong>): 2,000 S/, N0+</li><li><code>ctm:claim_25</code> (25×25): 9,000 S/, N1+</li><li><code>ctm:claim_50</code> (<strong>51×51 real</strong>): 35,000 S/ + 4 Osmio, N3+</li><li>PvP/explosiones OFF y sync automático con clanes BetterTeams.</li></ul></div>
+          <div class="card"><h4>Tumbas (<code>/tumba</code>)</h4><ul class="compact-list" style="font-size:13px"><li><strong>15 min privada</strong> + <strong>5 min pública</strong> (el tiempo solo corre si el chunk está cargado).</li><li><code>/tumba tp</code> (Rango N5): <strong>5,000 S/</strong>, CD 30m, confirmación 20s.</li><li>Purga diaria dentro de La Rinconada a las 6:00 AM PET.</li></ul></div>
+        </div>
+      </div>
+
+      <div class="subtab-panel" data-subtab-group="prog" data-subtab-panel="azar">
+        <div class="grid-2">
+          <div class="card"><h4>La Tinka (<code>/tinka</code>)</h4><p style="font-size:13px">Sorteo <strong>sábados 21:00 PET</strong>. Elegible ≥100 S/ aportados y online. Hasta 3 boletos extra (400 S/ c/u, +12% peso). Hasta 3 ganadores (25% pozo, tope 5,000 S/).</p></div>
+          <div class="card"><h4>Ruleta Diaria (<code>/ruleta</code>)</h4><p style="font-size:13px">Apuestas <strong>12:00–21:30 PET</strong> (mín. <strong>200 S/</strong>), giro <strong>22:00 PET</strong>. Ganador lleva <strong>95%</strong> + 1 premio base (incluye <strong>Libros Sobrecargados +1</strong>). &lt;2 jugadores = reembolso 100%.</p></div>
+        </div>
+      </div>
+
+      <div class="subtab-panel" data-subtab-group="prog" data-subtab-panel="cucardas">
+        <div class="grid-2">
+          <div class="card"><h4>Las Cucardas</h4><p style="font-size:13px">Mega-aldea segura con 15 NPCs. Servicio <strong>1,000 S/</strong> (CD 5s): <strong>10%</strong> +0.5♥ (máx +3.0♥, se pierde al morir) · <strong>10%</strong> Enfermedad Venérea (8m; cura Penicilina 900 S/, previene Protección 300 S/).</p></div>
+          <div class="card"><h4>NPCs Guía</h4><p style="font-size:13px"><strong>Pedro Castillo</strong> (Spawn: da Celular gratis y abre Glosario) · <strong>La Paisana Jacinta</strong> (Cúpula Blanca: vende consumibles peruanos e info de Rinconada).</p></div>
+        </div>
+      </div>
+
+      <div class="subtab-panel" data-subtab-group="prog" data-subtab-panel="decor">
+        <div class="card"><h4>5 Sombreros 3D y 13 Auras (<code>/cosmeticos</code> · <code>/particulas</code>)</h4><p style="font-size:13px">Sombreros (gratis por rango): Chullo (N0), Sombrero Pedro (N0), Lentes Chicha (N1), Máscara Muki (N2), Corona Inti (N4). Auras (2,500–15,000 S/): Chicha, Rinconada, Supay (N2+1 Boss), Espirales (Fuego/Andino/Arcano), Sol, Corona Ángel, Alas (Vampiro/Fuego), Rúnicos (Cian/Carmesí/Dorado).</p></div>
+        <div class="card"><h4>19 Muebles Peruanos y 8 Bloques de Construcción</h4><p style="font-size:13px"><strong>Muebles:</strong> Farol Minero (350), Banca Algarrobo (420), Jaba Chicha (480), Mesa Chichería (500), Silla (550), Bandera Perú (650), Tapete Aguayo (700), Cajón (800), Vasija Nazca (900), Torito Pucará (950), Cabeza Clava (1,000), Barril Chicha (1,100), Retablo (1,200), Farol Colonial (1,250), Ekeko (1,300), Cartel Neón (1,400), Parrilla (1,600), Tumi Dorado (1,900), Bandera XL (2,600 S/).</p><p style="font-size:13px;margin-bottom:0"><strong>Bloques (×16):</strong> Adobe (100), Algarrobo (110), Teja (120), Pizarra Puno (120), Sillar (125), Sacsayhuamán (145), Aguayo (170), Sillar Tallado (180 S/).</p></div>
+      </div>
+
+      <div class="subtab-panel" data-subtab-group="prog" data-subtab-panel="cuadros">
+        <div class="calc-box">
+          <h4>🧮 Calculadora de Costo de <code>/cuadro</code></h4>
+          <div class="calc-controls">
+            <label>Tipo: <select id="calcCfType"><option value="static">Imagen estática (250 S/ bloque)</option><option value="gif">GIF animado (500 S/ bloque)</option></select></label>
+            <label>Ancho: <input id="calcCfW" type="number" min="1" max="6" value="2" style="width:64px"></label>
+            <label>Alto: <input id="calcCfH" type="number" min="1" max="4" value="2" style="width:64px"></label>
+          </div>
+          <div class="calc-results">
+            <div class="calc-stat"><div class="val" id="calcCfTotal">S/ 1,000</div><div class="lbl">Costo total</div></div>
+            <div class="calc-stat"><div class="val" id="calcCfRefund">S/ 500</div><div class="lbl">Reembolso al eliminar (50%)</div></div>
+            <div class="calc-stat"><div class="val" id="calcCfMax">6×4 máx.</div><div class="lbl">Dimensión máxima</div></div>
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin:10px 0 0">PNG/JPG/GIF (máx 5 MB, 4096×4096, GIF 15 FPS / 150 frames). <span class="badge badge-wip">⚠ Bug visual</span> <code>/cuadro lista</code> muestra <code>/1</code> aunque tu rango permita hasta 6.</p>
+        </div>
+      </div>
+
+      <div class="view-footer-nav">
+        <button class="btn btn-ghost" data-view="economia">← Economía y Jobs</button>
+        <button class="btn btn-primary" data-view="comandos">Comandos de Jugador →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 12. COMANDOS ==================== -->
+    <section id="view-comandos" class="view-panel">
+      <div class="view-header">
+        <div>
+          <h1>⌨ Comandos de Jugador</h1>
+          <p>Filtra al instante y copia cualquier comando con un clic.</p>
+        </div>
+      </div>
+
+      <input class="inline-filter" data-filter-target="pcmd" type="search" placeholder="Filtrar comandos (ej. mercado, fondo, tumba)...">
+      <span data-filter-count="pcmd" style="font-size:12px;color:var(--muted);margin-left:8px"></span>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Comando</th><th>Función</th></tr></thead>
+          <tbody>
+            <tr data-filter-item="pcmd" data-cat="all"><td><div class="cmd-box"><code>/cel</code><button class="cmd-copy">Copiar</button></div></td><td>Abre el Celular Chicha (<code>/celular</code>, <code>/telefono</code>, <code>/phone</code>, <code>/menu</code>).</td></tr>
+            <tr data-filter-item="pcmd" data-cat="all"><td><div class="cmd-box"><code>/guia</code><button class="cmd-copy">Copiar</button></div></td><td>Abre esta Guía Web Interactiva (<code>/guiaweb</code>, <code>/wikiweb</code>). Usa <code>/guia item</code> para recibir el celular.</td></tr>
+            <tr data-filter-item="pcmd" data-cat="all"><td><div class="cmd-box"><code>/fondo &lt;oscuro|jenny|andino|chicha|nether&gt;</code><button class="cmd-copy">Copiar</button></div></td><td>Cambia el fondo del celular.</td></tr>
+            <tr data-filter-item="pcmd" data-cat="all"><td><div class="cmd-box"><code>/cel modo &lt;angosto|ancho&gt;</code><button class="cmd-copy">Copiar</button></div></td><td>Alterna vista 5 columnas y clásica.</td></tr>
+            <tr data-filter-item="pcmd" data-cat="all"><td><div class="cmd-box"><code>/glosario</code><button class="cmd-copy">Copiar</button></div></td><td>Glosario interactivo clásico in-game.</td></tr>
+            <tr data-filter-item="pcmd" data-cat="all"><td><div class="cmd-box"><code>/tienda</code> · <code>/vender</code><button class="cmd-copy">Copiar</button></div></td><td>Tienda oficial y venta diaria dinámica.</td></tr>
+            <tr data-filter-item="pcmd" data-cat="all"><td><div class="cmd-box"><code>/mercado [vender|buscar|misventas|encargos]</code><button class="cmd-copy">Copiar</button></div></td><td>Mercado P2P, ofertas privadas y encargos.</td></tr>
+            <tr data-filter-item="pcmd" data-cat="all"><td><div class="cmd-box"><code>/jobs</code> · <code>/rangos</code> · <code>/parcelas</code><button class="cmd-copy">Copiar</button></div></td><td>Oficios, rangos nobiliarios y parcelas/clanes.</td></tr>
+            <tr data-filter-item="pcmd" data-cat="all"><td><div class="cmd-box"><code>/boss</code> · <code>/recompensas</code><button class="cmd-copy">Copiar</button></div></td><td>Radar de jefes, Pase Minero y botín instanciado.</td></tr>
+            <tr data-filter-item="pcmd" data-cat="all"><td><div class="cmd-box"><code>/forja [reforja|recetas]</code> · <code>/recetas</code><button class="cmd-copy">Copiar</button></div></td><td>Forja RPG (Herrero) y visor de recetas.</td></tr>
+            <tr data-filter-item="pcmd" data-cat="all"><td><div class="cmd-box"><code>/tinka [boleto]</code> · <code>/ruleta</code><button class="cmd-copy">Copiar</button></div></td><td>La Tinka semanal y Ruleta diaria.</td></tr>
+            <tr data-filter-item="pcmd" data-cat="all"><td><div class="cmd-box"><code>/choro [toggle|lista]</code> · <code>/asesino [toggle|lista]</code><button class="cmd-copy">Copiar</button></div></td><td>Profesiones clandestinas y lista de activos.</td></tr>
+            <tr data-filter-item="pcmd" data-cat="all"><td><div class="cmd-box"><code>/bounty &lt;jugador&gt; &lt;monto&gt; | lista | aceptar &lt;jugador&gt;</code><button class="cmd-copy">Copiar</button></div></td><td>Contratos de Asesino (mín. 4,000 S/).</td></tr>
+            <tr data-filter-item="pcmd" data-cat="all"><td><div class="cmd-box"><code>/tumba tp [confirmar]</code><button class="cmd-copy">Copiar</button></div></td><td>TP a tu lápida activa (Rango N5, 5,000 S/).</td></tr>
+            <tr data-filter-item="pcmd" data-cat="all"><td><div class="cmd-box"><code>/cosmeticos [ver|particulas]</code> · <code>/particulas</code><button class="cmd-copy">Copiar</button></div></td><td>Armario 3D y toggle anti-lag de partículas.</td></tr>
+            <tr data-filter-item="pcmd" data-cat="all"><td><div class="cmd-box"><code>/hud</code><button class="cmd-copy">Copiar</button></div></td><td>Activa/oculta HUD y scoreboard.</td></tr>
+            <tr data-filter-item="pcmd" data-cat="all"><td><div class="cmd-box"><code>/cuadro &lt;crear|lista|eliminar&gt;</code><button class="cmd-copy">Copiar</button></div></td><td>Cuadros PNG/JPG/GIF en paredes.</td></tr>
+            <tr data-filter-item="pcmd" data-cat="all"><td><div class="cmd-box"><code>/tpaaceptar</code> · <code>/tparechazar</code> · <code>/whasachat salir</code><button class="cmd-copy">Copiar</button></div></td><td>Respuestas rápidas de Ender Drive y Whasacraft.</td></tr>
+            <tr data-filter-item="pcmd" data-cat="all"><td><div class="cmd-box"><code>/tpa</code> · <code>/sethome</code> · <code>/home</code> · <code>/spawn</code> · <code>/msg</code><button class="cmd-copy">Copiar</button></div></td><td>Comandos básicos EssentialsX.</td></tr>
+            <tr data-filter-item="pcmd" data-cat="all"><td><div class="cmd-box"><code>/skin set &lt;skin&gt;</code><button class="cmd-copy">Copiar</button></div></td><td>Cambia tu skin (SkinsRestorer).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="view-footer-nav">
+        <button class="btn btn-ghost" data-view="progresion">← Rangos, Parcelas y Extras</button>
+        <button class="btn btn-primary" data-view="inicio">Volver al Inicio ↺</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="mcTooltip" class="mc-tooltip" role="tooltip"></div>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-modal">
+      <div class="lightbox-head">
+        <div id="lightboxCap" class="lb-caption"></div>
+        <button id="lightboxClose" class="lb-close">Cerrar ✕</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" src="" alt="Vista ampliada">
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/guide.js?v=3"></script>
+</body>
+</html>
