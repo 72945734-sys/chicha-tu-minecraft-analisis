@@ -1,0 +1,25 @@
+# 是否启用此功能
+# Whether to enable the static-fakeplayers feature
+enabled: false
+# 延迟生成时间（单位：秒）
+# 等待服务器核心、地图和其它插件完全准备就绪后再生成，防止找不到世界
+# Delay before spawning (in seconds)
+# Wait until server, worlds, and other plugins are fully loaded to prevent errors
+delay: 5
+# 默认生成位置
+# Default Spawn Location
+default-location:
+  world: world
+  x: 0.5
+  y: 64.0
+  z: 0.5
+  yaw: 0.0
+  pitch: 0.0
+# 静态持久假人列表
+# List of static fake players to be spawned automatically
+static-fakeplayers:
+- name: Npc_1
+  skin: bot
+  ticking: false
+  location: null
+  settings: null

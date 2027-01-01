@@ -1,0 +1,190 @@
+name: ChichaTuMinecraftCore
+version: '1.0.0'
+main: com.elfr8d.chichatuminecraft.ChichaTuMinecraftCore
+api-version: '26.3'
+authors: [elfr8d]
+description: Core gameplay, economy, RPG combat, La Rinconada, bosses, NPCs, HUD & GUI suite for Chicha tu Minecraft.
+depend:
+  - CraftEngine
+softdepend:
+  - BetterModel
+  - BetterHud
+  - Vault
+  - WorldEdit
+  - WorldGuard
+  - BetterTeams
+  - FancyNpcs
+  - LuckPerms
+  - PlaceholderAPI
+  - Essentials
+  - CustomFrames
+  - packetevents
+
+commands:
+  cel:
+    description: Abre el Celular de Chicha tu Minecraft (todas las apps y menús)
+    usage: /cel [fondo <tema>|modo <angosto|ancho>|item|ajustes]
+    aliases: [celular, telefono, phone]
+  fondo:
+    description: Cambia el fondo de pantalla del celular (oscuro, jenny, andino, chicha, nether)
+    usage: /fondo [oscuro|jenny|andino|chicha|nether]
+    aliases: [wallpaper, tema]
+  tpaaceptar:
+    description: Acepta una solicitud pendiente de teletransporte de Ender Drive
+    usage: /tpaaceptar
+  tparechazar:
+    description: Rechaza una solicitud pendiente de teletransporte de Ender Drive
+    usage: /tparechazar
+  whasachat:
+    description: Controla la sesión de chat en vivo de Whasacraft
+    usage: /whasachat <salir|con <jugador>>
+  menu:
+    description: Abre el Celular / Menú Central de Chicha tu Minecraft
+    usage: /menu
+  glosario:
+    description: Abre el Glosario / Guía interactiva del servidor
+    usage: /glosario [capitulo]
+  guia:
+    description: Abre la Guía Web interactiva del servidor (usa /guia item para recibir el celular)
+    usage: /guia [item]
+    aliases: [guiaweb, wikiweb]
+    permission: ctm.player
+  guiastaff:
+    description: Abre el Manual Operativo Web privado de Staff y Admin (solo por comando)
+    usage: /guiastaff
+    aliases: [staffweb, adminweb]
+  tienda:
+    description: Abre la Tienda Oficial (Decorativos, Construcción y Vender)
+    usage: /tienda [decorativos|construccion|vender]
+  vender:
+    description: Abre la pestaña de venta diaria de recursos
+    usage: /vender
+  parcelas:
+    description: Abre el menú de Parcelas y Clanes
+    usage: /parcelas
+  boss:
+    description: Abre el Radar de Jefes Mayores y acceso a La Rinconada
+    usage: /boss
+  jobs:
+    description: Abre el sistema de Trabajos con tope escalable
+    usage: /jobs
+  rangos:
+    description: Abre el árbol de Rangos Nobiliarios (Andino / Virreinal)
+    usage: /rangos
+  recompensas:
+    description: Abre el cofre virtual de botín instanciado de Jefes
+    usage: /recompensas
+  hud:
+    description: Activa o desactiva la tarjeta lateral y el Scoreboard de Chicha tu Minecraft
+    usage: /hud
+  cosmeticos:
+    description: Abre el Armario de Cosméticos 3D (Sombreros peruanos y Partículas Avanzadas)
+    usage: /cosmeticos [ver|particulas]
+    aliases: [armario, sombreros, auras]
+  particulas:
+    description: Oculta o muestra partículas cosméticas de otros jugadores (Anti-Lag)
+    usage: /particulas
+    aliases: [antilagparticulas, toggleparticulas]
+  tumba:
+    description: Teletransporte a tu lápida activa (Rango 5+, costo alto con confirmación)
+    usage: /tumba tp [confirmar]
+    aliases: [lapida, grave]
+  choro:
+    description: Activa/desactiva la profesión clandestina de Choro o lista choros activos
+    usage: /choro [toggle|lista]
+    aliases: [ladron]
+  asesino:
+    description: Activa/desactiva Asesino, modo duelo con Daga, tabloide o lista de asesinos activos
+    usage: /asesino [toggle|lista|duelo|tabloide]
+    aliases: [sicario]
+  ley:
+    description: Oficio de Ley (Rondero Andino / Policía Virreinal)
+    usage: /ley [toggle|lista|acudir [jugador]|estado]
+    aliases: [rondero, policia]
+  bounty:
+    description: Crea o consulta contratos de recompensa para la profesión de Asesino
+    usage: /bounty <jugador> <monto> | /bounty lista
+    aliases: [contrato, recompensa]
+  mercado:
+    description: Abre el Mercado P2P de jugadores (ventas directas, ofertas privadas y encargos con escrow)
+    usage: /mercado [vender <precio_total> [jugador]|buscar <texto>|misventas|encargos|misencargos|encargar <item_id> <cantidad> <precio_total>]
+    aliases: [market]
+  tinka:
+    description: Abre La Tinka Chicha (pozo acumulado semanal, clasificación y boletos extra)
+    usage: /tinka [boleto]
+    aliases: [latinka, loteria, pozo]
+  ruleta:
+    description: Abre la App Ruleta / Pozo Acumulado diario (12:00-21:30 apuestas, 22:00 sorteo)
+    usage: /ruleta
+    aliases: [jackpot, pozodiario]
+  forja:
+    description: Abre la Estación de Forja RPG, Reforja y Encargos Diarios (exclusivo para Herreros)
+    usage: /forja [reforja|recetas|encargos]
+    aliases: [forjar, herreria, yunque]
+  encargos:
+    description: Abre los 5 Encargos Diarios de Herrero (ordenados de mayor a menor pago)
+    usage: /encargos
+    aliases: [encargosherrero, pedidosherrero]
+  recetas:
+    description: Abre el Visor de Recetas de Forja RPG (visible para todos los jugadores)
+    usage: /recetas [early|mid|late]
+    aliases: [recetario, forjarecetas]
+  hechizo:
+    description: Sistema de Hechicería y Lenguaje Rúnico (Mesa de Tejido, Transmutación, Extracción, Debug)
+    usage: /hechizo [mesa|transmutar|encargos|imbuir|extraer|desimbuir|debug|info|dar <item> [cantidad] [tier]]
+    aliases: [magia, runas, sorcery]
+  duelo:
+    description: Sistema de Duelos 1v1 con 100% daño mágico puro (sin caps)
+    usage: /duelo <jugador|aceptar|rechazar|cancelar|estado>
+    aliases: [duel, pvpduelo]
+  cazador:
+    description: Invocación diaria privada de Jefes para Cazador Nv.11-16
+    usage: /cazador [boss_id]
+    aliases: [invocar, caceria]
+  lenador:
+    description: Encargos diarios de carpintería y suministros para Leñador
+    usage: /lenador
+    aliases: [encargoslenador, carpinteria]
+  minero:
+    description: Trueque diario de minerales y encargos para Minero
+    usage: /minero
+    aliases: [trueque, truequeminero]
+  ctm:
+    description: Comandos administrativos de Chicha tu Minecraft
+    usage: /ctm <setspawn|pastespawn|pastecamp|setupnpcs|movepedro|movejacinta|setupcucardas|setcucardas|cucardanpc|spawnboss|spawnmob|spawnfauna|settop|removetop|testreset|tinka|wl|give|reload|info>
+
+permissions:
+  ctm.admin:
+    description: Acceso administrativo completo a Chicha tu Minecraft
+    default: op
+    children:
+      ctm.staff: true
+      ctm.whitelist: true
+      ctm.whitelist.toggle: true
+  ctm.staff:
+    description: Acceso staff base (/guiastaff y /ctm info)
+    default: op
+  ctm.whitelist:
+    description: Gestión diaria de whitelist por nick (/ctm wl add, remove, list)
+    default: op
+  ctm.whitelist.toggle:
+    description: Activar, desactivar y recargar whitelist.yml (/ctm wl on, off, reload)
+    default: op
+  ctm.role.soporte:
+    description: Etiqueta visual [Soporte] en Chat y TabList
+    default: false
+  ctm.role.builder:
+    description: Etiqueta visual [Builder] en Chat y TabList
+    default: false
+  ctm.role.mod:
+    description: Etiqueta visual [Mod] en Chat y TabList
+    default: false
+  ctm.role.admin:
+    description: Identificación de rol Admin
+    default: false
+  ctm.role.owner:
+    description: Identificación de rol Owner
+    default: false
+  ctm.player:
+    description: Permisos base de jugador de Chicha tu Minecraft
+    default: true

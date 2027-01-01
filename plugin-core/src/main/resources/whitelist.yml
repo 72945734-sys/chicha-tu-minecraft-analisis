@@ -1,0 +1,8 @@
+# ==============================================================================
+# Chicha tu Minecraft — Whitelist Nativa por Nick (No-Premium / online-mode=false)
+# Administrable en vivo con /ctm wl <on|off|add|remove|list|reload>
+# ==============================================================================
+enabled: true
+kick_message: "<#FACC15><bold>Chicha tu Minecraft</bold>\n<#CBD5E1>Este servidor es privado con lista blanca.\n<#94A3B8>Pide al administrador que agregue tu nick con <#38BDF8>/ctm wl add <nick>"
+allowed_players:
+  - elfr8d

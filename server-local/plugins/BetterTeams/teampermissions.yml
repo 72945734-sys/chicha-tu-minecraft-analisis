@@ -1,0 +1,115 @@
+create:
+  enabled: true
+leave:
+  enabled: true
+  rank: DEFAULT
+disband:
+  enabled: true
+  rank: OWNER
+description:
+  enabled: true
+  rank: OWNER
+invite:
+  enabled: true
+  rank: ADMIN
+join:
+  enabled: true
+name:
+  enabled: true
+  rank: OWNER
+open:
+  enabled: true
+  rank: OWNER
+info:
+  enabled: true
+kick:
+  enabled: true
+  rank: ADMIN
+promote:
+  enabled: true
+  rank: OWNER
+demote:
+  enabled: true
+  rank: OWNER
+home:
+  enabled: true
+  rank: DEFAULT
+sethome:
+  enabled: true
+  rank: ADMIN
+ban:
+  enabled: true
+  rank: ADMIN
+unban:
+  enabled: true
+  rank: ADMIN
+chat:
+  enabled: true
+  rank: DEFAULT
+color:
+  enabled: true
+  rank: OWNER
+title:
+  enabled: true
+  rank: OWNER
+top:
+  enabled: true
+baltop:
+  enabled: false
+rank:
+  enabled: true
+delhome:
+  enabled: true
+  rank: ADMIN
+ally:
+  enabled: true
+  rank: OWNER
+neutral:
+  enabled: true
+  rank: OWNER
+allychat:
+  enabled: true
+  rank: DEFAULT
+list:
+  enabled: true
+warp:
+  enabled: false
+  rank: DEFAULT
+setwarp:
+  enabled: false
+  rank: ADMIN
+delwarp:
+  enabled: false
+  rank: ADMIN
+warps:
+  enabled: false
+  rank: DEFAULT
+echest:
+  enabled: false
+  rank: DEFAULT
+rankup:
+  enabled: true
+  rank: OWNER
+tag:
+  enabled: true
+  rank: OWNER
+anchor:
+  enabled: true
+  rank: DEFAULT
+setanchor:
+  enabled: true
+  rank: ADMIN
+pvp:
+  enabled: true
+  rank: ADMIN
+chest:
+  enabled: true
+deposit:
+  enabled: false
+  rank: DEFAULT
+bal:
+  enabled: false
+  rank: DEFAULT
+withdraw:
+  enabled: false
+  rank: ADMIN

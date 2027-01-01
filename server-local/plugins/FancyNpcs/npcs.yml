@@ -1,0 +1,460 @@
+npcs:
+  66b090d1-3aa0-4f29-a07c-a23b11518443:
+    name: ctm_pedro_castillo
+    creator: 0d97dfe8-8904-45e2-81bf-2cf96c154eb7
+    displayName: <#FACC15><bold>Pedro Castillo</bold>
+    type: PLAYER
+    location:
+      world: world
+      x: 46.293289225904786
+      y: 67.0
+      z: 76.50357124388589
+      yaw: -59.30002
+      pitch: 10.450006
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: 8
+    interactionCooldown: 0.5
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      identifier: skin_pedro_castillo.png
+      variant: AUTO
+      mirrorSkin: false
+  66bbdb50-bfdc-4a34-88a9-32e32f943084:
+    name: ctm_cucarda_5
+    creator: 235061bd-757d-4e6f-87b8-76ae9f8feb8b
+    displayName: <#F472B6>Marisol <#FACC15>♥
+    type: PLAYER
+    location:
+      world: world
+      x: 564.4081650075575
+      y: 117.0
+      z: -655.3000000119209
+      yaw: -163.51587
+      pitch: 27.750042
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: 8
+    interactionCooldown: 0.5
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      identifier: cucarda_5.png
+      variant: SLIM
+      mirrorSkin: false
+  70426200-d11e-4917-a72c-eaa0a3d49f2e:
+    name: ctm_cucarda_2
+    creator: c14e5ee9-a0f1-4891-bf31-a66086fe2800
+    displayName: <#F472B6>Esmeralda <#FACC15>♥
+    type: PLAYER
+    location:
+      world: world
+      x: 536.2451996780634
+      y: 117.0
+      z: -668.536319220711
+      yaw: -87.31641
+      pitch: 22.350027
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: 8
+    interactionCooldown: 0.5
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      identifier: cucarda_2.png
+      variant: SLIM
+      mirrorSkin: false
+  b817eff8-8f03-4a1e-93f1-62acb86f7a4c:
+    name: ctm_cucarda_4
+    creator: 922cb688-bade-449c-9d08-104a5ba0ee7a
+    displayName: <#F472B6>Katiuska <#FACC15>♥
+    type: PLAYER
+    location:
+      world: world
+      x: 565.5873689337836
+      y: 117.0
+      z: -661.8896857394387
+      yaw: 64.4834
+      pitch: 21.300045
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: 8
+    interactionCooldown: 0.5
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      identifier: cucarda_4.png
+      variant: AUTO
+      mirrorSkin: false
+  b54a6116-26d9-47e1-a213-92f7c675926b:
+    name: ctm_cucarda_12
+    creator: 6dff099d-558b-4d5c-aad9-10ad01addcf9
+    displayName: <#F472B6>Jazmín <#FACC15>♥
+    type: PLAYER
+    location:
+      world: world
+      x: 549.3459884295492
+      y: 117.0
+      z: -664.7085388760129
+      yaw: -151.66748
+      pitch: 12.750061
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: 8
+    interactionCooldown: 0.5
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      identifier: cucarda_6.png
+      variant: SLIM
+      mirrorSkin: false
+  3a7e11a8-daf0-4343-b766-f7e9a9012503:
+    name: ctm_cucarda_8
+    creator: d02b499c-da7c-4082-bca9-2380836c8730
+    displayName: <#F472B6>Milagros <#FACC15>♥
+    type: PLAYER
+    location:
+      world: world
+      x: 514.6999999880791
+      y: 118.0
+      z: -677.5017067306816
+      yaw: -86.11792
+      pitch: 22.650068
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: 8
+    interactionCooldown: 0.5
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      identifier: cucarda_2.png
+      variant: SLIM
+      mirrorSkin: false
+  d7abdf90-3a15-450a-b300-91d47906cdda:
+    name: ctm_cucarda_9
+    creator: 71b295a0-09db-442a-8bdb-b1af4dc121f6
+    displayName: <#F472B6>Fiorella <#FACC15>♥
+    type: PLAYER
+    location:
+      world: world
+      x: 519.604776789035
+      y: 118.0
+      z: -672.6999999880791
+      yaw: 173.08228
+      pitch: 7.800068
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: 8
+    interactionCooldown: 0.5
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      identifier: cucarda_3.png
+      variant: SLIM
+      mirrorSkin: false
+  c7e9cd83-e02e-4026-b170-8d711260b88a:
+    name: ctm_cucarda_14
+    creator: 16be3f98-5b31-44a7-892a-c68ca8ddbf45
+    displayName: <#F472B6>Lucero <#FACC15>♥
+    type: PLAYER
+    location:
+      world: world
+      x: 532.9253471350722
+      y: 119.0
+      z: -685.5373268070954
+      yaw: -108.31885
+      pitch: 14.400063
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: 8
+    interactionCooldown: 0.5
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      identifier: cucarda_2.png
+      variant: SLIM
+      mirrorSkin: false
+  49f50ae9-e114-42ca-9e79-3bfe76233461:
+    name: ctm_cucarda_15
+    creator: 95b1bb54-1238-4f48-a011-b8505ae80423
+    displayName: <#F472B6>Estrella <#FACC15>♥
+    type: PLAYER
+    location:
+      world: world
+      x: 542.6999999880791
+      y: 119.0
+      z: -687.0749999880791
+      yaw: 82.33276
+      pitch: 16.950077
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: 8
+    interactionCooldown: 0.5
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      identifier: cucarda_3.png
+      variant: SLIM
+      mirrorSkin: false
+  3a645c19-c097-4e69-9236-1216c3deed60:
+    name: ctm_cucarda_10
+    creator: 72a2cd12-61be-43b2-8338-96e50dd27144
+    displayName: <#F472B6>Camila <#FACC15>♥
+    type: PLAYER
+    location:
+      world: world
+      x: 524.3000000119209
+      y: 118.0
+      z: -677.9984729368308
+      yaw: 86.68091
+      pitch: 16.350073
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: 8
+    interactionCooldown: 0.5
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      identifier: cucarda_4.png
+      variant: AUTO
+      mirrorSkin: false
+  13413cc8-fcad-4f3b-9a02-d29a3393d54a:
+    name: ctm_cucarda_7
+    creator: 884fae77-1911-4d09-8556-8ce63dfc2629
+    displayName: <#F472B6>Xiomara <#FACC15>♥
+    type: PLAYER
+    location:
+      world: world
+      x: 506.3468544941765
+      y: 110.0
+      z: -659.7624999880791
+      yaw: -124.81494
+      pitch: 33.300076
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: 8
+    interactionCooldown: 0.5
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      identifier: cucarda_1.png
+      variant: SLIM
+      mirrorSkin: false
+  272357b4-3391-4ec7-bc8c-2520da7a58b7:
+    name: ctm_cucarda_1
+    creator: f22cbdad-eab5-46d0-b663-3561c8c06fd7
+    displayName: <#F472B6>Rubí <#FACC15>♥
+    type: PLAYER
+    location:
+      world: world
+      x: 541.5400679986257
+      y: 119.0
+      z: -695.9222951369027
+      yaw: 108.28345
+      pitch: 33.450043
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: 8
+    interactionCooldown: 0.5
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      identifier: cucarda_1.png
+      variant: SLIM
+      mirrorSkin: false
+  505b5401-cdcb-40e3-bb8e-6bcba2000829:
+    name: ctm_cucarda_11
+    creator: c43169ab-f370-4ad6-a7b4-4d685783def1
+    displayName: <#F472B6>Dayana <#FACC15>♥
+    type: PLAYER
+    location:
+      world: world
+      x: 555.2693782452855
+      y: 117.0
+      z: -665.8184444260141
+      yaw: 94.18286
+      pitch: 14.100059
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: 8
+    interactionCooldown: 0.5
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      identifier: cucarda_5.png
+      variant: SLIM
+      mirrorSkin: false
+  3f069ccb-be68-4c64-845e-161e8d6d9b87:
+    name: ctm_cucarda_6
+    creator: 3305d46d-07bc-4c39-a156-fdacc7fb20c3
+    displayName: <#F472B6>Génesis <#FACC15>♥
+    type: PLAYER
+    location:
+      world: world
+      x: 546.4755450312282
+      y: 109.0
+      z: -641.6999999880791
+      yaw: 0.8820801
+      pitch: 34.200024
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: 8
+    interactionCooldown: 0.5
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      identifier: cucarda_6.png
+      variant: SLIM
+      mirrorSkin: false
+  fd7f9535-bdc1-4ca8-9816-322415141480:
+    name: ctm_cucarda_13
+    creator: 97a2bafc-a8ea-4cf8-a58d-0b0109bed05c
+    displayName: <#F472B6>Valeria <#FACC15>♥
+    type: PLAYER
+    location:
+      world: world
+      x: 546.6010059373899
+      y: 117.0
+      z: -672.3198480354489
+      yaw: -139.36743
+      pitch: 25.95006
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: 8
+    interactionCooldown: 0.5
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      identifier: cucarda_1.png
+      variant: SLIM
+      mirrorSkin: false
+  83d713dd-bb52-4776-a800-9c14bfee6c8d:
+    name: ctm_cucarda_3
+    creator: 067959ce-9e4e-48e0-be1d-d2d9e3f3cf5d
+    displayName: <#F472B6>Vanessa <#FACC15>♥
+    type: PLAYER
+    location:
+      world: world
+      x: 538.3000000119209
+      y: 115.0
+      z: -661.4047493507684
+      yaw: -103.36914
+      pitch: 10.050055
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: 8
+    interactionCooldown: 0.5
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      identifier: cucarda_3.png
+      variant: SLIM
+      mirrorSkin: false
+  d4c919a8-4f36-4aa1-9b52-743bfbcefb5f:
+    name: ctm_paisana_jacinta
+    creator: 067be3b0-dd20-41a6-b846-8e098dd73ec1
+    displayName: <#38BDF8><bold>La Paisana Jacinta</bold>
+    type: PLAYER
+    location:
+      world: world_ctm_la_rinconada
+      x: 0.5
+      y: 72.0
+      z: 2.5
+      yaw: 180.0
+      pitch: 0.0
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: 8
+    interactionCooldown: 0.5
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      identifier: skin_paisana_jacinta.png
+      variant: AUTO
+      mirrorSkin: false
